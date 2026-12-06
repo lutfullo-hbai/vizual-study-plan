@@ -7,10 +7,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from testcontainers.community.postgres import PostgresContainer
 
 from app.infrastructure.db.base import Base
-from app.infrastructure.db.models import Lesson, LessonTranslation
+from app.infrastructure.db.models import Lesson, LessonTranslation, Module, Track
 from app.infrastructure.db.repositories.content_import_repository import (
     SqlAlchemyContentImportRepository,
 )
+from app.infrastructure.db.repositories.content_repository import SqlAlchemyContentRepository
 from app.scripts.content_source import load_content
 
 pytestmark = pytest.mark.integration
@@ -86,3 +87,77 @@ async def test_import_is_idempotent_and_updates_changed_content(
     translation = await db_session.scalar(select(LessonTranslation))
     assert translation is not None
     assert translation.body_mdx == "Yangilangan dars matni.\n"
+
+
+@pytest.mark.asyncio
+async def test_catalog_lists_use_stable_cursors_for_published_content(
+    db_session: AsyncSession,
+) -> None:
+    tracks = [
+        Track(
+            slug=slug,
+            title=slug,
+            order_no=1,
+            is_published=True,
+            status="published",
+        )
+        for slug in ("catalog-a", "catalog-b")
+    ]
+    db_session.add_all(tracks)
+    await db_session.flush()
+    modules = [
+        Module(
+            track_id=tracks[0].id,
+            slug=slug,
+            title=slug,
+            order_no=1,
+            is_published=True,
+            status="published",
+        )
+        for slug in ("intro", "review")
+    ]
+    db_session.add_all(modules)
+    await db_session.flush()
+    lessons = [
+        Lesson(
+            module_id=modules[0].id,
+            slug=slug,
+            order_no=1,
+            estimated_minutes=8,
+            is_published=True,
+            status="published",
+        )
+        for slug in ("first-lesson", "second-lesson")
+    ]
+    db_session.add_all(lessons)
+    await db_session.flush()
+    db_session.add_all(
+        [
+            LessonTranslation(
+                lesson_id=lesson.id,
+                locale="uz",
+                title=lesson.slug,
+                summary="",
+                body_mdx="",
+            )
+            for lesson in lessons
+        ]
+    )
+    repository = SqlAlchemyContentRepository(db_session)
+
+    track_page = await repository.list_tracks(None, 1)
+    module_page = await repository.list_modules("catalog-a", None, 1)
+    lesson_page = await repository.list_lessons("intro", None, 1)
+    next_track_page = await repository.list_tracks(track_page.next_cursor, 1)
+    next_module_page = await repository.list_modules("catalog-a", module_page.next_cursor, 1)
+    next_lesson_page = await repository.list_lessons("intro", lesson_page.next_cursor, 1)
+
+    assert [item.slug for item in track_page.items] == ["catalog-a"]
+    assert track_page.next_cursor == "1:catalog-a"
+    assert [item.slug for item in next_track_page.items] == ["catalog-b"]
+    assert [item.slug for item in module_page.items] == ["intro"]
+    assert module_page.next_cursor == "1:intro"
+    assert [item.slug for item in next_module_page.items] == ["review"]
+    assert [item.slug for item in lesson_page.items] == ["first-lesson"]
+    assert lesson_page.next_cursor == "1:first-lesson"
+    assert [item.slug for item in next_lesson_page.items] == ["second-lesson"]

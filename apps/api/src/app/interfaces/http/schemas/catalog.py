@@ -1,6 +1,11 @@
 from pydantic import BaseModel, ConfigDict
 
 
+class CursorPageOut[ItemT: BaseModel](BaseModel):
+    items: list[ItemT]
+    next_cursor: str | None
+
+
 class TrackOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
