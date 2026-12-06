@@ -8,11 +8,18 @@ from testcontainers.community.postgres import PostgresContainer
 
 from app.domain.exceptions.catalog import CatalogAmbiguousError
 from app.infrastructure.db.base import Base
-from app.infrastructure.db.models import Lesson, LessonTranslation, Module, Track
+from app.infrastructure.db.models import (
+    Lesson,
+    LessonPrerequisite,
+    LessonTranslation,
+    Module,
+    Track,
+)
 from app.infrastructure.db.repositories.content_import_repository import (
     SqlAlchemyContentImportRepository,
 )
 from app.infrastructure.db.repositories.content_repository import SqlAlchemyContentRepository
+from app.infrastructure.db.repositories.roadmap_repository import SqlAlchemyRoadmapRepository
 from app.scripts.content_source import load_content
 
 pytestmark = pytest.mark.integration
@@ -154,6 +161,12 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
             for lesson in lessons
         ]
     )
+    db_session.add(
+        LessonPrerequisite(
+            lesson_id=lessons[1].id,
+            requires_lesson_id=lessons[0].id,
+        )
+    )
     repository = SqlAlchemyContentRepository(db_session)
 
     track_page = await repository.list_tracks(None, 1)
@@ -162,6 +175,7 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
     track_detail = await repository.get_track("catalog-a")
     module_detail = await repository.get_module("catalog-a", "intro")
     lesson_detail = await repository.get_lesson("catalog-a", "intro", "first-lesson")
+    roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph()
     next_track_page = await repository.list_tracks(track_page.next_cursor, 1)
     next_module_page = await repository.list_modules("catalog-a", module_page.next_cursor, 1)
     next_lesson_page = await repository.list_lessons(
@@ -180,5 +194,10 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
     assert track_detail.slug == "catalog-a"
     assert module_detail.track_slug == "catalog-a"
     assert lesson_detail.body_mdx == ""
+    assert len(roadmap.nodes) == 7
+    assert len(roadmap.edges) == 6
+    assert roadmap.edges[-1].source == "lesson:catalog-a/intro/first-lesson"
+    assert roadmap.edges[-1].target == "lesson:catalog-a/intro/second-lesson"
+    assert roadmap.edges[-1].type == "prerequisite"
     with pytest.raises(CatalogAmbiguousError):
         await repository.list_lessons("intro", None, 1)
