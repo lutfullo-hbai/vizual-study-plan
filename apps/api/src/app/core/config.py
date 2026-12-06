@@ -26,7 +26,9 @@ class Settings(BaseSettings):
         if self.app_env in {"production", "prod"}:
             secret = self.jwt_secret.get_secret_value()
             if secret == _DEVELOPMENT_JWT_SECRET:
-                raise ValueError("JWT_SECRET must be unique in production")
+                raise ValueError(
+                    "JWT_SECRET must be unique in production"
+                )
         return self
 
     @property

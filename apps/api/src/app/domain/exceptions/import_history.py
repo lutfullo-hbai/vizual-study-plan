@@ -2,8 +2,7 @@ from uuid import UUID
 
 
 class ContentImportConflictError(Exception):
-    def __init__(self, detail: str) -> None:
-        super().__init__(detail)
+    pass
 
 
 class ContentImportFailedError(Exception):

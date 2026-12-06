@@ -25,7 +25,7 @@ def upgrade() -> None:
         sa.Column("requested_by", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("commit_sha", sa.String(64), nullable=False),
         sa.Column("idempotency_key", sa.String(128), nullable=False),
-        sa.Column("status", sa.String(16), server_default=sa.text("'running'"), nullable=False),
+        sa.Column("status", sa.String(16), nullable=False),
         sa.Column("stats", postgresql.JSONB(), nullable=False),
         sa.Column("finished_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column(
