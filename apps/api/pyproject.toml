@@ -16,6 +16,7 @@ dependencies = [
   "pyjwt>=2.9.0",
   "argon2-cffi>=23.1.0",
   "email-validator>=2.2.0",
+  "PyYAML>=6.0.2",
 ]
 
 [project.optional-dependencies]
