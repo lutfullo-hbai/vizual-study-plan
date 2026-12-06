@@ -10,6 +10,7 @@ from app.domain.entities.auth import AuthUser
 from app.domain.exceptions.auth import EmailAlreadyExistsError
 from app.interfaces.http.dependencies import AuthUseCases, get_auth_use_cases
 from app.main import app
+from tests.conftest import FakeRedis
 
 
 def make_auth_result() -> AuthResult:
@@ -33,6 +34,7 @@ def client() -> TestClient:
 
     app.dependency_overrides[get_auth_use_cases] = provide_use_cases
     with TestClient(app) as test_client:
+        app.state.redis = FakeRedis()
         yield test_client
     app.dependency_overrides.clear()
 

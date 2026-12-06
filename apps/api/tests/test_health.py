@@ -13,12 +13,12 @@ def test_health_live(client: TestClient) -> None:
 
 
 def test_health_live_does_not_depend_on_database_or_redis() -> None:
-    client = make_client(
+    with make_client(
         [],
         db_error=SQLAlchemyError("database unavailable"),
         redis_error=RedisError("redis unavailable"),
-    )
-    response = client.get("/health/live")
+    ) as client:
+        response = client.get("/health/live")
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
@@ -32,16 +32,24 @@ def test_health_ready(client: TestClient) -> None:
 
 
 def test_health_ready_reports_database_failure() -> None:
-    client = make_client([], db_error=SQLAlchemyError("database unavailable"))
-    response = client.get("/health/ready")
+    with make_client([], db_error=SQLAlchemyError("database unavailable")) as client:
+        response = client.get("/health/ready")
 
     assert response.status_code == 503
     assert response.json() == {"status": "not_ready"}
 
 
 def test_health_ready_reports_redis_failure() -> None:
-    client = make_client([], redis_error=RedisError("redis unavailable"))
-    response = client.get("/health/ready")
+    with make_client([], redis_error=RedisError("redis unavailable")) as client:
+        response = client.get("/health/ready")
+
+    assert response.status_code == 503
+    assert response.json() == {"status": "not_ready"}
+
+
+def test_versioned_health_check_is_not_rate_limited() -> None:
+    with make_client([], redis_error=RedisError("redis unavailable")) as client:
+        response = client.get("/api/v1/health/ready")
 
     assert response.status_code == 503
     assert response.json() == {"status": "not_ready"}
