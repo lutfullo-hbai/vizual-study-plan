@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from app.scripts.content_source import LessonFrontmatter
+from app.scripts.content_source import GlossaryFile, LessonFrontmatter
 from app.scripts.content_source import _frontmatter as parse_frontmatter
 
 
@@ -47,3 +47,16 @@ def test_frontmatter_rejects_invalid_values(field: str, value: object) -> None:
 
     with pytest.raises(ValidationError):
         LessonFrontmatter.model_validate(data)
+
+
+def test_glossary_file_rejects_duplicate_locale_keys() -> None:
+    term = {
+        "slug": "variable",
+        "locale": "uz",
+        "term": "O'zgaruvchi",
+        "kid_definition": "Nomli quti",
+        "formal_definition": "Qiymat saqlovchi nomlangan joy",
+    }
+
+    with pytest.raises(ValidationError, match="slug and locale pairs must be unique"):
+        GlossaryFile.model_validate({"terms": [term, term]})

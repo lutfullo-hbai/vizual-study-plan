@@ -10,6 +10,7 @@ import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from app.application.dto.content_import import (
+    GlossaryMetadata,
     LessonBundle,
     LessonMetadata,
     ModuleMetadata,
@@ -70,11 +71,32 @@ class LessonFrontmatter(_ContentModel):
         return values
 
 
+class GlossarySourceTerm(_ContentModel):
+    slug: str = Field(pattern=SLUG_PATTERN, max_length=120)
+    locale: Literal["uz", "ru", "en"]
+    term: str = Field(min_length=1, max_length=200)
+    kid_definition: str = Field(min_length=1)
+    formal_definition: str = Field(min_length=1)
+
+
+class GlossaryFile(_ContentModel):
+    terms: list[GlossarySourceTerm] = Field(min_length=1)
+
+    @field_validator("terms")
+    @classmethod
+    def term_keys_are_unique(cls, terms: list[GlossarySourceTerm]) -> list[GlossarySourceTerm]:
+        keys = [(term.slug, term.locale) for term in terms]
+        if len(keys) != len(set(keys)):
+            raise ValueError("glossary slug and locale pairs must be unique")
+        return terms
+
+
 @dataclass(frozen=True)
 class ParsedLesson:
     frontmatter: LessonMetadata
     body: str
     scene_key: str
+    glossary_terms: list[GlossaryMetadata]
     files: list[Path]
 
 
@@ -154,6 +176,7 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
     scene = _load_json(files[1])
     if not isinstance(scene.get("id"), str):
         raise ContentImportError(f"{files[1]}: scene id must be a string")
+    glossary = _validate(GlossaryFile, _load_yaml(files[4]), files[4])
     frontmatter = LessonMetadata(
         slug=parsed.slug,
         title=parsed.title,
@@ -163,7 +186,17 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         estimated_minutes=parsed.estimated_minutes,
         prerequisites=parsed.prerequisites,
     )
-    return ParsedLesson(frontmatter, body, str(scene["id"]), files)
+    glossary_terms = [
+        GlossaryMetadata(
+            slug=term.slug,
+            locale=term.locale,
+            term=term.term,
+            kid_definition=term.kid_definition,
+            formal_definition=term.formal_definition,
+        )
+        for term in glossary.terms
+    ]
+    return ParsedLesson(frontmatter, body, str(scene["id"]), glossary_terms, files)
 
 
 def _lesson_bundle(
@@ -184,6 +217,7 @@ def _lesson_bundle(
         frontmatter=frontmatter,
         body_mdx=parsed.body,
         scene_key=parsed.scene_key,
+        glossary_terms=parsed.glossary_terms,
         content_path=lesson_dir.relative_to(root).as_posix(),
         content_hash=_hash_lesson(parsed.files, root),
     )
@@ -225,6 +259,7 @@ def load_content(root: Path) -> list[LessonBundle]:
         raise ContentImportError(f"{root}: content directory does not exist")
     bundles: list[LessonBundle] = []
     seen_slugs: set[str] = set()
+    glossary_by_key: dict[tuple[str, str], GlossaryMetadata] = {}
     for track_dir in _directories(root):
         track = _load_track(track_dir)
         for module_dir in _directories(track_dir):
@@ -235,5 +270,14 @@ def load_content(root: Path) -> list[LessonBundle]:
                 if slug in seen_slugs:
                     raise ContentImportError(f"{lesson_dir}: duplicate lesson slug {slug!r}")
                 seen_slugs.add(slug)
+                for term in parsed.glossary_terms:
+                    key = (term.slug, term.locale)
+                    existing = glossary_by_key.get(key)
+                    if existing is not None and existing != term:
+                        raise ContentImportError(
+                            f"{lesson_dir / 'glossary.yaml'}: conflicting definition for "
+                            f"{term.slug!r} ({term.locale})"
+                        )
+                    glossary_by_key[key] = term
                 bundles.append(_lesson_bundle(lesson_dir, track, module, root, parsed))
     return bundles
