@@ -7,6 +7,12 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 
+from app.domain.exceptions.auth import (
+    EmailAlreadyExistsError,
+    InvalidAuthOriginError,
+    InvalidCredentialsError,
+    InvalidRefreshTokenError,
+)
 from app.domain.exceptions.catalog import CatalogNotFoundError
 
 
@@ -32,6 +38,7 @@ def problem(
     status: int,
     title: str,
     detail: str,
+    code: str,
     request_id: str,
     type_: str = "about:blank",
 ) -> JSONResponse:
@@ -43,18 +50,64 @@ def problem(
             "title": title,
             "status": status,
             "detail": detail,
+            "code": code,
             "request_id": request_id,
         },
     )
 
 
 def register_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(EmailAlreadyExistsError)
+    async def email_exists_handler(request: Request, exc: EmailAlreadyExistsError) -> JSONResponse:
+        return problem(
+            status=409,
+            title="Account already exists",
+            detail=str(exc),
+            code="email_already_exists",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(InvalidCredentialsError)
+    async def invalid_credentials_handler(
+        request: Request, exc: InvalidCredentialsError
+    ) -> JSONResponse:
+        return problem(
+            status=401,
+            title="Invalid credentials",
+            detail=str(exc),
+            code="invalid_credentials",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(InvalidRefreshTokenError)
+    async def invalid_refresh_token_handler(
+        request: Request, exc: InvalidRefreshTokenError
+    ) -> JSONResponse:
+        return problem(
+            status=401,
+            title="Invalid refresh token",
+            detail=str(exc),
+            code="invalid_refresh_token",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(InvalidAuthOriginError)
+    async def invalid_origin_handler(request: Request, exc: InvalidAuthOriginError) -> JSONResponse:
+        return problem(
+            status=403,
+            title="Origin not allowed",
+            detail=str(exc),
+            code="invalid_origin",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
     @app.exception_handler(CatalogNotFoundError)
     async def not_found_handler(request: Request, exc: CatalogNotFoundError) -> JSONResponse:
         return problem(
             status=404,
             title="Resource not found",
             detail=str(exc),
+            code="resource_not_found",
             request_id=getattr(request.state, "request_id", "unknown"),
         )
 
@@ -65,5 +118,6 @@ def register_exception_handlers(app: FastAPI) -> None:
             status=500,
             title="Internal Server Error",
             detail="An unexpected error occurred.",
+            code="internal_error",
             request_id=getattr(request.state, "request_id", "unknown"),
         )
