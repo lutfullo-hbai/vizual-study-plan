@@ -9,7 +9,12 @@ from typing import Annotated, Literal
 import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from app.application.dto.content_import import LessonBundle
+from app.application.dto.content_import import (
+    LessonBundle,
+    LessonMetadata,
+    ModuleMetadata,
+    TrackMetadata,
+)
 
 CONTENT_FILES = ("lesson.mdx", "scene.json", "quiz.yaml", "practice.py", "glossary.yaml")
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
@@ -67,7 +72,7 @@ class LessonFrontmatter(_ContentModel):
 
 @dataclass(frozen=True)
 class ParsedLesson:
-    frontmatter: dict[str, object]
+    frontmatter: LessonMetadata
     body: str
     scene_key: str
     files: list[Path]
@@ -93,9 +98,11 @@ def _load_json(source: Path) -> dict[str, object]:
     return _mapping(json.loads(_read_text(source)), source)
 
 
-def _validate(model: type[BaseModel], value: dict[str, object], source: Path) -> dict[str, object]:
+def _validate[ContentModel: BaseModel](
+    model: type[ContentModel], value: dict[str, object], source: Path
+) -> ContentModel:
     try:
-        return model.model_validate(value).model_dump(by_alias=True)
+        return model.model_validate(value)
     except ValidationError as error:
         raise ContentImportError(f"{source}: {error}") from error
 
@@ -143,31 +150,38 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
             raise ContentImportError(f"{source}: symlinks are not allowed in content")
     lesson_file = files[0]
     metadata, body = _frontmatter(lesson_file)
-    frontmatter = _validate(LessonFrontmatter, metadata, lesson_file)
+    parsed = _validate(LessonFrontmatter, metadata, lesson_file)
     scene = _load_json(files[1])
     if not isinstance(scene.get("id"), str):
         raise ContentImportError(f"{files[1]}: scene id must be a string")
+    frontmatter = LessonMetadata(
+        slug=parsed.slug,
+        title=parsed.title,
+        track=parsed.track,
+        module=parsed.module,
+        order=parsed.order,
+        estimated_minutes=parsed.estimated_minutes,
+        prerequisites=parsed.prerequisites,
+    )
     return ParsedLesson(frontmatter, body, str(scene["id"]), files)
 
 
 def _lesson_bundle(
     lesson_dir: Path,
-    track: dict[str, object],
-    module: dict[str, object],
+    track: TrackMetadata,
+    module: ModuleMetadata,
     root: Path,
     parsed: ParsedLesson,
 ) -> LessonBundle:
-    data = parsed.frontmatter
-    if (
-        data["slug"] != lesson_dir.name
-        or data["track"] != track["slug"]
-        or data["module"] != module["slug"]
-    ):
+    frontmatter = parsed.frontmatter
+    if frontmatter.slug != lesson_dir.name or frontmatter.track != track.slug:
+        raise ContentImportError(f"{lesson_dir}: slugs must match the folder path")
+    if frontmatter.module != module.slug:
         raise ContentImportError(f"{lesson_dir}: slugs must match the folder path")
     return LessonBundle(
         track=track,
         module=module,
-        frontmatter=data,
+        frontmatter=frontmatter,
         body_mdx=parsed.body,
         scene_key=parsed.scene_key,
         content_path=lesson_dir.relative_to(root).as_posix(),
@@ -175,20 +189,35 @@ def _lesson_bundle(
     )
 
 
-def _load_track(track_dir: Path) -> dict[str, object]:
+def _load_track(track_dir: Path) -> TrackMetadata:
     source = track_dir / "track.yaml"
-    data = _validate(TrackManifest, _load_yaml(source), source)
-    if data["slug"] != track_dir.name:
+    manifest = _validate(TrackManifest, _load_yaml(source), source)
+    if manifest.slug != track_dir.name:
         raise ContentImportError(f"{source}: slug must match its directory")
-    return data
+    return TrackMetadata(
+        manifest.slug,
+        manifest.title,
+        manifest.summary,
+        manifest.order,
+        manifest.icon,
+        manifest.status,
+    )
 
 
-def _load_module(module_dir: Path) -> dict[str, object]:
+def _load_module(module_dir: Path) -> ModuleMetadata:
     source = module_dir / "module.yaml"
-    data = _validate(ModuleManifest, _load_yaml(source), source)
-    if data["slug"] != module_dir.name:
+    manifest = _validate(ModuleManifest, _load_yaml(source), source)
+    if manifest.slug != module_dir.name:
         raise ContentImportError(f"{source}: slug must match its directory")
-    return data
+    return ModuleMetadata(
+        manifest.slug,
+        manifest.title,
+        manifest.summary,
+        manifest.order,
+        manifest.estimated_minutes,
+        manifest.level,
+        manifest.status,
+    )
 
 
 def load_content(root: Path) -> list[LessonBundle]:
@@ -202,7 +231,7 @@ def load_content(root: Path) -> list[LessonBundle]:
             module = _load_module(module_dir)
             for lesson_dir in _directories(module_dir):
                 parsed = _read_lesson(lesson_dir)
-                slug = str(parsed.frontmatter["slug"])
+                slug = parsed.frontmatter.slug
                 if slug in seen_slugs:
                     raise ContentImportError(f"{lesson_dir}: duplicate lesson slug {slug!r}")
                 seen_slugs.add(slug)
