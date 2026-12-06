@@ -45,3 +45,5 @@ saqlaydi; modul `level` hamda `estimatedMinutes` ni ham olishi mumkin.
 `lesson.mdx` frontmatter'dan keyin `<Hook>`, `<Scene>`, `<Practice>`, va
 `<Recall>` bloklarini shu tartibda saqlaydi. Importer katalog manifestlari va
 frontmatter'ni tekshiradi; barcha JSON Schema qoidalarini content-lint tekshiradi.
+`make content-lint` har bir darsning scena, quiz, glossary va practice fayllarini
+ham tekshiradi. Tarjima fayllarining manba formati M2-09 vazifasida belgilanadi.
