@@ -40,6 +40,7 @@ services:
     volumes:
       - ./apps/api:/app
       - ./content:/content:ro
+      - ./packages/content-schema/schemas:/content-schemas:ro
     depends_on:
       postgres:
         condition: service_healthy

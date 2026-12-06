@@ -1,4 +1,4 @@
-.PHONY: up down logs build migrate revision seed import-content test lint format shell-api
+.PHONY: up down logs build migrate revision seed import-content content-lint test lint format shell-api
 
 COMPOSE=docker compose
 
@@ -25,6 +25,9 @@ seed:
 
 import-content:
 	$(COMPOSE) run --rm api python -m app.scripts.import_content
+
+content-lint:
+	$(COMPOSE) run --rm --no-deps api python -m app.scripts.content_lint --content-dir /content --schema-dir /content-schemas
 
 test:
 	$(COMPOSE) run --rm api pytest

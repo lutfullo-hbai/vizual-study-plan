@@ -27,3 +27,9 @@ tarjima fayllarining joylashuvi keyingi localization vazifasida belgilanadi.
 
 `make import-content` metadata va dars matnini PostgreSQL'ga idempotent yuklaydi.
 `content_hash` barcha dars fayllaridan hisoblanadi; scene, quiz va glossary DB importi keyingi M2 vazifalarida.
+
+`make content-lint` JSON Schema, tuzilma, 15 so'zli jumla chegarasi, taqiqlangan
+iboralar, glossary ishoralari va `practice.py` sintaksisini tekshiradi.
+Glossary ishorasi: `<GlossaryTip term="slug">`. Bitta g'oya, bolalar testi,
+klaviatura va pedagogik tasdiq inson review'ini talab qiladi.
+Tarjima to'liqligi M2-09 manba formati aniqlanguncha kechiktiriladi.
