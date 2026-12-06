@@ -1,3 +1,4 @@
+from app.application.dto.catalog import ModuleSummary, TrackSummary
 from tests.conftest import FakeResult, make_client
 
 
@@ -51,7 +52,7 @@ def test_list_modules_returns_404_problem_for_unknown_track() -> None:
 def test_list_lessons_returns_cursor_page() -> None:
     with make_client(
         [
-            FakeResult(rows=[], scalar="module-id"),
+            FakeResult(rows=[("module-id",)]),
             FakeResult(
                 rows=[
                     ("first-lesson", "intro", "Birinchi dars", "Kirish", 1, 8),
@@ -65,3 +66,56 @@ def test_list_lessons_returns_cursor_page() -> None:
     assert response.status_code == 200
     assert response.json()["items"][0]["slug"] == "first-lesson"
     assert response.json()["next_cursor"] == "1:first-lesson"
+
+
+def test_track_scoped_lesson_list_uses_parent_track() -> None:
+    with make_client(
+        [
+            FakeResult(rows=[("module-id",)]),
+            FakeResult(rows=[("first-lesson", "intro", "Birinchi dars", "Kirish", 1, 8)]),
+        ]
+    ) as client:
+        response = client.get("/api/v1/tracks/foundations/modules/intro/lessons")
+
+    assert response.status_code == 200
+    assert response.json()["items"][0]["slug"] == "first-lesson"
+
+
+def test_legacy_lesson_list_reports_ambiguous_module_slug() -> None:
+    with make_client([FakeResult(rows=[("module-a",), ("module-b",)])]) as client:
+        response = client.get("/api/v1/modules/intro/lessons")
+
+    assert response.status_code == 409
+    assert response.headers["content-type"].startswith("application/problem+json")
+    assert response.json()["code"] == "resource_ambiguous"
+
+
+def test_detail_routes_return_nested_catalog_content() -> None:
+    track = TrackSummary("foundations", "Foundations", "Basics", 1)
+    module = ModuleSummary("intro", "foundations", "Introduction", "Start here", 1)
+    lesson_row = (
+        "first-lesson",
+        "intro",
+        "Birinchi dars",
+        "Kirish",
+        1,
+        8,
+        "Dars matni.",
+        "intro-scene",
+    )
+    with make_client([FakeResult(rows=[], scalar=track)]) as client:
+        track_response = client.get("/api/v1/tracks/foundations")
+    with make_client([FakeResult(rows=[(module, "foundations")])]) as client:
+        module_response = client.get("/api/v1/tracks/foundations/modules/intro")
+    with make_client([FakeResult(rows=[lesson_row])]) as client:
+        lesson_response = client.get(
+            "/api/v1/tracks/foundations/modules/intro/lessons/first-lesson"
+        )
+
+    assert track_response.status_code == 200, track_response.text
+    assert module_response.status_code == 200, module_response.text
+    assert lesson_response.status_code == 200, lesson_response.text
+    assert track_response.json()["slug"] == "foundations"
+    assert module_response.json()["track_slug"] == "foundations"
+    assert lesson_response.json()["body_mdx"] == "Dars matni."
+    assert lesson_response.json()["scene_key"] == "intro-scene"

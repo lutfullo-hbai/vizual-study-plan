@@ -1,6 +1,12 @@
 from typing import Protocol
 
-from app.application.dto.catalog import CursorPage, LessonSummary, ModuleSummary, TrackSummary
+from app.application.dto.catalog import (
+    CursorPage,
+    LessonDetail,
+    LessonSummary,
+    ModuleSummary,
+    TrackSummary,
+)
 
 
 class ContentRepository(Protocol):
@@ -11,5 +17,17 @@ class ContentRepository(Protocol):
     ) -> CursorPage[ModuleSummary]: ...
 
     async def list_lessons(
-        self, module_slug: str, cursor: str | None, limit: int
+        self,
+        module_slug: str,
+        cursor: str | None,
+        limit: int,
+        track_slug: str | None = None,
     ) -> CursorPage[LessonSummary]: ...
+
+    async def get_track(self, track_slug: str) -> TrackSummary: ...
+
+    async def get_module(self, track_slug: str, module_slug: str) -> ModuleSummary: ...
+
+    async def get_lesson(
+        self, track_slug: str, module_slug: str, lesson_slug: str
+    ) -> LessonDetail: ...

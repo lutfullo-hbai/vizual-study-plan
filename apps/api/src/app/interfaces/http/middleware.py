@@ -15,7 +15,7 @@ from app.domain.exceptions.auth import (
     InvalidRefreshTokenError,
     UserNotFoundError,
 )
-from app.domain.exceptions.catalog import CatalogNotFoundError
+from app.domain.exceptions.catalog import CatalogAmbiguousError, CatalogNotFoundError
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -132,6 +132,16 @@ def register_exception_handlers(app: FastAPI) -> None:
             title="Resource not found",
             detail=str(exc),
             code="resource_not_found",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(CatalogAmbiguousError)
+    async def ambiguous_handler(request: Request, exc: CatalogAmbiguousError) -> JSONResponse:
+        return problem(
+            status=409,
+            title="Resource is ambiguous",
+            detail=str(exc),
+            code="resource_ambiguous",
             request_id=getattr(request.state, "request_id", "unknown"),
         )
 
