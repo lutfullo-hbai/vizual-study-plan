@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual Academy scene",
+  "type": "object",
+  "required": ["id", "actors", "steps", "controls"],
+  "properties": {
+    "id": { "$ref": "#/$defs/slug" },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/actor" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "contains": {
+        "type": "object",
+        "properties": { "type": { "const": "predict" } },
+        "required": ["type"]
+      },
+      "items": { "$ref": "#/$defs/control" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "actor": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "type": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "required": ["caption", "do"],
+      "properties": {
+        "caption": { "type": "string", "minLength": 1 },
+        "do": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": { "$ref": "#/$defs/action" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "control": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["predict", "slider"] },
+        "question": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "predict" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["question"] }
+        }
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
