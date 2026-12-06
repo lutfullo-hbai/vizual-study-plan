@@ -13,6 +13,7 @@ from app.interfaces.http.dependencies import (
     get_user_profile_use_cases,
 )
 from app.main import app
+from tests.conftest import FakeRedis
 
 
 def make_profile_use_cases(user: AuthUser) -> UserProfileUseCases:
@@ -39,6 +40,7 @@ def profile_client() -> tuple[TestClient, UserProfileUseCases]:
 
     app.dependency_overrides[get_user_profile_use_cases] = provide_use_cases
     with TestClient(app) as test_client:
+        app.state.redis = FakeRedis()
         yield test_client, use_cases
     app.dependency_overrides.clear()
 
