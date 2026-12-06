@@ -6,4 +6,5 @@
 - [API rate limits](./api-rate-limits.md) — Redis orqali so'rovlarni cheklash.
 - [API testing](./testing.md) — test turlari, coverage va Testcontainers.
 - [User profile API](./api-users-me.md) — joriy foydalanuvchi profili.
-- API, DB, tutor qoidalari va runbook keyingi PRlarda qo'shiladi.
+- [M2 catalog metadata](./db-schema-m2.md) — yo'nalish, modul va dars metadata.
+- Tutor qoidalari va runbook keyingi PRlarda qo'shiladi.
