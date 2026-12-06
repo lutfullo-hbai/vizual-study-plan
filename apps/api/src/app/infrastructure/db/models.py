@@ -19,20 +19,28 @@ from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.db.base import Base
+from app.infrastructure.db.catalog_relations import (
+    LessonPrerequisite,
+    ModuleTranslation,
+    TrackTranslation,
+)
 from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
 
 __all__ = [
     "Enrollment",
     "GlossaryTerm",
     "Lesson",
+    "LessonPrerequisite",
     "LessonTranslation",
     "Module",
+    "ModuleTranslation",
     "ProgressEvent",
     "QuizChoice",
     "QuizQuestion",
     "RefreshToken",
     "Scene",
     "Track",
+    "TrackTranslation",
     "User",
     "uuid_pk",
 ]

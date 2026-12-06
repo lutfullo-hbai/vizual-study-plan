@@ -1,7 +1,7 @@
-# M2 Catalog Metadata
+# M2 Catalog Schema
 
-The first M2-01 migration extends existing catalog tables without changing
-legacy fields used by current catalog reads.
+The M2-01 migrations extend existing catalog tables without changing legacy
+fields used by current catalog reads.
 
 ## Catalog metadata
 
@@ -14,5 +14,12 @@ legacy fields used by current catalog reads.
   Existing API reads continue to use `is_published` until later catalog work
   switches the source of truth.
 
-The migration can be downgraded, but downgrading removes the newly added
-catalog metadata.
+## Translations and prerequisites
+
+- `track_translations` and `module_translations` store localized title and
+  summary fields, with at most one row per entity and `uz`, `ru`, or `en` locale.
+- `lesson_prerequisites` stores lesson-to-lesson dependencies. Self-dependency
+  and duplicate pairs are rejected, and both foreign keys cascade on deletion.
+
+These migrations can be downgraded, but downgrading removes the newly added
+catalog metadata, translations, and prerequisite rows.

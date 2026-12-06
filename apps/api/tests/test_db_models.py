@@ -12,6 +12,11 @@ def test_uuid_pk_generates_rfc_9562_version_7_uuid() -> None:
 
 
 def test_catalog_schema_models_are_registered_for_alembic() -> None:
+    assert {
+        "track_translations",
+        "module_translations",
+        "lesson_prerequisites",
+    }.issubset(Base.metadata.tables)
     assert {"icon", "status"}.issubset(Base.metadata.tables["tracks"].c.keys())
     assert {"level", "estimated_minutes", "status"}.issubset(
         Base.metadata.tables["modules"].c.keys()
