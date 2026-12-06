@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-import secrets
 import uuid
 from datetime import datetime
-from time import time_ns
 
 from sqlalchemy import (
     Boolean,
@@ -15,44 +13,29 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
-    func,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.db.base import Base
+from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
 
-UUID_TIMESTAMP_MASK = (1 << 48) - 1
-UUID_VERSION_7 = 0x7
-UUID_VERSION_SHIFT = 76
-UUID_VARIANT_RFC_4122 = 0b10
-UUID_VARIANT_SHIFT = 62
-UUID_RANDOM_A_BITS = 12
-UUID_RANDOM_B_BITS = 62
-
-
-def uuid_pk() -> uuid.UUID:
-    timestamp_ms = (time_ns() // 1_000_000) & UUID_TIMESTAMP_MASK
-    random_a = secrets.randbits(UUID_RANDOM_A_BITS)
-    random_b = secrets.randbits(UUID_RANDOM_B_BITS)
-    value = (
-        (timestamp_ms << 80)
-        | (UUID_VERSION_7 << UUID_VERSION_SHIFT)
-        | (random_a << 64)
-        | (UUID_VARIANT_RFC_4122 << UUID_VARIANT_SHIFT)
-        | random_b
-    )
-    return uuid.UUID(int=value)
-
-
-class TimestampMixin:
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
-    )
+__all__ = [
+    "Enrollment",
+    "GlossaryTerm",
+    "Lesson",
+    "LessonTranslation",
+    "Module",
+    "ProgressEvent",
+    "QuizChoice",
+    "QuizQuestion",
+    "RefreshToken",
+    "Scene",
+    "Track",
+    "User",
+    "uuid_pk",
+]
 
 
 class User(TimestampMixin, Base):
@@ -83,9 +66,15 @@ class Track(TimestampMixin, Base):
     slug: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    icon: Mapped[str | None] = mapped_column(String(64), nullable=True)
     order_no: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="draft", server_default=text("'draft'")
+    )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    __table_args__ = (CheckConstraint("status in ('draft','published')", name="ck_tracks_status"),)
 
 
 class Module(TimestampMixin, Base):
@@ -99,11 +88,25 @@ class Module(TimestampMixin, Base):
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     order_no: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    estimated_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    level: Mapped[str | None] = mapped_column(String(32), nullable=True)
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="draft", server_default=text("'draft'")
+    )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     __table_args__ = (
         UniqueConstraint("track_id", "slug", name="uq_modules_track_slug"),
+        CheckConstraint(
+            "estimated_minutes is null or estimated_minutes > 0",
+            name="ck_modules_minutes_positive",
+        ),
+        CheckConstraint(
+            "level is null or level in ('beginner','intermediate','advanced')",
+            name="ck_modules_level",
+        ),
+        CheckConstraint("status in ('draft','published')", name="ck_modules_status"),
         Index("ix_modules_track_id", "track_id"),
     )
 
@@ -118,12 +121,23 @@ class Lesson(TimestampMixin, Base):
     slug: Mapped[str] = mapped_column(String(120), nullable=False)
     order_no: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     estimated_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=10)
+    content_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+    content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    scene_key: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default=text("1")
+    )
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="draft", server_default=text("'draft'")
+    )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     __table_args__ = (
         UniqueConstraint("module_id", "slug", name="uq_lessons_module_slug"),
         CheckConstraint("estimated_minutes > 0", name="ck_lessons_minutes_positive"),
+        CheckConstraint("version > 0", name="ck_lessons_version_positive"),
+        CheckConstraint("status in ('draft','published')", name="ck_lessons_status"),
         Index("ix_lessons_module_id", "module_id"),
     )
 
