@@ -38,6 +38,26 @@ class SqlAlchemyAuthRepository:
             raise
         return self._user_entity(user)
 
+    async def update_user_profile(
+        self,
+        user_id: UUID,
+        *,
+        display_name: str | None,
+        locale: str | None,
+        daily_goal_lessons: int | None,
+    ) -> AuthUser | None:
+        user = await self._session.get(User, user_id)
+        if user is None or user.deleted_at is not None:
+            return None
+        if display_name is not None:
+            user.display_name = display_name
+        if locale is not None:
+            user.locale = locale
+        if daily_goal_lessons is not None:
+            user.daily_goal_lessons = daily_goal_lessons
+        await self._session.flush()
+        return self._user_entity(user)
+
     async def add_refresh_token(
         self, *, user_id: UUID, token_hash: str, expires_at: datetime
     ) -> None:
@@ -80,4 +100,6 @@ class SqlAlchemyAuthRepository:
             display_name=user.display_name,
             role=user.role,
             is_active=user.is_active,
+            locale=user.locale,
+            daily_goal_lessons=user.daily_goal_lessons,
         )

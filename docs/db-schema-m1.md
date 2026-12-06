@@ -20,3 +20,4 @@ Qoidalar:
 - FK indekslari mavjud
 - `CHECK` constraintlar (role/status/locale/kind)
 - soft delete: `users`, `tracks`, `modules`, `lessons`
+- `users.daily_goal_lessons` defaults to 1 and must be positive

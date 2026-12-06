@@ -47,10 +47,14 @@ class User(TimestampMixin, Base):
     locale: Mapped[str] = mapped_column(String(8), nullable=False, default="uz")
     role: Mapped[str] = mapped_column(String(32), nullable=False, default="learner")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    daily_goal_lessons: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default=text("1")
+    )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     __table_args__ = (
         CheckConstraint("role in ('learner','author','admin')", name="ck_users_role"),
+        CheckConstraint("daily_goal_lessons > 0", name="ck_users_daily_goal_lessons_positive"),
     )
 
 

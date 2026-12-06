@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 import pytest
 
 from app.application.use_cases.auth import LoginUser, LogoutUser, RefreshUserSession, RegisterUser
+from app.application.use_cases.user_profile import GetUserProfile, UpdateUserProfile
 from app.domain.entities.auth import AuthUser, RefreshSession
 from app.domain.exceptions.auth import (
     EmailAlreadyExistsError,
@@ -25,6 +26,30 @@ class FakeRepository:
 
     async def get_user_by_id(self, user_id: UUID) -> AuthUser | None:
         return self.user if self.user is not None and self.user.id == user_id else None
+
+    async def update_user_profile(
+        self,
+        user_id: UUID,
+        *,
+        display_name: str | None,
+        locale: str | None,
+        daily_goal_lessons: int | None,
+    ) -> AuthUser | None:
+        if self.user is None or self.user.id != user_id:
+            return None
+        self.user = replace(
+            self.user,
+            display_name=(
+                self.user.display_name if display_name is None else display_name
+            ),
+            locale=self.user.locale if locale is None else locale,
+            daily_goal_lessons=(
+                self.user.daily_goal_lessons
+                if daily_goal_lessons is None
+                else daily_goal_lessons
+            ),
+        )
+        return self.user
 
     async def create_user(
         self, *, email: str, password_hash: str, display_name: str
@@ -68,6 +93,9 @@ class FakeSecurity:
 
     def create_access_token(self, subject: str) -> str:
         return f"access:{subject}"
+
+    def decode_access_token(self, token: str) -> UUID:
+        return UUID(token.removeprefix("access:"))
 
     def new_refresh_token(self) -> str:
         self.refresh_count += 1
@@ -169,4 +197,40 @@ async def test_logout_revokes_active_refresh_token() -> None:
     await LogoutUser(repository, uow, security).execute("refresh-1")
 
     assert await repository.get_active_refresh_token("hash:refresh-1") is None
+    assert uow.commits == 2
+
+
+@pytest.mark.asyncio
+async def test_get_profile_resolves_user_from_access_token() -> None:
+    repository, uow, security = build_auth_dependencies()
+    registered = await RegisterUser(repository, uow, security, timedelta(days=14)).execute(
+        email="learner@example.com", password="correct", display_name="Learner"
+    )
+
+    profile = await GetUserProfile(repository, security).execute(
+        registered.tokens.access_token
+    )
+
+    assert profile.id == registered.user.id
+    assert profile.locale == "uz"
+    assert profile.daily_goal_lessons == 1
+
+
+@pytest.mark.asyncio
+async def test_update_profile_persists_name_locale_and_daily_goal() -> None:
+    repository, uow, security = build_auth_dependencies()
+    registered = await RegisterUser(repository, uow, security, timedelta(days=14)).execute(
+        email="learner@example.com", password="correct", display_name="Learner"
+    )
+
+    profile = await UpdateUserProfile(repository, uow, security).execute(
+        registered.tokens.access_token,
+        display_name="New name",
+        locale="en",
+        daily_goal_lessons=3,
+    )
+
+    assert profile.display_name == "New name"
+    assert profile.locale == "en"
+    assert profile.daily_goal_lessons == 3
     assert uow.commits == 2

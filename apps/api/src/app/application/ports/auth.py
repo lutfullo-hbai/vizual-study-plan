@@ -14,6 +14,15 @@ class AuthRepository(Protocol):
         self, *, email: str, password_hash: str, display_name: str
     ) -> AuthUser: ...
 
+    async def update_user_profile(
+        self,
+        user_id: UUID,
+        *,
+        display_name: str | None,
+        locale: str | None,
+        daily_goal_lessons: int | None,
+    ) -> AuthUser | None: ...
+
     async def add_refresh_token(
         self, *, user_id: UUID, token_hash: str, expires_at: datetime
     ) -> None: ...
@@ -33,6 +42,8 @@ class SecurityProvider(Protocol):
     def verify_password(self, password: str, encoded: str) -> bool: ...
 
     def create_access_token(self, subject: str) -> str: ...
+
+    def decode_access_token(self, token: str) -> UUID: ...
 
     def new_refresh_token(self) -> str: ...
 

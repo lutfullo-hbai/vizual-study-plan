@@ -20,3 +20,13 @@ class InvalidRefreshTokenError(AuthError):
 class InvalidAuthOriginError(AuthError):
     def __init__(self) -> None:
         super().__init__("The request origin is not allowed.")
+
+
+class InvalidAccessTokenError(AuthError):
+    def __init__(self) -> None:
+        super().__init__("The access token is invalid or expired.")
+
+
+class UserNotFoundError(AuthError):
+    def __init__(self) -> None:
+        super().__init__("The requested user was not found.")

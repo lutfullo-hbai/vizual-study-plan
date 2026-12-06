@@ -11,6 +11,8 @@ class AuthUser:
     display_name: str
     role: str
     is_active: bool
+    locale: str = "uz"
+    daily_goal_lessons: int = 1
 
 
 @dataclass(frozen=True, slots=True)
