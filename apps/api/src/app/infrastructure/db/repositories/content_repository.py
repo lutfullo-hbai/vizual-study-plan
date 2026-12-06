@@ -1,25 +1,73 @@
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from typing import Protocol
 
-from app.application.dto.catalog import LessonSummary, ModuleSummary, TrackSummary
+from sqlalchemy import and_, or_, select, true
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm.attributes import InstrumentedAttribute
+from sqlalchemy.sql.elements import ColumnElement
+
+from app.application.dto.catalog import (
+    CursorPage,
+    CursorPosition,
+    LessonSummary,
+    ModuleSummary,
+    TrackSummary,
+)
 from app.domain.exceptions.catalog import CatalogNotFoundError
 from app.infrastructure.db.models import Lesson, LessonTranslation, Module, Track
+
+
+class _PageItem(Protocol):
+    @property
+    def slug(self) -> str: ...
+
+    @property
+    def order_no(self) -> int: ...
+
+
+def _page[ItemT: _PageItem](items: list[ItemT], limit: int) -> CursorPage[ItemT]:
+    has_next = len(items) > limit
+    page_items = items[:limit]
+    cursor = (
+        CursorPosition(page_items[-1].order_no, page_items[-1].slug).encode() if has_next else None
+    )
+    return CursorPage(items=page_items, next_cursor=cursor)
 
 
 class SqlAlchemyContentRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    async def list_tracks(self) -> list[TrackSummary]:
+    @staticmethod
+    def _after_cursor(
+        order_column: InstrumentedAttribute[int],
+        slug_column: InstrumentedAttribute[str],
+        cursor: str | None,
+    ) -> ColumnElement[bool]:
+        if cursor is None:
+            return true()
+        position = CursorPosition.parse(cursor)
+        return or_(
+            order_column > position.order_no,
+            and_(order_column == position.order_no, slug_column > position.slug),
+        )
+
+    async def list_tracks(self, cursor: str | None, limit: int) -> CursorPage[TrackSummary]:
         stmt = (
             select(Track.slug, Track.title, Track.description, Track.order_no)
-            .where(Track.is_published.is_(True), Track.deleted_at.is_(None))
-            .order_by(Track.order_no, Track.title)
+            .where(
+                Track.is_published.is_(True),
+                Track.deleted_at.is_(None),
+                self._after_cursor(Track.order_no, Track.slug, cursor),
+            )
+            .order_by(Track.order_no, Track.slug)
+            .limit(limit + 1)
         )
         rows = (await self._session.execute(stmt)).all()
-        return [TrackSummary(*row) for row in rows]
+        return _page([TrackSummary(*row) for row in rows], limit)
 
-    async def list_modules(self, track_slug: str) -> list[ModuleSummary]:
+    async def list_modules(
+        self, track_slug: str, cursor: str | None, limit: int
+    ) -> CursorPage[ModuleSummary]:
         track = (
             await self._session.execute(
                 select(Track.id).where(
@@ -39,13 +87,17 @@ class SqlAlchemyContentRepository:
                 Module.track_id == track,
                 Module.is_published.is_(True),
                 Module.deleted_at.is_(None),
+                self._after_cursor(Module.order_no, Module.slug, cursor),
             )
-            .order_by(Module.order_no, Module.title)
+            .order_by(Module.order_no, Module.slug)
+            .limit(limit + 1)
         )
         rows = (await self._session.execute(stmt)).all()
-        return [ModuleSummary(*row) for row in rows]
+        return _page([ModuleSummary(*row) for row in rows], limit)
 
-    async def list_lessons(self, module_slug: str) -> list[LessonSummary]:
+    async def list_lessons(
+        self, module_slug: str, cursor: str | None, limit: int
+    ) -> CursorPage[LessonSummary]:
         module = (
             await self._session.execute(
                 select(Module.id).where(
@@ -74,8 +126,10 @@ class SqlAlchemyContentRepository:
                 Lesson.is_published.is_(True),
                 Lesson.deleted_at.is_(None),
                 LessonTranslation.locale == "uz",
+                self._after_cursor(Lesson.order_no, Lesson.slug, cursor),
             )
-            .order_by(Lesson.order_no, LessonTranslation.title)
+            .order_by(Lesson.order_no, Lesson.slug)
+            .limit(limit + 1)
         )
         rows = (await self._session.execute(stmt)).all()
-        return [LessonSummary(*row) for row in rows]
+        return _page([LessonSummary(*row) for row in rows], limit)

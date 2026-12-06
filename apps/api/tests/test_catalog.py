@@ -1,21 +1,38 @@
 from tests.conftest import FakeResult, make_client
 
 
-def test_list_tracks_returns_published_tracks() -> None:
+def test_list_tracks_returns_cursor_page() -> None:
     with make_client(
-        [FakeResult(rows=[("foundations", "Foundations", "Basics", 1)])]
+        [
+            FakeResult(
+                rows=[
+                    ("foundations", "Foundations", "Basics", 1),
+                    ("ai-engineering", "AI Engineering", "Build AI", 2),
+                ]
+            )
+        ]
     ) as client:
-        response = client.get("/api/v1/tracks")
+        response = client.get("/api/v1/tracks?limit=1")
 
     assert response.status_code == 200
-    assert response.json() == [
-        {
-            "slug": "foundations",
-            "title": "Foundations",
-            "description": "Basics",
-            "order_no": 1,
-        }
-    ]
+    assert response.json() == {
+        "items": [
+            {
+                "slug": "foundations",
+                "title": "Foundations",
+                "description": "Basics",
+                "order_no": 1,
+            }
+        ],
+        "next_cursor": "1:foundations",
+    }
+
+
+def test_list_tracks_rejects_malformed_cursor() -> None:
+    with make_client([]) as client:
+        response = client.get("/api/v1/tracks?cursor=not-a-cursor")
+
+    assert response.status_code == 422
 
 
 def test_list_modules_returns_404_problem_for_unknown_track() -> None:
@@ -31,15 +48,20 @@ def test_list_modules_returns_404_problem_for_unknown_track() -> None:
     assert "request_id" in body
 
 
-def test_list_lessons_returns_module_lessons() -> None:
+def test_list_lessons_returns_cursor_page() -> None:
     with make_client(
         [
             FakeResult(rows=[], scalar="module-id"),
-            FakeResult(rows=[("what-is-ai", "intro", "AI nima?", "Kirish", 1, 8)]),
+            FakeResult(
+                rows=[
+                    ("first-lesson", "intro", "Birinchi dars", "Kirish", 1, 8),
+                    ("next-lesson", "intro", "Keyingi dars", "Davomi", 2, 8),
+                ]
+            ),
         ]
     ) as client:
-        response = client.get("/api/v1/modules/intro/lessons")
+        response = client.get("/api/v1/modules/intro/lessons?limit=1")
 
     assert response.status_code == 200
-    assert response.json()[0]["slug"] == "what-is-ai"
-    assert response.json()[0]["estimated_minutes"] == 8
+    assert response.json()["items"][0]["slug"] == "first-lesson"
+    assert response.json()["next_cursor"] == "1:first-lesson"
