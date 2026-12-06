@@ -1,11 +1,17 @@
+from uuid import UUID
+
+import jwt
+
 from app.application.ports.auth import SecurityProvider
 from app.core.security import (
     create_access_token,
+    decode_access_token,
     hash_password,
     hash_refresh_token,
     new_refresh_token,
     verify_password,
 )
+from app.domain.exceptions.auth import InvalidAccessTokenError
 
 
 class DefaultSecurityProvider:
@@ -17,6 +23,12 @@ class DefaultSecurityProvider:
 
     def create_access_token(self, subject: str) -> str:
         return create_access_token(subject)
+
+    def decode_access_token(self, token: str) -> UUID:
+        try:
+            return decode_access_token(token)
+        except jwt.InvalidTokenError as exc:
+            raise InvalidAccessTokenError() from exc
 
     def new_refresh_token(self) -> str:
         return new_refresh_token()
