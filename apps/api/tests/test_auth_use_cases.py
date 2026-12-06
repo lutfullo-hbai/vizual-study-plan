@@ -1,5 +1,5 @@
 from dataclasses import replace
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -143,6 +143,20 @@ async def test_refresh_rotates_and_revokes_the_previous_token() -> None:
 
     with pytest.raises(InvalidRefreshTokenError):
         await use_case.execute("refresh-1")
+
+
+@pytest.mark.asyncio
+async def test_expired_refresh_token_is_rejected() -> None:
+    repository, uow, security = build_auth_dependencies()
+    await RegisterUser(repository, uow, security, timedelta(days=14)).execute(
+        email="learner@example.com", password="correct", display_name="Learner"
+    )
+    repository.tokens["hash:expired"] = RefreshSession(
+        uuid4(), repository.user.id, datetime.now(UTC) - timedelta(seconds=1), None
+    )
+
+    with pytest.raises(InvalidRefreshTokenError):
+        await RefreshUserSession(repository, uow, security, timedelta(days=14)).execute("expired")
 
 
 @pytest.mark.asyncio
