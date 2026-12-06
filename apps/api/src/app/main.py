@@ -2,11 +2,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.core.logging import configure_logging
 from app.interfaces.http.api import register_routers
+from app.interfaces.http.middleware import RequestContextMiddleware, register_exception_handlers
 from app.interfaces.http.routers.health import router as health_router
+
+configure_logging(settings.log_level)
 
 app = FastAPI(title="Visual Academy API", version="0.1.0")
 
+app.add_middleware(RequestContextMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
@@ -15,5 +20,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+register_exception_handlers(app)
 register_routers(app)
 app.include_router(health_router, prefix="/api/v1")
