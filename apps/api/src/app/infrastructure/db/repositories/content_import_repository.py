@@ -4,11 +4,13 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.dto.content_import import (
+    GlossaryMetadata,
     LessonBundle,
     ModuleMetadata,
     TrackMetadata,
 )
 from app.infrastructure.db.models import (
+    GlossaryTerm,
     Lesson,
     LessonPrerequisite,
     LessonTranslation,
@@ -42,7 +44,42 @@ class SqlAlchemyContentImportRepository:
             changed.append((lesson, bundle))
         for lesson, bundle in changed:
             await self._prerequisites(lesson, bundle, lessons_by_slug)
+        await self._glossary_terms(bundles)
         return stats
+
+    async def _glossary_terms(self, bundles: list[LessonBundle]) -> None:
+        terms: dict[tuple[str, str], GlossaryMetadata] = {}
+        for bundle in bundles:
+            for term in bundle.glossary_terms:
+                key = (term.slug, term.locale)
+                existing = terms.get(key)
+                if existing is not None and existing != term:
+                    raise ValueError(
+                        f"Conflicting glossary definitions for {term.slug!r} ({term.locale})"
+                    )
+                terms[key] = term
+
+        for term in terms.values():
+            stored = await self._session.scalar(
+                select(GlossaryTerm).where(
+                    GlossaryTerm.slug == term.slug,
+                    GlossaryTerm.locale == term.locale,
+                )
+            )
+            if stored is None:
+                self._session.add(
+                    GlossaryTerm(
+                        slug=term.slug,
+                        locale=term.locale,
+                        term=term.term,
+                        short_definition=term.kid_definition,
+                        long_definition=term.formal_definition,
+                    )
+                )
+                continue
+            stored.term = term.term
+            stored.short_definition = term.kid_definition
+            stored.long_definition = term.formal_definition
 
     async def _track(self, data: TrackMetadata, cache: dict[str, Track]) -> Track:
         slug = data.slug

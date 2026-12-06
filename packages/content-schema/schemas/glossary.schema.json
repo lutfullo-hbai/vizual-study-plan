@@ -23,10 +23,11 @@
       "properties": {
         "slug": {
           "type": "string",
+          "maxLength": 120,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "locale": { "enum": ["uz", "ru", "en"] },
-        "term": { "type": "string", "minLength": 1 },
+        "term": { "type": "string", "minLength": 1, "maxLength": 200 },
         "kid_definition": { "type": "string", "minLength": 1 },
         "formal_definition": { "type": "string", "minLength": 1 }
       },

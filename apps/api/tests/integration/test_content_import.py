@@ -9,6 +9,7 @@ from testcontainers.community.postgres import PostgresContainer
 from app.domain.exceptions.catalog import CatalogAmbiguousError
 from app.infrastructure.db.base import Base
 from app.infrastructure.db.models import (
+    GlossaryTerm,
     Lesson,
     LessonPrerequisite,
     LessonTranslation,
@@ -19,6 +20,7 @@ from app.infrastructure.db.repositories.content_import_repository import (
     SqlAlchemyContentImportRepository,
 )
 from app.infrastructure.db.repositories.content_repository import SqlAlchemyContentRepository
+from app.infrastructure.db.repositories.glossary_repository import SqlAlchemyGlossaryRepository
 from app.infrastructure.db.repositories.roadmap_repository import SqlAlchemyRoadmapRepository
 from app.scripts.content_source import load_content
 
@@ -46,7 +48,11 @@ async def db_session(postgres_url: str) -> AsyncIterator[AsyncSession]:
         await engine.dispose()
 
 
-def _write_content(root: Path, body: str = "Dars matni.") -> None:
+def _write_content(
+    root: Path,
+    body: str = "Dars matni.",
+    kid_definition: str = "Nomli quti",
+) -> None:
     lesson_dir = root / "ai-basics" / "intro" / "first-lesson"
     lesson_dir.mkdir(parents=True, exist_ok=True)
     (root / "ai-basics" / "track.yaml").write_text(
@@ -69,7 +75,19 @@ def _write_content(root: Path, body: str = "Dars matni.") -> None:
         "scene.json": '{"id":"intro-scene"}',
         "quiz.yaml": "{}",
         "practice.py": "answer = 1\n",
-        "glossary.yaml": "{}",
+        "glossary.yaml": (
+            "terms:\n"
+            "  - slug: variable\n"
+            "    locale: uz\n"
+            "    term: O'zgaruvchi\n"
+            f"    kid_definition: {kid_definition}\n"
+            "    formal_definition: Qiymat saqlovchi nomlangan joy\n"
+            "  - slug: variable\n"
+            "    locale: en\n"
+            "    term: Variable\n"
+            "    kid_definition: A named box\n"
+            "    formal_definition: A named location that stores a value\n"
+        ),
     }.items():
         (lesson_dir / name).write_text(contents, encoding="utf-8")
 
@@ -84,8 +102,17 @@ async def test_import_is_idempotent_and_updates_changed_content(
 
     assert await repository.import_lessons(first) == dict(created=1, updated=0, unchanged=0)
     await db_session.commit()
+    stored_term = await db_session.scalar(select(GlossaryTerm).where(GlossaryTerm.locale == "uz"))
+    assert stored_term is not None
+    assert stored_term.slug == "variable"
+    assert stored_term.short_definition == "Nomli quti"
+    assert stored_term.long_definition == "Qiymat saqlovchi nomlangan joy"
     assert await repository.import_lessons(first) == dict(created=0, updated=0, unchanged=1)
-    _write_content(tmp_path, body="Yangilangan dars matni.")
+    _write_content(
+        tmp_path,
+        body="Yangilangan dars matni.",
+        kid_definition="Nom yozilgan quti",
+    )
     changed = load_content(tmp_path)
     assert await repository.import_lessons(changed) == dict(created=0, updated=1, unchanged=0)
     await db_session.commit()
@@ -95,6 +122,16 @@ async def test_import_is_idempotent_and_updates_changed_content(
     translation = await db_session.scalar(select(LessonTranslation))
     assert translation is not None
     assert translation.body_mdx == "Yangilangan dars matni.\n"
+    stored_term = await db_session.scalar(select(GlossaryTerm).where(GlossaryTerm.locale == "uz"))
+    assert stored_term is not None
+    assert stored_term.short_definition == "Nom yozilgan quti"
+    glossary = SqlAlchemyGlossaryRepository(db_session)
+    page = await glossary.list_terms("uz", None, 1)
+    assert [term.slug for term in page.items] == ["variable"]
+    assert page.next_cursor is None
+    assert (await glossary.get_term("variable", "uz")).kid_definition == "Nom yozilgan quti"
+    english_page = await glossary.list_terms("en", None, 1)
+    assert [term.locale for term in english_page.items] == ["en"]
 
 
 @pytest.mark.asyncio
