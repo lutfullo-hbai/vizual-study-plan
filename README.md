@@ -41,7 +41,7 @@ apps/
   api/      # FastAPI (Clean Architecture)
   web/      # Next.js
 packages/   # scenes, ui, content-schema
-content/    # dars kontenti (MDX + scene.json + quiz.yaml)
+content/    # dars kontenti (MDX + scene.json + quiz.yaml + practice.py + glossary.yaml)
 infra/      # infra fayllar
 docs/       # ADR va hujjatlar
 ```
