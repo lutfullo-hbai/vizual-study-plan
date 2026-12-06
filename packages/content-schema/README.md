@@ -6,6 +6,7 @@ Sxemalar JSON Schema Draft 2020-12 formatida.
 ## Sxemalar
 
 - `schemas/lesson-frontmatter.schema.json` — `lesson.mdx` YAML frontmatter.
+- `schemas/track.schema.json` va `schemas/module.schema.json` — katalog metadata.
 - `schemas/scene.schema.json` — `scene.json`; 7 tagacha captionli qadam va
   kamida bitta `predict` boshqaruvi.
 - `schemas/quiz.schema.json` — `quiz.yaml`; aynan 3 ta savol.
@@ -25,14 +26,22 @@ fayl joylashuvi keyingi localization vazifasida belgilanadi.
 ## Papka tuzilmasi
 
 ```text
-content/<track>/<module>/<lesson-slug>/
-├── lesson.mdx
-├── scene.json
-├── quiz.yaml
-├── practice.py
-└── glossary.yaml
+content/<track>/
+├── track.yaml
+└── <module>/
+    ├── module.yaml
+    └── <lesson-slug>/
+        ├── lesson.mdx
+        ├── scene.json
+        ├── quiz.yaml
+        ├── practice.py
+        └── glossary.yaml
 ```
 
+`track.yaml` va `module.yaml` metadata maydonlari tegishli JSON Schema bilan
+tekshiriladi. Har ikkisi `slug`, `title`, `summary`, `order`, va `status`
+saqlaydi; modul `level` hamda `estimatedMinutes` ni ham olishi mumkin.
+
 `lesson.mdx` frontmatter'dan keyin `<Hook>`, `<Scene>`, `<Practice>`, va
-`<Recall>` bloklarini shu tartibda saqlaydi. Importer va content-lint keyingi M2
-vazifalarida shu sxemalarni ishlatadi.
+`<Recall>` bloklarini shu tartibda saqlaydi. Importer katalog manifestlari va
+frontmatter'ni tekshiradi; barcha JSON Schema qoidalarini content-lint tekshiradi.
