@@ -24,9 +24,11 @@ from app.infrastructure.db.catalog_relations import (
     ModuleTranslation,
     TrackTranslation,
 )
+from app.infrastructure.db.content_import_model import ContentImport
 from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
 
 __all__ = [
+    "ContentImport",
     "Enrollment",
     "GlossaryTerm",
     "Lesson",
