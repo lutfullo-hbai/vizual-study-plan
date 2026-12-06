@@ -13,6 +13,9 @@ dependencies = [
   "alembic>=1.13.2",
   "redis>=5.0.8",
   "structlog>=24.4.0",
+  "pyjwt>=2.9.0",
+  "argon2-cffi>=23.1.0",
+  "email-validator>=2.2.0",
 ]
 
 [project.optional-dependencies]
@@ -34,12 +37,16 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+cache_dir = "/tmp/pytest_cache"
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
 warn_unused_configs = true
 mypy_path = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [build-system]
 requires = ["setuptools>=68"]
