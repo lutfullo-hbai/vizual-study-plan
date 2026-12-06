@@ -9,9 +9,7 @@ class Settings(BaseSettings):
     api_host: str = "0.0.0.0"
     api_port: int = 8000
     cors_origins: str = "http://localhost:3000"
-    database_url: str = (
-        "postgresql+asyncpg://visual_academy:change-me@postgres:5432/visual_academy"
-    )
+    database_url: str = "postgresql+asyncpg://visual_academy:change-me@postgres:5432/visual_academy"
     redis_url: str = "redis://redis:6379/0"
 
     @property
