@@ -3,7 +3,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     RUFF_CACHE_DIR=/tmp/ruff_cache \
-    MYPY_CACHE_DIR=/tmp/mypy_cache
+    MYPY_CACHE_DIR=/tmp/mypy_cache \
+    COVERAGE_FILE=/tmp/.coverage
 WORKDIR /app
 
 RUN addgroup --system app && adduser --system --ingroup app app

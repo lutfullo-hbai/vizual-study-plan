@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime
-from typing import Any, cast
+from time import time_ns
 
 from sqlalchemy import (
     Boolean,
@@ -22,10 +23,27 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.db.base import Base
 
+UUID_TIMESTAMP_MASK = (1 << 48) - 1
+UUID_VERSION_7 = 0x7
+UUID_VERSION_SHIFT = 76
+UUID_VARIANT_RFC_4122 = 0b10
+UUID_VARIANT_SHIFT = 62
+UUID_RANDOM_A_BITS = 12
+UUID_RANDOM_B_BITS = 62
+
 
 def uuid_pk() -> uuid.UUID:
-    uuid_factory = cast(Any, uuid)
-    return cast(uuid.UUID, uuid_factory.uuid7())
+    timestamp_ms = (time_ns() // 1_000_000) & UUID_TIMESTAMP_MASK
+    random_a = secrets.randbits(UUID_RANDOM_A_BITS)
+    random_b = secrets.randbits(UUID_RANDOM_B_BITS)
+    value = (
+        (timestamp_ms << 80)
+        | (UUID_VERSION_7 << UUID_VERSION_SHIFT)
+        | (random_a << 64)
+        | (UUID_VARIANT_RFC_4122 << UUID_VARIANT_SHIFT)
+        | random_b
+    )
+    return uuid.UUID(int=value)
 
 
 class TimestampMixin:
