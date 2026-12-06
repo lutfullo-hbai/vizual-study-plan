@@ -53,3 +53,9 @@ class LessonSummary:
     summary: str
     order_no: int
     estimated_minutes: int
+
+
+@dataclass(frozen=True, slots=True)
+class LessonDetail(LessonSummary):
+    body_mdx: str
+    scene_key: str | None

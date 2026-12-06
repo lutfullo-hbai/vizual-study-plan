@@ -7,6 +7,10 @@ class ListLessons:
         self._content = content
 
     async def execute(
-        self, module_slug: str, cursor: str | None, limit: int
+        self,
+        module_slug: str,
+        cursor: str | None,
+        limit: int,
+        track_slug: str | None = None,
     ) -> CursorPage[LessonSummary]:
-        return await self._content.list_lessons(module_slug, cursor, limit)
+        return await self._content.list_lessons(module_slug, cursor, limit, track_slug)

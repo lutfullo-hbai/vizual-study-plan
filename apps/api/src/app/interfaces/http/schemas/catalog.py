@@ -34,3 +34,8 @@ class LessonOut(BaseModel):
     summary: str
     order_no: int
     estimated_minutes: int
+
+
+class LessonDetailOut(LessonOut):
+    body_mdx: str
+    scene_key: str | None

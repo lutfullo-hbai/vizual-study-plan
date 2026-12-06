@@ -5,6 +5,9 @@ from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.dto.catalog import CURSOR_PATTERN, CursorPage
+from app.application.use_cases.get_lesson import GetLesson
+from app.application.use_cases.get_module import GetModule
+from app.application.use_cases.get_track import GetTrack
 from app.application.use_cases.list_lessons import ListLessons
 from app.application.use_cases.list_modules import ListModules
 from app.application.use_cases.list_tracks import ListTracks
@@ -12,6 +15,7 @@ from app.infrastructure.db.repositories.content_repository import SqlAlchemyCont
 from app.infrastructure.db.session import get_db_session
 from app.interfaces.http.schemas.catalog import (
     CursorPageOut,
+    LessonDetailOut,
     LessonOut,
     ModuleOut,
     TrackOut,
@@ -58,3 +62,43 @@ async def list_lessons(
 ) -> CursorPageOut[LessonOut]:
     page = await ListLessons(_repo(session)).execute(module_slug, cursor, limit)
     return _page_out(page, LessonOut)
+
+
+@router.get(
+    "/tracks/{track_slug}/modules/{module_slug}/lessons",
+    response_model=CursorPageOut[LessonOut],
+)
+async def list_track_module_lessons(
+    track_slug: str,
+    module_slug: str,
+    session: DbSession,
+    cursor: Cursor = None,
+    limit: Limit = 20,
+) -> CursorPageOut[LessonOut]:
+    page = await ListLessons(_repo(session)).execute(
+        module_slug, cursor, limit, track_slug=track_slug
+    )
+    return _page_out(page, LessonOut)
+
+
+@router.get("/tracks/{track_slug}", response_model=TrackOut)
+async def get_track(track_slug: str, session: DbSession) -> TrackOut:
+    item = await GetTrack(_repo(session)).execute(track_slug)
+    return TrackOut.model_validate(item, from_attributes=True)
+
+
+@router.get("/tracks/{track_slug}/modules/{module_slug}", response_model=ModuleOut)
+async def get_module(track_slug: str, module_slug: str, session: DbSession) -> ModuleOut:
+    item = await GetModule(_repo(session)).execute(track_slug, module_slug)
+    return ModuleOut.model_validate(item, from_attributes=True)
+
+
+@router.get(
+    "/tracks/{track_slug}/modules/{module_slug}/lessons/{lesson_slug}",
+    response_model=LessonDetailOut,
+)
+async def get_lesson(
+    track_slug: str, module_slug: str, lesson_slug: str, session: DbSession
+) -> LessonDetailOut:
+    item = await GetLesson(_repo(session)).execute(track_slug, module_slug, lesson_slug)
+    return LessonDetailOut.model_validate(item, from_attributes=True)

@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from testcontainers.community.postgres import PostgresContainer
 
+from app.domain.exceptions.catalog import CatalogAmbiguousError
 from app.infrastructure.db.base import Base
 from app.infrastructure.db.models import Lesson, LessonTranslation, Module, Track
 from app.infrastructure.db.repositories.content_import_repository import (
@@ -117,6 +118,16 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
         for slug in ("intro", "review")
     ]
     db_session.add_all(modules)
+    db_session.add(
+        Module(
+            track_id=tracks[1].id,
+            slug="intro",
+            title="Another introduction",
+            order_no=1,
+            is_published=True,
+            status="published",
+        )
+    )
     await db_session.flush()
     lessons = [
         Lesson(
@@ -147,10 +158,15 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
 
     track_page = await repository.list_tracks(None, 1)
     module_page = await repository.list_modules("catalog-a", None, 1)
-    lesson_page = await repository.list_lessons("intro", None, 1)
+    lesson_page = await repository.list_lessons("intro", None, 1, track_slug="catalog-a")
+    track_detail = await repository.get_track("catalog-a")
+    module_detail = await repository.get_module("catalog-a", "intro")
+    lesson_detail = await repository.get_lesson("catalog-a", "intro", "first-lesson")
     next_track_page = await repository.list_tracks(track_page.next_cursor, 1)
     next_module_page = await repository.list_modules("catalog-a", module_page.next_cursor, 1)
-    next_lesson_page = await repository.list_lessons("intro", lesson_page.next_cursor, 1)
+    next_lesson_page = await repository.list_lessons(
+        "intro", lesson_page.next_cursor, 1, track_slug="catalog-a"
+    )
 
     assert [item.slug for item in track_page.items] == ["catalog-a"]
     assert track_page.next_cursor == "1:catalog-a"
@@ -161,3 +177,8 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
     assert [item.slug for item in lesson_page.items] == ["first-lesson"]
     assert lesson_page.next_cursor == "1:first-lesson"
     assert [item.slug for item in next_lesson_page.items] == ["second-lesson"]
+    assert track_detail.slug == "catalog-a"
+    assert module_detail.track_slug == "catalog-a"
+    assert lesson_detail.body_mdx == ""
+    with pytest.raises(CatalogAmbiguousError):
+        await repository.list_lessons("intro", None, 1)
