@@ -11,9 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     env:
       JWT_SECRET: local-development-key-not-for-production
+      DATABASE_URL: postgresql+asyncpg://visual_academy:change-me@localhost:5432/visual_academy
     defaults:
       run:
         working-directory: apps/api
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: visual_academy
+          POSTGRES_USER: visual_academy
+          POSTGRES_PASSWORD: change-me
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U visual_academy -d visual_academy"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +44,14 @@ jobs:
         run: mypy src
       - name: Test
         run: pytest
+      - name: PostgreSQL integration tests
+        run: pytest -m integration --no-cov
+      - name: Validate migrations
+        run: |
+          alembic upgrade head
+          alembic downgrade -1
+          alembic upgrade head
+          alembic check
 
   web:
     runs-on: ubuntu-latest

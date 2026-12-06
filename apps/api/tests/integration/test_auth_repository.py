@@ -15,7 +15,7 @@ pytestmark = pytest.mark.integration
 @pytest.fixture(scope="session")
 def postgres_url() -> Iterator[str]:
     with PostgresContainer("postgres:16-alpine") as postgres:
-        yield postgres.get_connection_url(driver="postgresql+asyncpg")
+        yield postgres.get_connection_url(driver="asyncpg")
 
 
 @pytest.fixture()
