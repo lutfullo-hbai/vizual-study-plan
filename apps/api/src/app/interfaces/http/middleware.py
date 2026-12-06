@@ -9,9 +9,11 @@ from starlette.responses import Response
 
 from app.domain.exceptions.auth import (
     EmailAlreadyExistsError,
+    InvalidAccessTokenError,
     InvalidAuthOriginError,
     InvalidCredentialsError,
     InvalidRefreshTokenError,
+    UserNotFoundError,
 )
 from app.domain.exceptions.catalog import CatalogNotFoundError
 
@@ -57,6 +59,28 @@ def problem(
 
 
 def register_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(InvalidAccessTokenError)
+    async def invalid_access_token_handler(
+        request: Request, exc: InvalidAccessTokenError
+    ) -> JSONResponse:
+        return problem(
+            status=401,
+            title="Invalid access token",
+            detail=str(exc),
+            code="invalid_access_token",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(UserNotFoundError)
+    async def user_not_found_handler(request: Request, exc: UserNotFoundError) -> JSONResponse:
+        return problem(
+            status=404,
+            title="User not found",
+            detail=str(exc),
+            code="user_not_found",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
     @app.exception_handler(EmailAlreadyExistsError)
     async def email_exists_handler(request: Request, exc: EmailAlreadyExistsError) -> JSONResponse:
         return problem(
