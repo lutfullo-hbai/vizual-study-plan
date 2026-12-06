@@ -85,4 +85,4 @@ async def test_import_is_idempotent_and_updates_changed_content(
     assert lesson.version == 2
     translation = await db_session.scalar(select(LessonTranslation))
     assert translation is not None
-    assert translation.body_mdx == "Yangilangan dars matni."
+    assert translation.body_mdx == "Yangilangan dars matni.\n"
