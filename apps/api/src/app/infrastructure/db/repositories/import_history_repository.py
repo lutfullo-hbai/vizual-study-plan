@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.application.dto.import_history import ContentImportRecord
+from app.application.dto.import_history import ContentImportPage, ContentImportRecord
 from app.domain.exceptions.catalog import CatalogNotFoundError
 from app.infrastructure.db.models import ContentImport, uuid_pk
 
@@ -56,6 +56,18 @@ class SqlAlchemyImportHistoryRepository:
         record.status = "failed"
         record.stats = {}
         record.finished_at = datetime.now(UTC)
+
+    async def list_imports(self, cursor: UUID | None, limit: int) -> ContentImportPage:
+        statement = select(ContentImport).order_by(ContentImport.id.desc()).limit(limit + 1)
+        if cursor is not None:
+            statement = statement.where(ContentImport.id < cursor)
+        records = list((await self._session.scalars(statement)).all())
+        has_next = len(records) > limit
+        items = records[:limit]
+        return ContentImportPage(
+            items=[self._record(record) for record in items],
+            next_cursor=str(items[-1].id) if has_next else None,
+        )
 
     async def _required(self, import_id: UUID) -> ContentImport:
         record = await self._session.get(ContentImport, import_id)

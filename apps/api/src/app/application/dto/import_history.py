@@ -12,3 +12,9 @@ class ContentImportRecord:
     stats: dict[str, int]
     created_at: datetime
     finished_at: datetime | None
+
+
+@dataclass(frozen=True, slots=True)
+class ContentImportPage:
+    items: list[ContentImportRecord]
+    next_cursor: str | None

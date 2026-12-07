@@ -8,6 +8,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 
 from app.domain.exceptions.auth import (
+    AdminAccessRequiredError,
     EmailAlreadyExistsError,
     InvalidAccessTokenError,
     InvalidAuthOriginError,
@@ -16,6 +17,10 @@ from app.domain.exceptions.auth import (
     UserNotFoundError,
 )
 from app.domain.exceptions.catalog import CatalogAmbiguousError, CatalogNotFoundError
+from app.domain.exceptions.import_history import (
+    ContentImportConflictError,
+    ContentImportFailedError,
+)
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -68,6 +73,42 @@ def register_exception_handlers(app: FastAPI) -> None:
             title="Invalid access token",
             detail=str(exc),
             code="invalid_access_token",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(AdminAccessRequiredError)
+    async def admin_access_required_handler(
+        request: Request, exc: AdminAccessRequiredError
+    ) -> JSONResponse:
+        return problem(
+            status=403,
+            title="Administrator access required",
+            detail=str(exc),
+            code="admin_access_required",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(ContentImportConflictError)
+    async def content_import_conflict_handler(
+        request: Request, exc: ContentImportConflictError
+    ) -> JSONResponse:
+        return problem(
+            status=409,
+            title="Content import conflict",
+            detail=str(exc),
+            code="content_import_conflict",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(ContentImportFailedError)
+    async def content_import_failed_handler(
+        request: Request, exc: ContentImportFailedError
+    ) -> JSONResponse:
+        return problem(
+            status=422,
+            title="Content import failed",
+            detail=str(exc),
+            code="content_import_failed",
             request_id=getattr(request.state, "request_id", "unknown"),
         )
 
