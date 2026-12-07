@@ -15,16 +15,38 @@ from app.infrastructure.db.models import (
     LessonTranslation,
     Module,
     Track,
+    User,
 )
 from app.infrastructure.db.repositories.content_import_repository import (
     SqlAlchemyContentImportRepository,
 )
 from app.infrastructure.db.repositories.content_repository import SqlAlchemyContentRepository
 from app.infrastructure.db.repositories.glossary_repository import SqlAlchemyGlossaryRepository
+from app.infrastructure.db.repositories.import_history_repository import (
+    SqlAlchemyImportHistoryRepository,
+)
 from app.infrastructure.db.repositories.roadmap_repository import SqlAlchemyRoadmapRepository
 from app.scripts.content_source import load_content
 
 pytestmark = pytest.mark.integration
+
+
+@pytest.mark.asyncio
+async def test_import_history_repository_reuses_idempotency_key(
+    db_session: AsyncSession,
+) -> None:
+    admin = User(email="admin@example.com", display_name="Admin", role="admin", is_active=True)
+    db_session.add(admin)
+    await db_session.flush()
+    repository = SqlAlchemyImportHistoryRepository(db_session)
+
+    record, created = await repository.begin("a" * 40, "idempotency-123", admin.id)
+    await db_session.commit()
+    replay, replay_created = await repository.begin("a" * 40, "idempotency-123", admin.id)
+
+    assert created is True
+    assert replay_created is False
+    assert replay.id == record.id
 
 
 @pytest.fixture(scope="session")

@@ -16,6 +16,7 @@ def test_catalog_schema_models_are_registered_for_alembic() -> None:
         "track_translations",
         "module_translations",
         "lesson_prerequisites",
+        "content_imports",
     }.issubset(Base.metadata.tables)
     assert {"icon", "status"}.issubset(Base.metadata.tables["tracks"].c.keys())
     assert {"level", "estimated_minutes", "status"}.issubset(

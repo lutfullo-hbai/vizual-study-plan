@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -14,6 +16,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
     database_url: str = "postgresql+asyncpg://visual_academy:change-me@postgres:5432/visual_academy"
     redis_url: str = "redis://redis:6379/0"
+    content_dir: Path = Path("/content")
     jwt_secret: SecretStr = Field(min_length=32)
     access_token_minutes: int = 15
     refresh_token_days: int = 14
