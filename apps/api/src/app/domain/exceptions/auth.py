@@ -27,6 +27,11 @@ class InvalidAccessTokenError(AuthError):
         super().__init__("The access token is invalid or expired.")
 
 
+class AdminAccessRequiredError(AuthError):
+    def __init__(self) -> None:
+        super().__init__("Administrator access is required.")
+
+
 class UserNotFoundError(AuthError):
     def __init__(self) -> None:
         super().__init__("The requested user was not found.")

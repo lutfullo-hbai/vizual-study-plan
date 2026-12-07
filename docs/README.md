@@ -8,5 +8,6 @@
 - [User profile API](./api-users-me.md) — joriy foydalanuvchi profili.
 - [Catalog API](./api-catalog.md) — tracks, modules, lessons va cursor pagination.
 - [Roadmap graph API](./api-roadmap.md) — katalog tugunlari va bog'liqliklari.
+- [Admin content import API](./api-content-imports.md) — admin import va import tarixi.
 - [M2 catalog schema](./db-schema-m2.md) — katalog metadata, tarjimalar va dars prerequisites.
 - Tutor qoidalari va runbook keyingi PRlarda qo'shiladi.

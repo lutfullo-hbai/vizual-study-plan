@@ -2,7 +2,7 @@ from typing import Protocol
 from uuid import UUID
 
 from app.application.dto.content_import import LessonBundle
-from app.application.dto.import_history import ContentImportRecord
+from app.application.dto.import_history import ContentImportPage, ContentImportRecord
 
 
 class ContentBundleSource(Protocol):
@@ -21,6 +21,8 @@ class ImportHistoryRepository(Protocol):
     async def succeed(self, import_id: UUID, stats: dict[str, int]) -> ContentImportRecord: ...
 
     async def fail(self, import_id: UUID) -> None: ...
+
+    async def list_imports(self, cursor: UUID | None, limit: int) -> ContentImportPage: ...
 
 
 class ContentImportUnitOfWork(Protocol):

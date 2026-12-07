@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
+from uuid import UUID
 
 import pytest
 from sqlalchemy import select
@@ -47,6 +48,29 @@ async def test_import_history_repository_reuses_idempotency_key(
     assert created is True
     assert replay_created is False
     assert replay.id == record.id
+
+
+@pytest.mark.asyncio
+async def test_import_history_repository_paginates_by_uuidv7(
+    db_session: AsyncSession,
+) -> None:
+    admin = User(email="history-admin@example.com", display_name="Admin", role="admin")
+    db_session.add(admin)
+    await db_session.flush()
+    repository = SqlAlchemyImportHistoryRepository(db_session)
+    created = [
+        await repository.begin("a" * 40, f"history-key-{index}", admin.id) for index in range(3)
+    ]
+    await db_session.commit()
+    expected_ids = sorted((record.id for record, _ in created), reverse=True)
+
+    first_page = await repository.list_imports(None, 2)
+    next_page = await repository.list_imports(UUID(first_page.next_cursor), 2)
+
+    assert [record.id for record in first_page.items] == expected_ids[:2]
+    assert first_page.next_cursor == str(expected_ids[1])
+    assert [record.id for record in next_page.items] == expected_ids[2:]
+    assert next_page.next_cursor is None
 
 
 @pytest.fixture(scope="session")
