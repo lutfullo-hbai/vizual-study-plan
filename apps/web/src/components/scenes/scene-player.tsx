@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useState } from "react";
+import { Fragment, useEffect, useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { SceneActor, SceneDocument } from "@/lib/scenes/types";
 import { formatSceneValue, predictPrompt } from "@/lib/scenes/predict";
@@ -24,14 +24,23 @@ function ActorView({
   actor,
   state,
   hideValue = false,
+  flowIndex,
 }: {
   actor: SceneActor;
   state: ActorState;
   hideValue?: boolean;
+  flowIndex?: number;
 }) {
   const value = hideValue ? null : formatSceneValue(state.value);
+  const isFlow = actor.type === "flow";
   return (
-    <div className="scene-actor" data-actor-type={actor.type}>
+    <div
+      className={`scene-actor${isFlow ? " flow-node" : ""}`}
+      data-actor-type={actor.type}
+    >
+      {isFlow && flowIndex !== undefined ? (
+        <span className="flow-step">{flowIndex + 1}</span>
+      ) : null}
       <span className="scene-actor-label">{actor.label}</span>
       {value !== null ? (
         <span className="scene-actor-value">{value}</span>
@@ -97,19 +106,34 @@ export function ScenePlayer({
     onSliderChange?.(control, value);
   }
 
+  const visibleActors = scene.actors.filter(
+    (actor) => state.actors[actor.id]?.visible,
+  );
+  const flowIndexById = new Map(
+    visibleActors
+      .filter((actor) => actor.type === "flow")
+      .map((actor, index) => [actor.id, index]),
+  );
+  const isFlow = flowIndexById.size > 0;
+
   return (
     <section className="scene-player" aria-label={scene.id}>
-      <div className="scene-stage">
-        {scene.actors
-          .filter((actor) => state.actors[actor.id]?.visible)
-          .map((actor) => (
+      <div className={`scene-stage${isFlow ? " flow" : ""}`}>
+        {visibleActors.map((actor, index) => (
+          <Fragment key={actor.id}>
             <ActorView
-              key={actor.id}
               actor={actor}
               state={state.actors[actor.id]}
               hideValue={predictPending}
+              flowIndex={flowIndexById.get(actor.id)}
             />
-          ))}
+            {actor.type === "flow" && index < visibleActors.length - 1 ? (
+              <span className="flow-arrow" aria-hidden="true">
+                →
+              </span>
+            ) : null}
+          </Fragment>
+        ))}
       </div>
       <p className="scene-caption" aria-live="polite">
         {step.caption}

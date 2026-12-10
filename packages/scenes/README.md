@@ -25,6 +25,7 @@ TypeScript tiplari va runtime validator: `apps/web/src/lib/scenes/`
 Qoidalar:
 
 - `actors` — kamida bitta; `id`/`type` slug, `label` bo'sh emas, id'lar takrorlanmaydi.
+  `flow` turidagi actorlar tartib raqamli tugunlar sifatida strelkalar bilan ulanadi.
 - `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
   caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
 - `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`

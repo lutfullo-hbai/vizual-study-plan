@@ -519,3 +519,26 @@ h1 {
   color: var(--text-muted);
   font-size: 12px;
 }
+.scene-stage.flow {
+  align-items: center;
+}
+.flow-arrow {
+  color: var(--text-muted);
+  font-size: 22px;
+  font-weight: 700;
+}
+.scene-actor.flow-node {
+  border-radius: 999px;
+  min-width: 120px;
+}
+.flow-step {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
+}

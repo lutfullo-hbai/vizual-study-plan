@@ -49,3 +49,42 @@ export default meta;
 type Story = StoryObj<typeof ScenePlayer>;
 
 export const Default: Story = {};
+
+const flowScene: SceneDocument = {
+  id: "flow-scene",
+  actors: [
+    { id: "kirish", type: "flow", label: "Kirish" },
+    { id: "tahlil", type: "flow", label: "Tahlil" },
+    { id: "natija", type: "flow", label: "Natija" },
+  ],
+  steps: [
+    {
+      caption: "Birinchi tugun paydo bo‘ladi.",
+      do: [{ type: "show", actor: "kirish" }],
+    },
+    {
+      caption: "Ikkinchi tugun ulanadi.",
+      do: [{ type: "show", actor: "tahlil" }],
+    },
+    {
+      caption: "Uchinchi tugun ulanadi.",
+      do: [{ type: "show", actor: "natija" }],
+    },
+    {
+      caption: "Natija tayyor bo‘ladi.",
+      do: [{ type: "set", actor: "natija", value: "Tayyor" }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "Oxirgi tugunda nima chiqadi?",
+      options: ["Tayyor", "Bo‘sh"],
+      answer: "Tayyor",
+    },
+  ],
+};
+
+export const Flow: Story = {
+  args: { scene: flowScene },
+};
