@@ -6,6 +6,7 @@ import {
   createPlaybackState,
   initialActorStates,
   makePlaybackReducer,
+  stepKeyAction,
 } from "./player";
 
 function scene(): SceneDocument {
@@ -55,6 +56,15 @@ describe("actor states", () => {
       quti: { visible: false, value: 5 },
     });
     expect(actorStatesAtStep(doc, 99)).toEqual(actorStatesAtStep(doc, 3));
+  });
+});
+
+describe("stepKeyAction", () => {
+  it("maps arrow and home keys to playback actions", () => {
+    expect(stepKeyAction("ArrowRight")).toEqual({ type: "next" });
+    expect(stepKeyAction("ArrowLeft")).toEqual({ type: "prev" });
+    expect(stepKeyAction("Home")).toEqual({ type: "restart" });
+    expect(stepKeyAction("Enter")).toBeNull();
   });
 });
 

@@ -62,6 +62,8 @@
     "step": "{current} / {total}",
     "correct": "Correct!",
     "incorrect": "Not quite. The answer is {answer}.",
-    "terminalWelcome": "Welcome to the terminal! Commands: help, ls, cat."
+    "terminalWelcome": "Welcome to the terminal! Commands: help, ls, cat.",
+    "keyboardHint": "Keyboard: ← previous, → next step, Home — restart.",
+    "textAlternative": "Scene as text"
   }
 }

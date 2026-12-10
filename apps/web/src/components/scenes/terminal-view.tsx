@@ -25,7 +25,8 @@ function TerminalSession({ actor }: { actor: SceneActor }) {
     }
 
     const terminal = new Terminal({
-      cursorBlink: true,
+      cursorBlink: !window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches,
       fontSize: 14,
       fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
       theme: {

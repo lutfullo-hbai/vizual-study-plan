@@ -62,6 +62,8 @@
     "step": "{current} / {total}",
     "correct": "Верно!",
     "incorrect": "Неверно. Правильный ответ: {answer}.",
-    "terminalWelcome": "Добро пожаловать в терминал! Команды: help, ls, cat."
+    "terminalWelcome": "Добро пожаловать в терминал! Команды: help, ls, cat.",
+    "keyboardHint": "Клавиши: ← — назад, → — вперёд, Home — сначала.",
+    "textAlternative": "Сцена в текстовом виде"
   }
 }

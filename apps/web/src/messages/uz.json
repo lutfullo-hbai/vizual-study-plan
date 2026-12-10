@@ -59,6 +59,8 @@
     "step": "{current} / {total}",
     "correct": "To‘g‘ri!",
     "incorrect": "Noto‘g‘ri. To‘g‘ri javob: {answer}.",
-    "terminalWelcome": "Terminalga xush kelibsiz! Buyruqlar: help, ls, cat."
+    "terminalWelcome": "Terminalga xush kelibsiz! Buyruqlar: help, ls, cat.",
+    "keyboardHint": "Klaviatura: ← oldingi, → keyingi qadam, Home — boshidan.",
+    "textAlternative": "Sahna matn ko‘rinishida"
   }
 }
