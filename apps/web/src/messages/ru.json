@@ -148,5 +148,19 @@
     "markComplete": "Сделано",
     "nextStep": "Следующий шаг",
     "genericError": "Что-то пошло не так. Попробуйте ещё раз."
+  },
+  "Tutor": {
+    "title": "AI-репетитор",
+    "welcome": "Задайте вопрос по уроку.",
+    "placeholder": "Напишите вопрос…",
+    "send": "Отправить",
+    "explainSimpler": "Объясни проще",
+    "explainSimplerPrompt": "Объясни это проще.",
+    "giveExample": "Приведи пример",
+    "giveExamplePrompt": "Приведи небольшой пример.",
+    "typing": "Репетитор печатает…",
+    "signInRequired": "Войдите, чтобы задать вопрос.",
+    "signIn": "Войти",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз."
   }
 }

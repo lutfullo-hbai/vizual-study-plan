@@ -32,7 +32,10 @@ test("register → lesson → quiz → progress", async ({ page }) => {
   await page
     .getByLabel("Qiymat saqlaydigan nomli narsa nima?")
     .fill("O'zgaruvchi");
-  await page.getByRole("button", { name: "Yuborish" }).click();
+  await page
+    .locator(".quiz-section")
+    .getByRole("button", { name: "Yuborish" })
+    .click();
   await expect(page.locator(".quiz-result")).toContainText("100%");
   await expect(page.locator(".quiz-result")).toContainText("O‘tdingiz!");
 

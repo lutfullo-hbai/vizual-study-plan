@@ -5,6 +5,7 @@ import { LessonBody } from "@/components/lesson/lesson-body";
 import { QuizSection } from "@/components/quiz/quiz-section";
 import { LessonProgressSection } from "@/components/progress/lesson-progress-section";
 import { FeynmanStep } from "@/components/progress/feynman-step";
+import { TutorPanel } from "@/components/tutor/tutor-panel";
 
 export default async function LessonPage({
   params,
@@ -76,6 +77,11 @@ export default async function LessonPage({
           lessonSlug={lessonSlug}
         />
         <FeynmanStep
+          trackSlug={trackSlug}
+          moduleSlug={moduleSlug}
+          lessonSlug={lessonSlug}
+        />
+        <TutorPanel
           trackSlug={trackSlug}
           moduleSlug={moduleSlug}
           lessonSlug={lessonSlug}
