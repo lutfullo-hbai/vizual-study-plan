@@ -15,6 +15,7 @@ from app.application.prompts import (
     TUTOR_PROMPT_VERSION,
     TUTOR_SYSTEM_PROMPT_V1,
     build_tutor_messages,
+    help_level_for_attempts,
     learner_level,
 )
 from app.application.use_cases.indexing import SearchContent
@@ -41,6 +42,14 @@ def test_learner_level_thresholds() -> None:
     assert learner_level(1) == "intermediate"
     assert learner_level(4) == "intermediate"
     assert learner_level(5) == "advanced"
+
+
+def test_help_level_ladder() -> None:
+    assert help_level_for_attempts(0) == 1
+    assert help_level_for_attempts(1) == 1
+    assert help_level_for_attempts(2) == 2
+    assert help_level_for_attempts(3) == 3
+    assert help_level_for_attempts(10) == 3
 
 
 def test_build_tutor_messages_substitutes_placeholders() -> None:

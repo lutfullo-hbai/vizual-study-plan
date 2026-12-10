@@ -17,6 +17,11 @@ def learner_level(completed_lessons: int) -> str:
     return "advanced"
 
 
+def help_level_for_attempts(attempts: int) -> int:
+    """Three-level hint ladder: 1st attempt hints, 2nd partial path, 3rd+ full solution."""
+    return min(3, max(1, attempts))
+
+
 def build_tutor_messages(
     *,
     history: list[LlmMessage],

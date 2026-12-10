@@ -1198,3 +1198,4 @@ async def test_tutor_conversation_flow_with_rag_and_fake_llm(
     ).execute(user_id, conversation.id, "Yana yozing", locale="uz")
     await db_session.commit()
     assert "O'zgaruvchi qiymat saqlaydigan nomli quti." in captured[0].content
+    assert "Yordam darajasi 2" in captured[0].content
