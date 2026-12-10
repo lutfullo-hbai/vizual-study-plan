@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Card } from "@/components/ui/card";
 
 const MODULE_IDS = ["phase-0", "phase-1", "phase-2", "phase-3"] as const;
 
@@ -24,10 +25,10 @@ export default async function Home({
         <p className="lead">{t("lead")}</p>
         <div className="grid">
           {modules.map((module) => (
-            <article key={module.id} className="card">
+            <Card key={module.id} className="phase-card">
               <p className="card-id">{module.title}</p>
               <h2>{module.note}</h2>
-            </article>
+            </Card>
           ))}
         </div>
       </div>
