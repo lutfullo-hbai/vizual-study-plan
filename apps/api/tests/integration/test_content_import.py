@@ -12,6 +12,7 @@ from app.application.dto.content_import import LessonBundle
 from app.domain.exceptions.catalog import CatalogAmbiguousError
 from app.infrastructure.db.base import Base
 from app.infrastructure.db.models import (
+    Achievement,
     GlossaryTerm,
     Lesson,
     LessonPrerequisite,
@@ -23,9 +24,11 @@ from app.infrastructure.db.models import (
     QuestionOption,
     Quiz,
     QuizAttempt,
+    Streak,
     Track,
     TrackTranslation,
     User,
+    UserAchievement,
 )
 from app.infrastructure.db.repositories.content_import_repository import (
     SqlAlchemyContentImportRepository,
@@ -622,3 +625,37 @@ async def test_progress_upsert_and_summary(db_session: AsyncSession, tmp_path: P
     assert summary.total_count == 1
     assert summary.percent == 100
     assert summary.lessons[0].status == "completed"
+
+
+@pytest.mark.asyncio
+async def test_streaks_and_achievements_schema(db_session: AsyncSession) -> None:
+    user = User(email="streaks@example.com", display_name="Streaks", role="learner")
+    achievement = Achievement(
+        code="first-lesson",
+        title="Birinchi dars",
+        condition={"type": "lesson_completed", "count": 1},
+    )
+    db_session.add_all([user, achievement])
+    await db_session.commit()
+
+    earned = UserAchievement(user_id=user.id, achievement_id=achievement.id)
+    streak = Streak(user_id=user.id, current=3, longest=5)
+    db_session.add_all([earned, streak])
+    await db_session.commit()
+    assert earned.earned_at is not None
+    assert streak.last_active_date is None
+    user_id, achievement_id = user.id, achievement.id
+
+    db_session.add(UserAchievement(user_id=user_id, achievement_id=achievement_id))
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()
+
+    other = User(email="streaks2@example.com", display_name="Other", role="learner")
+    db_session.add(other)
+    await db_session.flush()
+    broken = Streak(user_id=other.id, current=9, longest=5)
+    db_session.add(broken)
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()

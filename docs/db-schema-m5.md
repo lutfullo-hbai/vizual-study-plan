@@ -31,3 +31,15 @@ lands with the quiz backend in M5-03).
 
 Deleting a lesson cascades to its quiz, questions, options, attempts, and
 progress rows. Deleting a user cascades their attempts and progress.
+
+## Streaks and achievements (M5-06a)
+
+Migration `20261206_0008` adds:
+
+- `achievements` — definitions keyed by unique `code`, with `title` and a
+  `condition` jsonb describing the earning rule.
+- `user_achievements` — one earn row per `(user_id, achievement_id)` pair
+  (unique), with `earned_at`.
+- `streaks` — one row per user (`user_id` PK): `current` and `longest`
+  streak lengths (with `longest >= current` enforced) and
+  `last_active_date` driving consecutive-day calculation.
