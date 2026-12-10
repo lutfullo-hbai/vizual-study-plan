@@ -971,3 +971,33 @@ h1 {
   color: var(--ink);
   font-weight: 700;
 }
+.review-list {
+  display: grid;
+  gap: var(--space-md);
+}
+.review-prompt {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.review-answer {
+  display: grid;
+  gap: var(--space-sm);
+}
+.review-answer p,
+.review-answer ul {
+  margin: 0;
+}
+.review-answer-label {
+  font-weight: 700;
+  color: var(--accent);
+}
+.review-grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.review-done {
+  font-size: 18px;
+  font-weight: 700;
+}
