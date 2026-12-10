@@ -25,6 +25,7 @@ const scene: SceneDocument = {
       options: ["5", "42"],
       answer: "5",
     },
+    { type: "slider", label: "Tezlik", min: 0, max: 10, step: 1, default: 5 },
   ],
 };
 
