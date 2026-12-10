@@ -65,5 +65,13 @@
     "terminalWelcome": "Welcome to the terminal! Commands: help, ls, cat.",
     "keyboardHint": "Keyboard: ← previous, → next step, Home — restart.",
     "textAlternative": "Scene as text"
+  },
+  "Lesson": {
+    "loadError": "Could not load the lesson. Please try again later.",
+    "minutes": "{count, plural, one {# minute} other {# minutes}}",
+    "practice": "Practice",
+    "practiceSoon": "Practice is coming soon.",
+    "recall": "Remember",
+    "sceneUnavailable": "Scene not found."
   }
 }
