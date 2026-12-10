@@ -1,0 +1,13 @@
+slug: ai-basics
+title: AI asoslari
+summary: Sun'iy intellektga birinchi qadam.
+order: 0
+icon: sparkles
+status: published
+translations:
+  - locale: ru
+    title: Основы AI
+    summary: Первый шаг в искусственный интеллект.
+  - locale: en
+    title: AI basics
+    summary: A first step into artificial intelligence.

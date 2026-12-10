@@ -164,8 +164,7 @@ async def _assert_catalog_translations(
     module = await db_session.scalar(select(Module).where(Module.slug == "intro"))
     lesson = await db_session.scalar(select(Lesson).where(Lesson.slug == "first-lesson"))
     assert track is not None and module is not None and lesson is not None
-    lesson.is_published = True
-    await db_session.flush()
+    assert lesson.is_published is True
     track_ru = await db_session.scalar(
         select(TrackTranslation).where(
             TrackTranslation.track_id == track.id, TrackTranslation.locale == "ru"
@@ -381,3 +380,39 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
     assert roadmap.edges[-1].type == "prerequisite"
     with pytest.raises(CatalogAmbiguousError):
         await repository.list_lessons("intro", "uz", None, 1)
+
+
+@pytest.mark.asyncio
+async def test_sample_phase0_content_is_importable_and_readable(
+    db_session: AsyncSession,
+) -> None:
+    root = Path(__file__).resolve().parents[4] / "content"
+    bundles = load_content(root)
+    repository = SqlAlchemyContentImportRepository(db_session)
+
+    assert await repository.import_lessons(bundles) == dict(created=1, updated=0, unchanged=0)
+    await db_session.commit()
+
+    lesson = await db_session.scalar(select(Lesson).where(Lesson.slug == "ozgaruvchi-nima"))
+    assert lesson is not None and lesson.is_published is True
+
+    content = SqlAlchemyContentRepository(db_session)
+    assert [item.slug for item in (await content.list_tracks("uz", None, 10)).items] == [
+        "ai-basics"
+    ]
+    assert [item.title for item in (await content.list_tracks("en", None, 10)).items] == [
+        "AI basics"
+    ]
+    assert [item.title for item in (await content.list_tracks("ru", None, 10)).items] == [
+        "Основы AI"
+    ]
+    lesson_detail = await content.get_lesson(
+        "ai-basics", "dasturlash-asoslari", "ozgaruvchi-nima", "ru"
+    )
+    assert lesson_detail.title == "Что такое переменная?"
+    assert "Как вы думаете" in lesson_detail.body_mdx
+
+    roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph("en")
+    assert next(node.title for node in roadmap.nodes if node.type == "lesson") == (
+        "What is a variable?"
+    )
