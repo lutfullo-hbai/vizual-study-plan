@@ -327,6 +327,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/tracks/{track_slug}/modules/{module_slug}/lessons/{lesson_slug}/progress": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Update Lesson Progress */
+    put: operations["update_lesson_progress_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__progress_put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/tracks/{track_slug}/modules/{module_slug}/lessons/{lesson_slug}/quiz": {
     parameters: {
       query?: never;
@@ -360,6 +377,23 @@ export interface paths {
     head?: never;
     /** Update Current User */
     patch: operations["update_current_user_api_v1_users_me_patch"];
+    trace?: never;
+  };
+  "/api/v1/users/me/progress": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get My Progress */
+    get: operations["get_my_progress_api_v1_users_me_progress_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   "/health/live": {
@@ -560,6 +594,23 @@ export interface components {
       /** Title */
       title: string;
     };
+    /** LessonProgressOut */
+    LessonProgressOut: {
+      /** Completed At */
+      completed_at: string | null;
+      /** Lesson Slug */
+      lesson_slug: string;
+      /** Module Slug */
+      module_slug: string;
+      /** Started At */
+      started_at: string | null;
+      /** Status */
+      status: string;
+      /** Time Spent S */
+      time_spent_s: number;
+      /** Track Slug */
+      track_slug: string;
+    };
     /** LoginRequest */
     LoginRequest: {
       /**
@@ -719,6 +770,16 @@ export interface components {
       /** Title */
       title: string;
     };
+    /** UpdateLessonProgressRequest */
+    UpdateLessonProgressRequest: {
+      /** Status */
+      status?: ("not_started" | "in_progress" | "completed") | null;
+      /**
+       * Time Spent S
+       * @default 0
+       */
+      time_spent_s: number;
+    };
     /** UserProfileOut */
     UserProfileOut: {
       /** Daily Goal Lessons */
@@ -748,6 +809,17 @@ export interface components {
       display_name?: string | null;
       /** Locale */
       locale?: ("uz" | "ru" | "en") | null;
+    };
+    /** UserProgressOut */
+    UserProgressOut: {
+      /** Completed Count */
+      completed_count: number;
+      /** Lessons */
+      lessons: components["schemas"]["LessonProgressOut"][];
+      /** Percent */
+      percent: number;
+      /** Total Count */
+      total_count: number;
     };
     /** ValidationError */
     ValidationError: {
@@ -1386,6 +1458,43 @@ export interface operations {
       };
     };
   };
+  update_lesson_progress_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__progress_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        track_slug: string;
+        module_slug: string;
+        lesson_slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateLessonProgressRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LessonProgressOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   get_quiz_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__quiz_get: {
     parameters: {
       query?: never;
@@ -1468,6 +1577,26 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_my_progress_api_v1_users_me_progress_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserProgressOut"];
         };
       };
     };
