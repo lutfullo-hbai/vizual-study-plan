@@ -54,6 +54,28 @@ describe("validateScene", () => {
     );
   });
 
+  it("rejects unknown tree parents and parent cycles", () => {
+    const unknownParent = validScene();
+    unknownParent.actors = [
+      { id: "root", type: "tree", label: "Ildiz" },
+      { id: "leaf", type: "tree", label: "Barg", parent: "missing" },
+    ];
+
+    expect(validateScene(unknownParent)).toContain(
+      'actors[1].parent: unknown actor "missing"',
+    );
+
+    const cyclic = validScene();
+    cyclic.actors = [
+      { id: "a", type: "tree", label: "A", parent: "b" },
+      { id: "b", type: "tree", label: "B", parent: "a" },
+    ];
+
+    expect(validateScene(cyclic)).toContain(
+      'actors: parent cycle detected at "a"',
+    );
+  });
+
   it("rejects actions referencing unknown actors", () => {
     const scene = validScene();
     scene.steps[0].do = [{ type: "show", actor: "missing" }];
