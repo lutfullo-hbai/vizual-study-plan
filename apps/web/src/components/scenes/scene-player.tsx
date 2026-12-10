@@ -5,6 +5,13 @@ import { useTranslations } from "next-intl";
 import type { SceneActor, SceneDocument } from "@/lib/scenes/types";
 import { formatSceneValue, predictPrompt } from "@/lib/scenes/predict";
 import {
+  initialSliderValues,
+  sliderControls,
+  type SliderControl,
+  type SliderValues,
+} from "@/lib/scenes/controls";
+import { SliderControlView } from "./slider-control";
+import {
   createPlaybackState,
   makePlaybackReducer,
   type ActorState,
@@ -36,9 +43,11 @@ function ActorView({
 export function ScenePlayer({
   scene,
   autoAdvanceMs = DEFAULT_AUTO_ADVANCE_MS,
+  onSliderChange,
 }: {
   scene: SceneDocument;
   autoAdvanceMs?: number;
+  onSliderChange?: (control: SliderControl, value: number) => void;
 }) {
   const t = useTranslations("Scene");
   const [state, dispatch] = useReducer(
@@ -48,6 +57,9 @@ export function ScenePlayer({
   );
   const [reduceMotion, setReduceMotion] = useState(false);
   const [prediction, setPrediction] = useState<string | null>(null);
+  const [sliderValues, setSliderValues] = useState<SliderValues>(() =>
+    initialSliderValues(scene),
+  );
 
   const isLastStep = state.stepIndex === scene.steps.length - 1;
 
@@ -78,6 +90,12 @@ export function ScenePlayer({
   );
   const prompt = predictControl ? predictPrompt(scene, predictControl) : null;
   const predictPending = Boolean(prompt && isLastStep && prediction === null);
+  const sliders = sliderControls(scene);
+
+  function handleSliderChange(control: SliderControl, value: number) {
+    setSliderValues((current) => ({ ...current, [control.label]: value }));
+    onSliderChange?.(control, value);
+  }
 
   return (
     <section className="scene-player" aria-label={scene.id}>
@@ -99,6 +117,18 @@ export function ScenePlayer({
       <p className="scene-progress">
         {t("step", { current: state.stepIndex + 1, total: scene.steps.length })}
       </p>
+      {sliders.length > 0 ? (
+        <div className="scene-sliders">
+          {sliders.map((control) => (
+            <SliderControlView
+              key={control.label}
+              control={control}
+              value={sliderValues[control.label] ?? control.min}
+              onChange={(value) => handleSliderChange(control, value)}
+            />
+          ))}
+        </div>
+      ) : null}
       {prompt && isLastStep ? (
         <div
           className="scene-predict"
