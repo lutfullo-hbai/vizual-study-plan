@@ -1,0 +1,14 @@
+slug: dasturlash-asoslari
+title: Dasturlash asoslari
+summary: Kod yozishning birinchi tushunchalari.
+order: 0
+estimatedMinutes: 7
+level: beginner
+status: published
+translations:
+  - locale: ru
+    title: Основы программирования
+    summary: Первые понятия программирования.
+  - locale: en
+    title: Programming basics
+    summary: The first ideas of programming.

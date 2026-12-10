@@ -171,12 +171,14 @@ class SqlAlchemyContentImportRepository:
         lesson = await self._session.scalar(
             select(Lesson).where(Lesson.module_id == module.id, Lesson.slug == data.slug)
         )
+        is_new = lesson is None
         if lesson is None:
             lesson = Lesson(module_id=module.id, slug=data.slug)
             self._session.add(lesson)
-            await self._session.flush()
-            return lesson, True
-        return lesson, False
+        lesson.status = module.status
+        lesson.is_published = module.is_published
+        await self._session.flush()
+        return lesson, is_new
 
     async def _store_lesson(self, lesson: Lesson, bundle: LessonBundle) -> None:
         data = bundle.frontmatter
