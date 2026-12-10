@@ -417,6 +417,8 @@ async def test_sample_phase0_content_is_importable_and_readable(
     )
     assert lesson_detail.title == "Что такое переменная?"
     assert "Как вы думаете" in lesson_detail.body_mdx
+    assert lesson_detail.scene is not None
+    assert lesson_detail.scene["id"] == "variable-scene"
 
     roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph("en")
     assert next(node.title for node in roadmap.nodes if node.type == "lesson") == (

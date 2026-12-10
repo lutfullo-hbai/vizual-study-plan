@@ -106,6 +106,7 @@ def test_detail_routes_return_nested_catalog_content() -> None:
         8,
         "Dars matni.",
         "intro-scene",
+        {"id": "intro-scene", "actors": [], "steps": [], "controls": []},
     )
     with make_client([FakeResult(rows=[("foundations", "Foundations", "Asoslar", 1)])]) as client:
         track_response = client.get("/api/v1/tracks/foundations?locale=ru")
@@ -126,3 +127,4 @@ def test_detail_routes_return_nested_catalog_content() -> None:
     assert module_response.json()["track_slug"] == "foundations"
     assert lesson_response.json()["body_mdx"] == "Dars matni."
     assert lesson_response.json()["scene_key"] == "intro-scene"
+    assert lesson_response.json()["scene"]["id"] == "intro-scene"

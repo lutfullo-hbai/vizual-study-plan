@@ -21,6 +21,7 @@ from app.infrastructure.db.models import (
     LessonTranslation,
     Module,
     ModuleTranslation,
+    Scene,
     Track,
     TrackTranslation,
 )
@@ -276,9 +277,11 @@ class SqlAlchemyContentRepository:
                 Lesson.estimated_minutes,
                 func.coalesce(requested.body_mdx, fallback.body_mdx),
                 Lesson.scene_key,
+                Scene.config,
             )
             .join(Module, Module.id == Lesson.module_id)
             .join(Track, Track.id == Module.track_id)
+            .outerjoin(Scene, and_(Scene.lesson_id == Lesson.id, Scene.order_no == 0))
             .join(
                 fallback,
                 and_(fallback.lesson_id == Lesson.id, fallback.locale == DEFAULT_LOCALE),

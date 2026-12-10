@@ -498,6 +498,10 @@ export interface components {
       module_slug: string;
       /** Order No */
       order_no: number;
+      /** Scene */
+      scene?: {
+        [key: string]: unknown;
+      } | null;
       /** Scene Key */
       scene_key: string | null;
       /** Slug */
@@ -978,6 +982,7 @@ export interface operations {
   list_lessons_api_v1_modules__module_slug__lessons_get: {
     parameters: {
       query?: {
+        locale?: "uz" | "ru" | "en";
         cursor?: string | null;
         limit?: number;
       };
@@ -1011,7 +1016,9 @@ export interface operations {
   };
   get_roadmap_api_v1_roadmap_get: {
     parameters: {
-      query?: never;
+      query?: {
+        locale?: "uz" | "ru" | "en";
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -1027,11 +1034,21 @@ export interface operations {
           "application/json": components["schemas"]["RoadmapOut"];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   list_tracks_api_v1_tracks_get: {
     parameters: {
       query?: {
+        locale?: "uz" | "ru" | "en";
         cursor?: string | null;
         limit?: number;
       };
@@ -1063,7 +1080,9 @@ export interface operations {
   };
   get_track_api_v1_tracks__track_slug__get: {
     parameters: {
-      query?: never;
+      query?: {
+        locale?: "uz" | "ru" | "en";
+      };
       header?: never;
       path: {
         track_slug: string;
@@ -1095,6 +1114,7 @@ export interface operations {
   list_modules_api_v1_tracks__track_slug__modules_get: {
     parameters: {
       query?: {
+        locale?: "uz" | "ru" | "en";
         cursor?: string | null;
         limit?: number;
       };
@@ -1128,7 +1148,9 @@ export interface operations {
   };
   get_module_api_v1_tracks__track_slug__modules__module_slug__get: {
     parameters: {
-      query?: never;
+      query?: {
+        locale?: "uz" | "ru" | "en";
+      };
       header?: never;
       path: {
         track_slug: string;
@@ -1161,6 +1183,7 @@ export interface operations {
   list_track_module_lessons_api_v1_tracks__track_slug__modules__module_slug__lessons_get: {
     parameters: {
       query?: {
+        locale?: "uz" | "ru" | "en";
         cursor?: string | null;
         limit?: number;
       };
@@ -1195,7 +1218,9 @@ export interface operations {
   };
   get_lesson_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__get: {
     parameters: {
-      query?: never;
+      query?: {
+        locale?: "uz" | "ru" | "en";
+      };
       header?: never;
       path: {
         track_slug: string;
