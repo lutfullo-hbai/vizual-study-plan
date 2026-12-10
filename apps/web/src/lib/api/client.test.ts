@@ -3,6 +3,7 @@ import {
   ApiError,
   apiBaseUrl,
   clearAccessToken,
+  fetchCurrentUser,
   getAccessToken,
   login,
   refreshSession,
@@ -91,5 +92,57 @@ describe("api client", () => {
 
     await expect(refreshSession()).rejects.toBeInstanceOf(ApiError);
     expect(getAccessToken()).toBeNull();
+  });
+
+  it("restores the session before an authenticated request when token is missing", async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        jsonResponse(200, { access_token: "restored-token" }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse(200, {
+          id: "1",
+          email: "a@example.com",
+          display_name: "A",
+          locale: "uz",
+          daily_goal_lessons: 1,
+          role: "learner",
+        }),
+      );
+
+    const user = await fetchCurrentUser();
+
+    expect(user.email).toBe("a@example.com");
+    expect(getAccessToken()).toBe("restored-token");
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls).toEqual([
+      "http://localhost:8000/api/v1/auth/refresh",
+      "http://localhost:8000/api/v1/users/me",
+    ]);
+    const [, init] = fetchMock.mock.calls[1] as [string, RequestInit];
+    expect(new Headers(init.headers).get("Authorization")).toBe(
+      "Bearer restored-token",
+    );
+  });
+
+  it("shares one refresh across concurrent authenticated requests", async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      String(url).includes("/auth/refresh")
+        ? jsonResponse(200, { access_token: "shared-token" })
+        : jsonResponse(200, {
+            id: "1",
+            email: "a@example.com",
+            display_name: "A",
+            locale: "uz",
+            daily_goal_lessons: 1,
+            role: "learner",
+          }),
+    );
+
+    await Promise.all([fetchCurrentUser(), fetchCurrentUser()]);
+
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls.filter((url) => url.includes("/auth/refresh"))).toHaveLength(1);
+    expect(urls.filter((url) => url.includes("/users/me"))).toHaveLength(2);
   });
 });
