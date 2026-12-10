@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -11,7 +12,7 @@ from app.application.dto.quiz import (
     QuizQuestionOut,
 )
 from app.application.use_cases.achievements import earned_codes
-from app.application.use_cases.quiz_scoring import AnswerKey, score_answers
+from app.application.use_cases.quiz_scoring import AnswerKey, QuestionScore, score_answers
 from app.domain.exceptions.catalog import CatalogNotFoundError
 from app.infrastructure.db.models import (
     Lesson,
@@ -20,6 +21,7 @@ from app.infrastructure.db.models import (
     QuestionOption,
     Quiz,
     QuizAttempt,
+    ReviewCard,
     Track,
 )
 from app.infrastructure.db.repositories.achievement_awards import award_achievements
@@ -142,6 +144,7 @@ class SqlAlchemyQuizRepository:
         )
         self._session.add(attempt)
         await self._session.flush()
+        await self._ensure_review_cards(user_id, scored)
         if score >= quiz.pass_score:
             passed_count = await self._session.scalar(
                 select(func.count(QuizAttempt.id))
@@ -179,3 +182,28 @@ class SqlAlchemyQuizRepository:
                 for item in scored
             ],
         )
+
+    async def _ensure_review_cards(self, user_id: UUID, scored: list[QuestionScore]) -> None:
+        now = datetime.now(UTC)
+        for item in scored:
+            if item.correct:
+                continue
+            question_id = UUID(item.question_id)
+            existing = await self._session.scalar(
+                select(ReviewCard).where(
+                    ReviewCard.user_id == user_id,
+                    ReviewCard.question_id == question_id,
+                )
+            )
+            if existing is None:
+                self._session.add(
+                    ReviewCard(
+                        user_id=user_id,
+                        question_id=question_id,
+                        ease=2.5,
+                        interval_days=0,
+                        due_at=now,
+                        repetitions=0,
+                    )
+                )
+        await self._session.flush()

@@ -43,3 +43,12 @@ Migration `20261206_0008` adds:
 - `streaks` — one row per user (`user_id` PK): `current` and `longest`
   streak lengths (with `longest >= current` enforced) and
   `last_active_date` driving consecutive-day calculation.
+
+## Review cards (M5-07a)
+
+Migration `20261206_0009` adds `review_cards`: one card per
+`(user_id, question_id)` pair with SM-2 state — `ease` (minimum 1.3),
+`interval_days`, `repetitions`, and `due_at` (indexed by `(user_id, due_at)`
+for the due-review query). Wrong quiz answers create a due card
+automatically; grading quality 0..5 advances the card with the SM-2
+algorithm implemented in `application/use_cases/sm2.py`.

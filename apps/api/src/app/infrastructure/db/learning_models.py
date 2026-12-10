@@ -6,6 +6,7 @@ from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -205,4 +206,28 @@ class Streak(TimestampMixin, Base):
         CheckConstraint("current >= 0", name="ck_streaks_current_non_negative"),
         CheckConstraint("longest >= 0", name="ck_streaks_longest_non_negative"),
         CheckConstraint("longest >= current", name="ck_streaks_longest_not_less_than_current"),
+    )
+
+
+class ReviewCard(TimestampMixin, Base):
+    __tablename__ = "review_cards"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid_pk)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    question_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("questions.id", ondelete="CASCADE"), nullable=False
+    )
+    ease: Mapped[float] = mapped_column(Float, nullable=False, default=2.5)
+    interval_days: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    repetitions: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "question_id", name="uq_review_cards_user_question"),
+        CheckConstraint("ease >= 1.3", name="ck_review_cards_ease_minimum"),
+        CheckConstraint("interval_days >= 0", name="ck_review_cards_interval_non_negative"),
+        CheckConstraint("repetitions >= 0", name="ck_review_cards_repetitions_non_negative"),
+        Index("ix_review_cards_user_due", "user_id", "due_at"),
     )

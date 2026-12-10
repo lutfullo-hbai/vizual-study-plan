@@ -24,6 +24,7 @@ from app.infrastructure.db.models import (
     QuestionOption,
     Quiz,
     QuizAttempt,
+    ReviewCard,
     Streak,
     Track,
     TrackTranslation,
@@ -40,6 +41,7 @@ from app.infrastructure.db.repositories.import_history_repository import (
 )
 from app.infrastructure.db.repositories.progress_repository import SqlAlchemyProgressRepository
 from app.infrastructure.db.repositories.quiz_repository import SqlAlchemyQuizRepository
+from app.infrastructure.db.repositories.review_repository import SqlAlchemyReviewRepository
 from app.infrastructure.db.repositories.roadmap_repository import SqlAlchemyRoadmapRepository
 from app.scripts.content_source import load_content
 
@@ -591,6 +593,20 @@ async def test_quiz_attempt_scoring_and_persistence(
     )
     assert earned_quiz_pass is not None
 
+    wrong_option = await db_session.scalar(
+        select(QuestionOption).where(
+            QuestionOption.question_id == questions[0].id,
+            QuestionOption.is_correct.is_(False),
+        )
+    )
+    assert wrong_option is not None
+    await repository.submit_attempt(
+        user.id, UUID(quiz.id), {str(questions[0].id): str(wrong_option.id)}
+    )
+    await db_session.commit()
+    due = await SqlAlchemyReviewRepository(db_session).list_due_reviews(user.id)
+    assert str(questions[0].id) in {card.question_id for card in due}
+
 
 @pytest.mark.asyncio
 async def test_progress_upsert_and_summary(db_session: AsyncSession, tmp_path: Path) -> None:
@@ -733,3 +749,41 @@ async def test_streak_recording_and_achievements(db_session: AsyncSession, tmp_p
     assert reset.current == 1
     assert reset.longest == 2
     assert reset.last_active_date == date.today()
+
+
+@pytest.mark.asyncio
+async def test_review_due_and_grading(db_session: AsyncSession, tmp_path: Path) -> None:
+    _write_content(tmp_path)
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(load_content(tmp_path))
+    user = User(email="reviewer@example.com", display_name="Reviewer", role="learner")
+    db_session.add(user)
+    await db_session.commit()
+
+    repository = SqlAlchemyReviewRepository(db_session)
+    quizzes = SqlAlchemyQuizRepository(db_session)
+    quiz = await quizzes.get_quiz_for_lesson("ai-basics", "intro", "first-lesson")
+    question_id = UUID(quiz.questions[0].id)
+
+    graded = await repository.grade_review(user.id, question_id, 5)
+    await db_session.commit()
+    assert graded.repetitions == 1
+    assert graded.interval_days == 1
+    assert graded.correct_option_texts == ["Bitta qiymat"]
+
+    assert await repository.list_due_reviews(user.id) == []
+
+    again = await repository.grade_review(user.id, question_id, 0)
+    await db_session.commit()
+    assert again.repetitions == 0
+    assert await repository.list_due_reviews(user.id) == []
+
+    stored = await db_session.scalar(
+        select(ReviewCard).where(ReviewCard.question_id == question_id)
+    )
+    assert stored is not None
+    from datetime import UTC, datetime, timedelta
+
+    stored.due_at = datetime.now(UTC) - timedelta(days=1)
+    await db_session.commit()
+    due = await repository.list_due_reviews(user.id)
+    assert [card.question_id for card in due] == [str(question_id)]
