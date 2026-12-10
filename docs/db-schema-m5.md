@@ -1,0 +1,33 @@
+# M5 Learning Schema
+
+Migration `20261206_0007` adds the assessment and progress tables described
+in the project plan. Legacy tables from the initial schema (`quiz_questions`,
+`quiz_choices`, `progress_events`, `enrollments`) are left untouched until
+readers switch over; retiring them is a separate contract step.
+
+## Quizzes
+
+- `quizzes` — one quiz per lesson (`lesson_id` unique), `pass_score`
+  percent between 0 and 100 (default 70).
+- `questions` — ordered by `order_no` within a quiz (unique per quiz).
+  `type` is one of `single`, `multiple`, `true_false`, `short_text`
+  (matching the shared content schema). `payload` jsonb holds
+  type-specific data (e.g. ordering items); `explanation` is shown after
+  answering.
+- `question_options` — ordered choices with `is_correct`; text must be
+  non-empty, ordered uniquely per question.
+
+Quiz content is imported from each lesson's `quiz.yaml` (import wiring
+lands with the quiz backend in M5-03).
+
+## Attempts and progress
+
+- `quiz_attempts` — one row per submitted attempt: `score` percent
+  (0..100), `answers` jsonb keyed by question id, `submitted_at`.
+  Indexed by `(user_id, quiz_id, submitted_at DESC)`.
+- `lesson_progress` — composite PK `(user_id, lesson_id)`; `status` is
+  `not_started`, `in_progress`, or `completed`; `started_at`,
+  `completed_at`, and accumulated `time_spent_s` seconds.
+
+Deleting a lesson cascades to its quiz, questions, options, attempts, and
+progress rows. Deleting a user cascades their attempts and progress.
