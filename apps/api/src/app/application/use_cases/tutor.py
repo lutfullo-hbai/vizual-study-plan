@@ -1,4 +1,7 @@
+from datetime import UTC, datetime
 from uuid import UUID
+
+import structlog
 
 from app.application.dto.tutor import (
     TutorConversationDetailOut,
@@ -13,6 +16,9 @@ from app.application.prompts import (
     help_level_for_attempts,
 )
 from app.application.use_cases.indexing import SearchContent
+from app.domain.exceptions.llm import DailyTokenLimitError
+
+logger = structlog.get_logger()
 
 
 class CreateTutorConversation:
@@ -39,10 +45,13 @@ class SendTutorMessage:
         tutor: TutorRepository,
         llm: LlmPort,
         search: SearchContent,
+        *,
+        daily_token_limit: int = 0,
     ) -> None:
         self._tutor = tutor
         self._llm = llm
         self._search = search
+        self._daily_token_limit = daily_token_limit
 
     async def execute(
         self,
@@ -53,6 +62,11 @@ class SendTutorMessage:
         locale: str,
     ) -> TutorMessageOut:
         detail = await self._tutor.get_conversation(conversation_id, user_id)
+        if self._daily_token_limit > 0:
+            start_of_day = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+            used_today = await self._tutor.sum_today_tokens(user_id, start_of_day)
+            if used_today >= self._daily_token_limit:
+                raise DailyTokenLimitError()
         await self._tutor.add_message(conversation_id, role="user", content=content)
 
         chunks = await self._search.execute(content, locale=locale, limit=3)
@@ -74,6 +88,16 @@ class SendTutorMessage:
         )
 
         completion = await self._llm.complete(messages)
+        logger.info(
+            "tutor_completion",
+            user_id=str(user_id),
+            model=completion.model,
+            prompt_tokens=completion.prompt_tokens,
+            completion_tokens=completion.completion_tokens,
+            total_tokens=completion.total_tokens,
+            latency_ms=round(completion.latency_ms, 1),
+            prompt_version=TUTOR_PROMPT_VERSION,
+        )
         return await self._tutor.add_message(
             conversation_id,
             role="assistant",

@@ -73,6 +73,7 @@ def test_build_tutor_messages_substitutes_placeholders() -> None:
 class _FakeTutorRepository:
     def __init__(self) -> None:
         self.messages: list[TutorMessageOut] = []
+        self.today_tokens = 0
         self.conversation = TutorConversationOut(
             id=uuid4(), lesson_id=uuid4(), created_at=datetime.now(UTC)
         )
@@ -99,6 +100,9 @@ class _FakeTutorRepository:
 
     async def count_completed_lessons(self, user_id) -> int:
         return 0
+
+    async def sum_today_tokens(self, user_id, since) -> int:
+        return self.today_tokens
 
 
 class _FakeIndexRepository:
@@ -149,3 +153,20 @@ async def test_send_tutor_message_saves_exchange_with_context() -> None:
     assert [message.role for message in repository.messages] == ["user", "assistant"]
     assert "O'zgaruvchi qiymat saqlaydi." in llm.seen[0].content
     assert UUID(str(repository.conversation.id)) == repository.conversation.id
+
+
+@pytest.mark.asyncio
+async def test_daily_token_limit_blocks_before_llm_call() -> None:
+    from app.domain.exceptions.llm import DailyTokenLimitError
+
+    repository = _FakeTutorRepository()
+    repository.today_tokens = 100
+    llm = _FakeLlm()
+    search = SearchContent(_FakeIndexRepository(), FakeEmbeddings())  # type: ignore[arg-type]
+    use_case = SendTutorMessage(repository, llm, search, daily_token_limit=100)  # type: ignore[arg-type]
+
+    with pytest.raises(DailyTokenLimitError):
+        await use_case.execute(uuid4(), repository.conversation.id, "Savol", locale="uz")
+
+    assert llm.seen == []
+    assert repository.messages == []

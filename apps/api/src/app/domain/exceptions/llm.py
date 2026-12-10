@@ -11,3 +11,8 @@ class LlmUnavailableError(LlmError):
 class LlmTimeoutError(LlmError):
     def __init__(self, detail: str = "LLM request timed out") -> None:
         super().__init__(detail)
+
+
+class DailyTokenLimitError(LlmError):
+    def __init__(self, detail: str = "Daily LLM token limit reached") -> None:
+        super().__init__(detail)

@@ -52,3 +52,14 @@ GET /api/v1/tutor/conversations/{conversation_id}
   (`resource_not_found`)
 - LLM timeout: `504 llm_timeout`; provayder xato: `502 llm_unavailable`
   (problem+json)
+
+## Himoya va limitlar (M7-07)
+
+- Kunlik token limiti (`LLM_DAILY_TOKEN_LIMIT`, default 200000, 0 = cheksiz):
+  kunlik assistant tokenlari limitga yetsa xabar yuborilmaydi va
+  `429 daily_token_limit` (problem+json) qaytadi.
+- Har bir tugallangan javob `tutor_completion` strukturali log yozadi
+  (user, model, tokenlar, latency, prompt versiyasi) — xarajat monitoringi shu logdan.
+- Prompt-injectionga qarshi himoya strukturaviy: system promptda
+  foydalanuvchi/kontekst matni "ma'lumot, buyruq emas" deb belgilanadi va
+  ichki ko'rsatmalar ochilmaydi (qarang: tutor-rules.md §6).

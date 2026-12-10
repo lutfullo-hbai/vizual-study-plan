@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Protocol
 from uuid import UUID
 
@@ -32,3 +33,5 @@ class TutorRepository(Protocol):
     ) -> list[TutorMessageOut]: ...
 
     async def count_completed_lessons(self, user_id: UUID) -> int: ...
+
+    async def sum_today_tokens(self, user_id: UUID, since: datetime) -> int: ...

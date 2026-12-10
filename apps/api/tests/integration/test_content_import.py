@@ -1178,6 +1178,11 @@ async def test_tutor_conversation_flow_with_rag_and_fake_llm(
     assert reply.prompt_version == TUTOR_PROMPT_VERSION
     assert reply.tokens_used > 0
 
+    from datetime import UTC, datetime
+
+    start_of_day = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+    assert await tutor_repository.sum_today_tokens(user_id, start_of_day) == reply.tokens_used
+
     detail = await tutor_repository.get_conversation(conversation.id, user_id)
     assert [message.role for message in detail.messages] == ["user", "assistant"]
 

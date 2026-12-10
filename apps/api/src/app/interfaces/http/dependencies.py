@@ -133,5 +133,6 @@ def get_tutor_use_cases(
                 SqlAlchemyContentIndexRepository(session),
                 build_embedding_port(settings),
             ),
+            daily_token_limit=settings.llm_daily_token_limit,
         ),
     )

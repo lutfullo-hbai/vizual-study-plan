@@ -21,7 +21,7 @@ from app.domain.exceptions.import_history import (
     ContentImportConflictError,
     ContentImportFailedError,
 )
-from app.domain.exceptions.llm import LlmTimeoutError, LlmUnavailableError
+from app.domain.exceptions.llm import DailyTokenLimitError, LlmTimeoutError, LlmUnavailableError
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -204,6 +204,18 @@ def register_exception_handlers(app: FastAPI) -> None:
             title="LLM provider unavailable",
             detail=str(exc),
             code="llm_unavailable",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(DailyTokenLimitError)
+    async def daily_token_limit_handler(
+        request: Request, exc: DailyTokenLimitError
+    ) -> JSONResponse:
+        return problem(
+            status=429,
+            title="Daily LLM token limit reached",
+            detail=str(exc),
+            code="daily_token_limit",
             request_id=getattr(request.state, "request_id", "unknown"),
         )
 

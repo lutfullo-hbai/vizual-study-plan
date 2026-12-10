@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     llm_embedding_model: str = "text-embedding-3-small"
     llm_timeout_seconds: float = Field(default=30.0, gt=0)
     llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_daily_token_limit: int = Field(default=200_000, ge=0)
 
     @model_validator(mode="after")
     def validate_jwt_secret(self) -> "Settings":

@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -123,3 +124,18 @@ class SqlAlchemyTutorRepository:
             )
         )
         return int(count or 0)
+
+    async def sum_today_tokens(self, user_id: UUID, since: datetime) -> int:
+        total = await self._session.scalar(
+            select(func.sum(TutorMessage.tokens_used))
+            .join(
+                TutorConversation,
+                TutorConversation.id == TutorMessage.conversation_id,
+            )
+            .where(
+                TutorConversation.user_id == user_id,
+                TutorMessage.role == "assistant",
+                TutorMessage.created_at >= since,
+            )
+        )
+        return int(total or 0)
