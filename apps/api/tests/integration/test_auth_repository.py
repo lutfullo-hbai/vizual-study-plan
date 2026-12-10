@@ -2,6 +2,7 @@ from collections.abc import AsyncIterator, Iterator
 from uuid import uuid4
 
 import pytest
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from testcontainers.community.postgres import PostgresContainer
 
@@ -14,7 +15,7 @@ pytestmark = pytest.mark.integration
 
 @pytest.fixture(scope="session")
 def postgres_url() -> Iterator[str]:
-    with PostgresContainer("postgres:16-alpine") as postgres:
+    with PostgresContainer("pgvector/pgvector:pg16") as postgres:
         yield postgres.get_connection_url(driver="asyncpg")
 
 
@@ -22,6 +23,7 @@ def postgres_url() -> Iterator[str]:
 async def db_session(postgres_url: str) -> AsyncIterator[AsyncSession]:
     engine = create_async_engine(postgres_url)
     async with engine.begin() as connection:
+        await connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await connection.run_sync(Base.metadata.create_all)
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
     try:
@@ -46,9 +48,7 @@ async def test_auth_repository_reads_user_from_postgres(db_session: AsyncSession
     )
     await db_session.commit()
 
-    user = await SqlAlchemyAuthRepository(db_session).get_user_by_email(
-        "integration@example.com"
-    )
+    user = await SqlAlchemyAuthRepository(db_session).get_user_by_email("integration@example.com")
 
     assert user is not None
     assert user.id == user_id
