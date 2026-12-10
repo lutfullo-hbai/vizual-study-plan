@@ -43,3 +43,16 @@ checker contract in `app/application/checker.py`:
 When the server sandbox lands (M6-09), it executes the same snippet
 server-side behind the same endpoints; clients keep reporting code, not
 self-graded outcomes.
+
+## Worker queue (M6-08)
+
+Async practice checks run on an arq worker (`app/worker.py`, Redis queue,
+`make worker` / compose `worker` service):
+
+- `POST /practice-tasks/{task_id}/check-async` (auth) enqueues
+  `check_practice_submission(user_id, task_id, code)` and returns a job id.
+- The worker loads the task's tests, executes the shared checker snippet
+  in the subprocess sandbox (M6-09a), and stores the outcome as the job
+  result.
+- `GET /practice-checks/{job_id}` (auth, owner-only) polls job status and
+  returns passed/results/error once complete.

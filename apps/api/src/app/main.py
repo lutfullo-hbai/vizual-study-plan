@@ -23,6 +23,9 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         yield
     finally:
         await redis_client.aclose()
+        arq_pool = getattr(application.state, "arq_pool", None)
+        if arq_pool is not None:
+            await arq_pool.close(close_connection_pool=True)
 
 
 app = FastAPI(title="Visual Academy API", version="0.1.0", lifespan=lifespan)
