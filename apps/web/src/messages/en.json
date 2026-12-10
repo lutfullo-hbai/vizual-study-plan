@@ -18,5 +18,22 @@
     "home": "Home",
     "switchLanguage": "Select language",
     "footer": "© {year} Visual Academy. All rights reserved."
+  },
+  "Auth": {
+    "login": "Sign in",
+    "register": "Create account",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to your account and continue learning.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Get started in a few seconds.",
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Your name",
+    "submitLogin": "Sign in",
+    "submitRegister": "Create account",
+    "submitting": "Please wait…",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already have an account?",
+    "genericError": "Something went wrong. Please try again."
   }
 }

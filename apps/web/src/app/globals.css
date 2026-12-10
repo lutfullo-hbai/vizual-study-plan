@@ -236,3 +236,48 @@ h1 {
   flex-wrap: wrap;
   gap: var(--space-sm) var(--space-md);
 }
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+.auth-card h1 {
+  font-size: clamp(28px, 6vw, 40px);
+}
+.auth-form {
+  display: grid;
+  gap: var(--space-md);
+}
+.field {
+  display: grid;
+  gap: var(--space-xs);
+}
+.field label {
+  font-size: 14px;
+}
+.field input {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+.form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--orange);
+  color: var(--ink);
+}
+.auth-submit {
+  width: 100%;
+}
+.auth-switch {
+  margin-top: var(--space-md);
+  color: var(--text-muted);
+}
+.auth-switch a {
+  color: var(--text);
+}
