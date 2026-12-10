@@ -12,5 +12,11 @@
       "phase-2": { "title": "Phase 2", "note": "Ключевые системы" },
       "phase-3": { "title": "Phase 3", "note": "Специализация" }
     }
+  },
+  "Nav": {
+    "main": "Основная навигация",
+    "home": "Главная",
+    "switchLanguage": "Выбор языка",
+    "footer": "© {year} Visual Academy. Все права защищены."
   }
 }

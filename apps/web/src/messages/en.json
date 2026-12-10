@@ -12,5 +12,11 @@
       "phase-2": { "title": "Phase 2", "note": "Core systems" },
       "phase-3": { "title": "Phase 3", "note": "Specialization" }
     }
+  },
+  "Nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "switchLanguage": "Select language",
+    "footer": "© {year} Visual Academy. All rights reserved."
   }
 }
