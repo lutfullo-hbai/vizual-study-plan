@@ -88,3 +88,49 @@ const flowScene: SceneDocument = {
 export const Flow: Story = {
   args: { scene: flowScene },
 };
+
+const treeScene: SceneDocument = {
+  id: "tree-scene",
+  actors: [
+    { id: "root", type: "tree", label: "Birinchi commit" },
+    { id: "tahrir-a", type: "tree", label: "Tahrir: sarlavha", parent: "root" },
+    { id: "tahrir-b", type: "tree", label: "Tahrir: matn", parent: "root" },
+    {
+      id: "sarlavha",
+      type: "tree",
+      label: "Sarlavha tayyor",
+      parent: "tahrir-a",
+    },
+  ],
+  steps: [
+    { caption: "Ildiz commit chiqadi.", do: [{ type: "show", actor: "root" }] },
+    {
+      caption: "Sarlavha tahriri ulanadi.",
+      do: [{ type: "show", actor: "tahrir-a" }],
+    },
+    {
+      caption: "Matn tahriri ulanadi.",
+      do: [{ type: "show", actor: "tahrir-b" }],
+    },
+    {
+      caption: "Sarlavha tuguni chiqadi.",
+      do: [{ type: "show", actor: "sarlavha" }],
+    },
+    {
+      caption: "Sarlavha tayyor bo‘ladi.",
+      do: [{ type: "set", actor: "sarlavha", value: "Tayyor" }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "Sarlavha tugunida nima chiqadi?",
+      options: ["Tayyor", "Bo‘sh"],
+      answer: "Tayyor",
+    },
+  ],
+};
+
+export const Tree: Story = {
+  args: { scene: treeScene },
+};

@@ -7,6 +7,8 @@ export interface SceneActor {
   id: string;
   type: string;
   label: string;
+  /** Parent actor id for tree-shaped scenes (e.g. Git commit trees). */
+  parent?: string;
 }
 
 export type SceneAction =

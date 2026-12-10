@@ -52,13 +52,14 @@ function validateActor(
   index: number,
   issues: string[],
   ids: Set<string>,
+  parents: { index: number; parent: string }[],
 ): void {
   const path = `actors[${index}]`;
   if (!isRecord(value)) {
     issues.push(`${path}: must be an object`);
     return;
   }
-  checkKeys(value, ["id", "type", "label"], path, issues);
+  checkKeys(value, ["id", "type", "label", "parent"], path, issues);
   if (!isSlug(value.id)) {
     issues.push(`${path}.id: must be a slug`);
   } else if (ids.has(value.id)) {
@@ -71,6 +72,13 @@ function validateActor(
   }
   if (!isNonEmptyString(value.label)) {
     issues.push(`${path}.label: must be a non-empty string`);
+  }
+  if (value.parent !== undefined) {
+    if (!isSlug(value.parent)) {
+      issues.push(`${path}.parent: must be a slug`);
+    } else {
+      parents.push({ index, parent: value.parent });
+    }
   }
 }
 
@@ -237,12 +245,45 @@ export function validateScene(value: unknown): string[] {
   }
 
   const actorIds = new Set<string>();
+  const actorParents: { index: number; parent: string }[] = [];
   if (!Array.isArray(value.actors) || value.actors.length === 0) {
     issues.push("actors: must be a non-empty array");
   } else {
     value.actors.forEach((actor, index) =>
-      validateActor(actor, index, issues, actorIds),
+      validateActor(actor, index, issues, actorIds, actorParents),
     );
+    for (const { index, parent } of actorParents) {
+      if (!actorIds.has(parent)) {
+        issues.push(`actors[${index}].parent: unknown actor "${parent}"`);
+      }
+    }
+    const parentById = new Map<string, string>();
+    value.actors.forEach((actor) => {
+      if (
+        isRecord(actor) &&
+        typeof actor.id === "string" &&
+        typeof actor.parent === "string"
+      ) {
+        parentById.set(actor.id, actor.parent);
+      }
+    });
+    for (const actorId of parentById.keys()) {
+      const seen = new Set<string>();
+      let current: string | undefined = actorId;
+      let cycle = false;
+      while (current !== undefined) {
+        if (seen.has(current)) {
+          cycle = true;
+          break;
+        }
+        seen.add(current);
+        current = parentById.get(current);
+      }
+      if (cycle) {
+        issues.push(`actors: parent cycle detected at "${actorId}"`);
+        break;
+      }
+    }
   }
 
   if (!Array.isArray(value.steps) || value.steps.length === 0) {

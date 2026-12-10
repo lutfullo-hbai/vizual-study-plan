@@ -11,6 +11,7 @@ import {
   type SliderValues,
 } from "@/lib/scenes/controls";
 import { SliderControlView } from "./slider-control";
+import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
   makePlaybackReducer,
@@ -25,18 +26,22 @@ function ActorView({
   state,
   hideValue = false,
   flowIndex,
+  treeDepth,
 }: {
   actor: SceneActor;
   state: ActorState;
   hideValue?: boolean;
   flowIndex?: number;
+  treeDepth?: number;
 }) {
   const value = hideValue ? null : formatSceneValue(state.value);
   const isFlow = actor.type === "flow";
+  const isTree = actor.type === "tree";
   return (
     <div
-      className={`scene-actor${isFlow ? " flow-node" : ""}`}
+      className={`scene-actor${isFlow ? " flow-node" : ""}${isTree ? " tree-node" : ""}`}
       data-actor-type={actor.type}
+      style={isTree && treeDepth ? { marginLeft: treeDepth * 28 } : undefined}
     >
       {isFlow && flowIndex !== undefined ? (
         <span className="flow-step">{flowIndex + 1}</span>
@@ -115,10 +120,16 @@ export function ScenePlayer({
       .map((actor, index) => [actor.id, index]),
   );
   const isFlow = flowIndexById.size > 0;
+  const depths = treeDepths(scene.actors);
+  const isTreeLayout =
+    visibleActors.length > 0 &&
+    visibleActors.every((actor) => actor.type === "tree");
 
   return (
     <section className="scene-player" aria-label={scene.id}>
-      <div className={`scene-stage${isFlow ? " flow" : ""}`}>
+      <div
+        className={`scene-stage${isFlow ? " flow" : ""}${isTreeLayout ? " tree" : ""}`}
+      >
         {visibleActors.map((actor, index) => (
           <Fragment key={actor.id}>
             <ActorView
@@ -126,6 +137,7 @@ export function ScenePlayer({
               state={state.actors[actor.id]}
               hideValue={predictPending}
               flowIndex={flowIndexById.get(actor.id)}
+              treeDepth={depths.get(actor.id) ?? 0}
             />
             {actor.type === "flow" && index < visibleActors.length - 1 ? (
               <span className="flow-arrow" aria-hidden="true">
