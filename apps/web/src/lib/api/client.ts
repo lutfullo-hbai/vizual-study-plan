@@ -70,6 +70,13 @@ export async function apiRequest<T>(
   init: RequestInit & { auth?: boolean } = {},
 ): Promise<T> {
   const { auth = false, headers, body, ...rest } = init;
+  if (auth && !accessToken) {
+    try {
+      await refreshSession();
+    } catch {
+      // Guest request continues without credentials and surfaces its own error.
+    }
+  }
   const requestHeaders = new Headers(headers);
   if (body !== undefined && !requestHeaders.has("Content-Type")) {
     requestHeaders.set("Content-Type", "application/json");
@@ -113,17 +120,30 @@ export async function login(payload: LoginRequest): Promise<AuthResponse> {
   return result;
 }
 
-export async function refreshSession(): Promise<RefreshResponse> {
-  try {
-    const result = await apiRequest<RefreshResponse>("/auth/refresh", {
-      method: "POST",
-    });
-    setAccessToken(result.access_token);
-    return result;
-  } catch (error) {
-    clearAccessToken();
-    throw error;
+let refreshInFlight: Promise<RefreshResponse> | null = null;
+
+/**
+ * Refresh tokens rotate on every use, so concurrent callers must share one
+ * in-flight refresh instead of racing the same cookie.
+ */
+export function refreshSession(): Promise<RefreshResponse> {
+  if (!refreshInFlight) {
+    refreshInFlight = (async () => {
+      try {
+        const result = await apiRequest<RefreshResponse>("/auth/refresh", {
+          method: "POST",
+        });
+        setAccessToken(result.access_token);
+        return result;
+      } catch (error) {
+        clearAccessToken();
+        throw error;
+      } finally {
+        refreshInFlight = null;
+      }
+    })();
   }
+  return refreshInFlight;
 }
 
 export async function logout(): Promise<void> {

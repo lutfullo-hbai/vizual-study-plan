@@ -58,6 +58,24 @@ jobs:
     defaults:
       run:
         working-directory: apps/web
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: visual_academy
+          POSTGRES_USER: visual_academy
+          POSTGRES_PASSWORD: change-me
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U visual_academy -d visual_academy"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -78,6 +96,37 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:visual
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start API for E2E
+        working-directory: apps/api
+        env:
+          JWT_SECRET: local-development-key-not-for-production
+          DATABASE_URL: postgresql+asyncpg://visual_academy:change-me@localhost:5432/visual_academy
+          REDIS_URL: redis://localhost:6379/0
+          CORS_ORIGINS: http://127.0.0.1:13100,http://localhost:13100
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          alembic upgrade head
+          python -m app.scripts.import_content --content-dir ../../content
+          nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 18000 > /tmp/api-e2e.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:18000/health/live && exit 0; sleep 1; done
+          cat /tmp/api-e2e.log
+          exit 1
+      - name: Start web for E2E
+        env:
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:18000/api/v1
+          API_INTERNAL_URL: http://127.0.0.1:18000/api/v1
+        run: |
+          pnpm build
+          nohup pnpm exec next start --hostname 127.0.0.1 --port 13100 > /tmp/web-e2e.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:13100/uz >/dev/null && exit 0; sleep 1; done
+          cat /tmp/web-e2e.log
+          exit 1
+      - name: E2E learning flow
+        run: pnpm exec playwright test -c playwright.e2e.config.ts
       - name: Upload visual test artifacts
         if: failure()
         uses: actions/upload-artifact@v4
