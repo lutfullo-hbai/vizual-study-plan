@@ -1,18 +1,21 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import and_, func, select
 from sqlalchemy.engine import Row
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql.elements import ColumnElement
+from sqlalchemy.orm import aliased
 
+from app.application.dto.locale import DEFAULT_LOCALE, Locale
 from app.application.dto.roadmap import RoadmapEdge, RoadmapGraph, RoadmapNode
 from app.infrastructure.db.models import (
     Lesson,
     LessonPrerequisite,
     LessonTranslation,
     Module,
+    ModuleTranslation,
     Track,
+    TrackTranslation,
 )
 
 TrackRow = Row[UUID, str, str, int]
@@ -36,25 +39,50 @@ class SqlAlchemyRoadmapRepository:
     def _lesson_id(track_slug: str, module_slug: str, lesson_slug: str) -> str:
         return f"lesson:{track_slug}/{module_slug}/{lesson_slug}"
 
-    async def _tracks(self) -> Sequence[TrackRow]:
+    async def _tracks(self, locale: Locale) -> Sequence[TrackRow]:
+        requested = aliased(TrackTranslation)
+        fallback = aliased(TrackTranslation)
         statement = (
-            select(Track.id, Track.slug, Track.title, Track.order_no)
+            select(
+                Track.id,
+                Track.slug,
+                func.coalesce(requested.title, fallback.title, Track.title),
+                Track.order_no,
+            )
+            .outerjoin(
+                fallback,
+                and_(fallback.track_id == Track.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.track_id == Track.id, requested.locale == locale),
+            )
             .where(Track.is_published.is_(True), Track.deleted_at.is_(None))
             .order_by(Track.order_no, Track.slug)
         )
         return (await self._session.execute(statement)).all()
 
-    async def _modules(self) -> Sequence[ModuleRow]:
+    async def _modules(self, locale: Locale) -> Sequence[ModuleRow]:
+        requested = aliased(ModuleTranslation)
+        fallback = aliased(ModuleTranslation)
         statement = (
             select(
                 Module.id,
                 Module.slug,
                 Track.slug,
-                Module.title,
+                func.coalesce(requested.title, fallback.title, Module.title),
                 Module.order_no,
                 Module.estimated_minutes,
             )
             .join(Track, Track.id == Module.track_id)
+            .outerjoin(
+                fallback,
+                and_(fallback.module_id == Module.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.module_id == Module.id, requested.locale == locale),
+            )
             .where(
                 Track.is_published.is_(True),
                 Track.deleted_at.is_(None),
@@ -65,21 +93,37 @@ class SqlAlchemyRoadmapRepository:
         )
         return (await self._session.execute(statement)).all()
 
-    async def _lessons(self) -> Sequence[LessonRow]:
+    async def _lessons(self, locale: Locale) -> Sequence[LessonRow]:
+        requested = aliased(LessonTranslation)
+        fallback = aliased(LessonTranslation)
         statement = (
             select(
                 Lesson.id,
                 Lesson.slug,
                 Module.slug,
                 Track.slug,
-                LessonTranslation.title,
+                func.coalesce(requested.title, fallback.title),
                 Lesson.order_no,
                 Lesson.estimated_minutes,
             )
             .join(Module, Module.id == Lesson.module_id)
             .join(Track, Track.id == Module.track_id)
-            .join(LessonTranslation, LessonTranslation.lesson_id == Lesson.id)
-            .where(*self._lesson_filters())
+            .join(
+                fallback,
+                and_(fallback.lesson_id == Lesson.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.lesson_id == Lesson.id, requested.locale == locale),
+            )
+            .where(
+                Track.is_published.is_(True),
+                Track.deleted_at.is_(None),
+                Module.is_published.is_(True),
+                Module.deleted_at.is_(None),
+                Lesson.is_published.is_(True),
+                Lesson.deleted_at.is_(None),
+            )
             .order_by(
                 Track.order_no,
                 Track.slug,
@@ -90,18 +134,6 @@ class SqlAlchemyRoadmapRepository:
             )
         )
         return (await self._session.execute(statement)).all()
-
-    @staticmethod
-    def _lesson_filters() -> tuple[ColumnElement[bool], ...]:
-        return (
-            Track.is_published.is_(True),
-            Track.deleted_at.is_(None),
-            Module.is_published.is_(True),
-            Module.deleted_at.is_(None),
-            Lesson.is_published.is_(True),
-            Lesson.deleted_at.is_(None),
-            LessonTranslation.locale == "uz",
-        )
 
     def _track_nodes(self, tracks: Sequence[TrackRow]) -> list[RoadmapNode]:
         return [
@@ -158,10 +190,10 @@ class SqlAlchemyRoadmapRepository:
         rows = (await self._session.execute(statement)).all()
         return [RoadmapEdge(node_ids[row[1]], node_ids[row[0]], "prerequisite") for row in rows]
 
-    async def get_graph(self) -> RoadmapGraph:
-        tracks = await self._tracks()
-        modules = await self._modules()
-        lessons = await self._lessons()
+    async def get_graph(self, locale: Locale) -> RoadmapGraph:
+        tracks = await self._tracks(locale)
+        modules = await self._modules(locale)
+        lessons = await self._lessons(locale)
         nodes = [
             *self._track_nodes(tracks),
             *self._module_nodes(modules),

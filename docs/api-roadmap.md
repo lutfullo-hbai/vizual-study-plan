@@ -1,6 +1,8 @@
 # Roadmap graph API
 
-`GET /api/v1/roadmap` returns the published catalog as a flat graph:
+`GET /api/v1/roadmap?locale=uz|ru|en` returns the published catalog as a flat
+graph. `locale` defaults to `uz`; node titles use the requested translation and
+fall back to the Uzbek source.
 
 ```json
 {
