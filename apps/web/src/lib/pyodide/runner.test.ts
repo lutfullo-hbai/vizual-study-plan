@@ -7,6 +7,12 @@ class FakeWorker implements PythonWorkerLike {
   onmessage: ((event: { data: unknown }) => void) | null = null;
   onerror: ((event: { message?: string }) => void) | null = null;
 
+  constructor() {
+    queueMicrotask(() => {
+      this.onmessage?.({ data: { type: "ready", ok: true } });
+    });
+  }
+
   postMessage(message: unknown): void {
     const request = message as { id: number; code: string };
     this.sent.push(request);
