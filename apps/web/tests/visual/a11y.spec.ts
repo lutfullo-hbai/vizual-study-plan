@@ -6,6 +6,7 @@ const STORIES = [
   { id: "ui-button--sizes", name: "button-sizes" },
   { id: "ui-card--default", name: "card-default" },
   { id: "ui-glossarytip--default", name: "glossary-tip" },
+  { id: "ui-heroscene--default", name: "hero-scene" },
 ] as const;
 
 for (const story of STORIES) {
