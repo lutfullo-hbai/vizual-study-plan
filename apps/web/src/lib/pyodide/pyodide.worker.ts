@@ -32,6 +32,16 @@ function getPyodide(): Promise<PyodideInterface> {
   return ready;
 }
 
+getPyodide().then(
+  () => scope.postMessage({ type: "ready", ok: true }),
+  (error: unknown) =>
+    scope.postMessage({
+      type: "ready",
+      ok: false,
+      error: error instanceof Error ? error.message : String(error),
+    }),
+);
+
 scope.onmessage = async (event) => {
   const { id, code } = event.data;
   try {
