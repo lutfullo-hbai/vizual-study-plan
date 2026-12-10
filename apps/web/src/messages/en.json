@@ -120,6 +120,13 @@
     "easy": "Easy",
     "allDone": "All done! No reviews due today."
   },
+  "Practice": {
+    "codeLabel": "Code",
+    "run": "Run",
+    "running": "Running…",
+    "output": "Output:",
+    "timeoutError": "The code ran too long and was stopped (timeout)."
+  },
   "Roadmap": {
     "title": "Learning roadmap",
     "subtitle": "Every node is a lesson. Green means completed, blue means in progress.",

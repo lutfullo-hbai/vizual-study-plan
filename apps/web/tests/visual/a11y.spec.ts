@@ -24,6 +24,7 @@ const STORIES = [
   { id: "ui-reviewsession--default", name: "review-session" },
   { id: "ui-feynmanstep--default", name: "feynman-step" },
   { id: "ui-mascot--states", name: "mascot" },
+  { id: "ui-practicerunner--default", name: "practice-runner" },
 ] as const;
 
 for (const story of STORIES) {
