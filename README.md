@@ -32,6 +32,7 @@ make migrate
 make test
 make lint
 make format
+make openapi
 ```
 
 ## Repo tuzilmasi
@@ -40,7 +41,7 @@ make format
 apps/
   api/      # FastAPI (Clean Architecture)
   web/      # Next.js
-packages/   # scenes, ui, content-schema
+packages/   # scenes, ui, content-schema, api-client
 content/    # dars kontenti (MDX + scene.json + quiz.yaml + practice.py + glossary.yaml)
 infra/      # infra fayllar
 docs/       # ADR va hujjatlar

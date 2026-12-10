@@ -28,6 +28,9 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+
+# generated
+packages/api-client/openapi.json
 *.swp
 
 # docker/local

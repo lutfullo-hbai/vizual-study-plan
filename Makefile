@@ -1,4 +1,4 @@
-.PHONY: up down logs build migrate revision seed import-content content-lint test lint format shell-api
+.PHONY: up down logs build migrate revision seed import-content content-lint openapi test lint format shell-api
 
 COMPOSE=docker compose
 
@@ -28,6 +28,11 @@ import-content:
 
 content-lint:
 	$(COMPOSE) run --rm --no-deps api python -m app.scripts.content_lint --content-dir /content --schema-dir /content-schemas
+
+openapi:
+	mkdir -p packages/api-client
+	$(COMPOSE) run --rm --no-deps -v "$(PWD)/packages/api-client:/openapi" api \
+		python -m app.scripts.export_openapi --output /openapi/openapi.json
 
 test:
 	$(COMPOSE) run --rm api pytest
