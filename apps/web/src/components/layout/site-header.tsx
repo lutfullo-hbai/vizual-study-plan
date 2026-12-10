@@ -4,6 +4,7 @@ import { LocaleSwitcher } from "./locale-switcher";
 
 export async function SiteHeader() {
   const t = await getTranslations("Nav");
+  const tAuth = await getTranslations("Auth");
 
   return (
     <header className="site-header">
@@ -13,6 +14,8 @@ export async function SiteHeader() {
         </Link>
         <nav className="main-nav" aria-label={t("main")}>
           <Link href="/">{t("home")}</Link>
+          <Link href="/login">{tAuth("login")}</Link>
+          <Link href="/register">{tAuth("register")}</Link>
         </nav>
         <LocaleSwitcher />
       </div>

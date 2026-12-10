@@ -18,5 +18,22 @@
     "home": "Главная",
     "switchLanguage": "Выбор языка",
     "footer": "© {year} Visual Academy. Все права защищены."
+  },
+  "Auth": {
+    "login": "Вход",
+    "register": "Регистрация",
+    "loginTitle": "С возвращением",
+    "loginSubtitle": "Войдите в аккаунт и продолжите обучение.",
+    "registerTitle": "Создайте аккаунт",
+    "registerSubtitle": "Начните за несколько секунд.",
+    "email": "Email",
+    "password": "Пароль",
+    "displayName": "Ваше имя",
+    "submitLogin": "Войти",
+    "submitRegister": "Зарегистрироваться",
+    "submitting": "Отправка…",
+    "noAccount": "Нет аккаунта?",
+    "hasAccount": "Уже есть аккаунт?",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз."
   }
 }

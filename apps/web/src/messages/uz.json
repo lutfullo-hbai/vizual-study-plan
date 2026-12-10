@@ -15,5 +15,22 @@
     "home": "Bosh sahifa",
     "switchLanguage": "Tilni tanlash",
     "footer": "© {year} Visual Academy. Barcha huquqlar himoyalangan."
+  },
+  "Auth": {
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "loginTitle": "Xush kelibsiz",
+    "loginSubtitle": "Hisobingizga kiring va o‘qishni davom ettiring.",
+    "registerTitle": "Hisob yarating",
+    "registerSubtitle": "Bir necha soniyada boshlang.",
+    "email": "Email",
+    "password": "Parol",
+    "displayName": "Ismingiz",
+    "submitLogin": "Kirish",
+    "submitRegister": "Ro‘yxatdan o‘tish",
+    "submitting": "Yuborilmoqda…",
+    "noAccount": "Hisobingiz yo‘qmi?",
+    "hasAccount": "Hisobingiz bormi?",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
   }
 }
