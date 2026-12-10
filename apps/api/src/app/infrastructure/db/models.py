@@ -40,6 +40,7 @@ from app.infrastructure.db.learning_models import (
 )
 from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
 from app.infrastructure.db.rag_models import ContentEmbedding
+from app.infrastructure.db.tutor_models import TutorConversation, TutorMessage
 
 __all__ = [
     "Achievement",
@@ -70,6 +71,8 @@ __all__ = [
     "Streak",
     "Track",
     "TrackTranslation",
+    "TutorConversation",
+    "TutorMessage",
     "User",
     "UserAchievement",
     "uuid_pk",

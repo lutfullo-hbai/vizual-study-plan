@@ -71,3 +71,12 @@ Indexing (M7-03b): `make index-content` (re)embeds every published lesson
 translation. Provider embeddings use `LLM_EMBEDDING_MODEL`
 (text-embedding-3-small, 1536 dims); without an API key the deterministic
 hashed fake adapter is used for local development.
+
+## Tutor conversations (M7-04a)
+
+Migration `20261206_0014` adds `tutor_conversations` (owner, optional
+lesson context) and `tutor_messages` (role checked to
+system/user/assistant, non-empty content, `tokens_used`, and the
+`prompt_version` that produced assistant replies). Messages are indexed
+by `(conversation_id, created_at)` for history replay; deleting a
+conversation cascades its messages.

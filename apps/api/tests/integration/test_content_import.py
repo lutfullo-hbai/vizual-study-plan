@@ -31,6 +31,8 @@ from app.infrastructure.db.models import (
     Streak,
     Track,
     TrackTranslation,
+    TutorConversation,
+    TutorMessage,
     User,
     UserAchievement,
 )
@@ -1087,3 +1089,41 @@ async def test_rag_index_and_search(db_session: AsyncSession) -> None:
     assert results
     assert results[0].lesson_id == str(variable_id)
     assert "O'zgaruvchi" in results[0].content
+
+
+@pytest.mark.asyncio
+async def test_tutor_schema_messages_and_cascades(db_session: AsyncSession) -> None:
+    user = User(email="tutor-schema@example.com", display_name="Tutor", role="learner")
+    db_session.add(user)
+    await db_session.flush()
+    conversation = TutorConversation(user_id=user.id)
+    db_session.add(conversation)
+    await db_session.flush()
+    conversation_id = conversation.id
+    db_session.add_all(
+        [
+            TutorMessage(
+                conversation_id=conversation_id, role="user", content="Salom", tokens_used=3
+            ),
+            TutorMessage(
+                conversation_id=conversation_id,
+                role="assistant",
+                content="Salom! Savolingiz qanday?",
+                tokens_used=42,
+                prompt_version="v1.0.0",
+            ),
+        ]
+    )
+    await db_session.commit()
+
+    bad = TutorMessage(conversation_id=conversation_id, role="tool", content="x")
+    db_session.add(bad)
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()
+
+    stored = await db_session.get(TutorConversation, conversation_id)
+    assert stored is not None
+    await db_session.delete(stored)
+    await db_session.flush()
+    assert await db_session.scalar(select(TutorMessage)) is None
