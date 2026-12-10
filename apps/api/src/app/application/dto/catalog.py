@@ -59,3 +59,4 @@ class LessonSummary:
 class LessonDetail(LessonSummary):
     body_mdx: str
     scene_key: str | None
+    scene: dict[str, object] | None = None

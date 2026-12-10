@@ -17,6 +17,7 @@ from app.infrastructure.db.models import (
     LessonTranslation,
     Module,
     ModuleTranslation,
+    Scene,
     Track,
     TrackTranslation,
 )
@@ -48,6 +49,7 @@ class SqlAlchemyContentImportRepository:
             lessons_by_slug[bundle.frontmatter.slug] = lesson
             if lesson.content_hash == bundle.content_hash:
                 await self._lesson_translation(lesson, bundle)
+                await self._scene(lesson, bundle)
                 stats["unchanged"] += 1
                 continue
             await self._store_lesson(lesson, bundle)
@@ -192,6 +194,19 @@ class SqlAlchemyContentImportRepository:
             lesson.version += 1
         await self._session.flush()
         await self._lesson_translation(lesson, bundle)
+        await self._scene(lesson, bundle)
+
+    async def _scene(self, lesson: Lesson, bundle: LessonBundle) -> None:
+        scene = await self._session.scalar(
+            select(Scene)
+            .where(Scene.lesson_id == lesson.id, Scene.order_no == 0)
+            .order_by(Scene.id)
+        )
+        if scene is None:
+            scene = Scene(lesson_id=lesson.id, order_no=0, scene_type="scene", config={})
+            self._session.add(scene)
+        scene.scene_type = "scene"
+        scene.config = bundle.scene
 
     async def _lesson_translation(self, lesson: Lesson, bundle: LessonBundle) -> None:
         translations = [

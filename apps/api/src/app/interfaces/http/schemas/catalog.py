@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -39,3 +41,4 @@ class LessonOut(BaseModel):
 class LessonDetailOut(LessonOut):
     body_mdx: str
     scene_key: str | None
+    scene: dict[str, Any] | None = None

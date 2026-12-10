@@ -133,6 +133,7 @@ class ParsedLesson:
     glossary_terms: list[GlossaryMetadata]
     files: list[Path]
     translations: list[LessonTranslationMetadata]
+    scene_config: dict[str, object]
 
 
 def _mapping(value: object, source: Path) -> dict[str, object]:
@@ -252,6 +253,7 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         glossary_terms,
         [*files, *translation_files],
         translations,
+        scene,
     )
 
 
@@ -277,6 +279,7 @@ def _lesson_bundle(
         content_path=lesson_dir.relative_to(root).as_posix(),
         content_hash=_hash_lesson(parsed.files, root),
         translations=parsed.translations,
+        scene=parsed.scene_config,
     )
 
 

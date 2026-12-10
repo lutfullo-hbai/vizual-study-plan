@@ -70,3 +70,4 @@ class LessonBundle:
     content_path: str
     content_hash: str
     translations: list[LessonTranslationMetadata] = field(default_factory=list)
+    scene: dict[str, object] = field(default_factory=dict)
