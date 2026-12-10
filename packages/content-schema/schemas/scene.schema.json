@@ -25,12 +25,25 @@
         "required": ["type"]
       },
       "items": { "$ref": "#/$defs/control" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
     }
   },
   "$defs": {
     "slug": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "$ref": "#/$defs/slug" },
+        "to": { "$ref": "#/$defs/slug" }
+      },
+      "additionalProperties": false
     },
     "actor": {
       "type": "object",

@@ -34,9 +34,15 @@ export type SceneControl =
       unit?: string;
     };
 
+export interface SceneEdge {
+  from: string;
+  to: string;
+}
+
 export interface SceneDocument {
   id: string;
   actors: SceneActor[];
   steps: SceneStep[];
   controls: SceneControl[];
+  edges?: SceneEdge[];
 }
