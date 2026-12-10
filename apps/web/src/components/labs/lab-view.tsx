@@ -82,6 +82,7 @@ export function LabView({
   );
   const [hintLevel, setHintLevel] = useState(0);
   const [terminalError, setTerminalError] = useState<string | null>(null);
+  const [enteredCommands, setEnteredCommands] = useState<string[]>([]);
 
   const terminalScene = useMemo(() => {
     const step = lab?.steps[stepIndex];
@@ -109,6 +110,7 @@ export function LabView({
     setStepIndex(index);
     setHintLevel(0);
     setTerminalError(null);
+    setEnteredCommands([]);
   }
 
   async function submitTerminalStep() {
@@ -164,8 +166,23 @@ export function LabView({
             <TerminalView
               scene={terminalScene}
               states={{ term: { visible: true, value: undefined } }}
+              onCommand={(line) => {
+                if (line) {
+                  setEnteredCommands((current) =>
+                    current.includes(line) ? current : [...current, line],
+                  );
+                }
+              }}
             />
-            <Button onClick={submitTerminalStep} disabled={submit.isPending}>
+            <Button
+              onClick={submitTerminalStep}
+              disabled={
+                submit.isPending ||
+                !stringList(step.checker.expected_commands).every((command) =>
+                  enteredCommands.includes(command),
+                )
+              }
+            >
               {t("markComplete")}
             </Button>
           </>

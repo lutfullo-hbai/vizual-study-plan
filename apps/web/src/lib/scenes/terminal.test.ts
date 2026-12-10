@@ -88,3 +88,60 @@ describe("runShellCommand", () => {
     expect(runShellCommand(fs, "").lines).toEqual([]);
   });
 });
+
+describe("git commands", () => {
+  it("requires init before other git commands", () => {
+    const fs = sampleFs();
+
+    expect(runShellCommand(fs, "git status").lines).toEqual([
+      "fatal: not a git repository",
+    ]);
+    const inited = runShellCommand(fs, "git init");
+    expect(inited.lines[0]).toContain("Initialized empty Git repository");
+    expect(runShellCommand(inited.fs, "git status").lines).toContain(
+      "  readme.txt",
+    );
+  });
+
+  it("tracks add/commit/log flow", () => {
+    let fs = runShellCommand(sampleFs(), "git init").fs;
+
+    fs = runShellCommand(fs, "git add readme.txt").fs;
+    const staged = runShellCommand(fs, "git status");
+    expect(staged.lines).toContain("Changes to be committed:");
+    expect(staged.lines).toContain("  readme.txt");
+
+    fs = runShellCommand(staged.fs, "git commit -m Boshlang").fs;
+    expect(runShellCommand(fs, "git status").lines).toEqual([
+      "Untracked files:",
+      "  docs/salom.txt",
+    ]);
+    const log = runShellCommand(fs, "git log").lines;
+    expect(log).toHaveLength(1);
+    expect(log[0]).toContain("Boshlang");
+  });
+
+  it("echo redirect writes files that git then tracks", () => {
+    let fs = runShellCommand(sampleFs(), "git init").fs;
+
+    fs = runShellCommand(fs, "echo Salom > yangi.txt").fs;
+    expect(runShellCommand(fs, "cat yangi.txt").lines).toEqual(["Salom", ""]);
+
+    fs = runShellCommand(fs, "git add yangi.txt").fs;
+    fs = runShellCommand(fs, "git commit -m Yangi fayl").fs;
+    expect(runShellCommand(fs, "git diff").lines).toEqual([]);
+
+    fs = runShellCommand(fs, "echo Yangi > yangi.txt").fs;
+    expect(runShellCommand(fs, "git diff").lines).toEqual([
+      "modified: yangi.txt",
+    ]);
+  });
+
+  it("rejects unknown git subcommands", () => {
+    const fs = runShellCommand(sampleFs(), "git init").fs;
+
+    expect(runShellCommand(fs, "git frobnicate").lines).toEqual([
+      "git: 'frobnicate' is not a git command",
+    ]);
+  });
+});
