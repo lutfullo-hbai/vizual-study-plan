@@ -148,5 +148,19 @@
     "markComplete": "Done",
     "nextStep": "Next step",
     "genericError": "Something went wrong. Please try again."
+  },
+  "Tutor": {
+    "title": "AI tutor",
+    "welcome": "Ask a question about the lesson.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "explainSimpler": "Explain simpler",
+    "explainSimplerPrompt": "Explain this more simply.",
+    "giveExample": "Give an example",
+    "giveExamplePrompt": "Give a small example of this.",
+    "typing": "Tutor is typing…",
+    "signInRequired": "Sign in to ask a question.",
+    "signIn": "Sign in",
+    "genericError": "Something went wrong. Please try again."
   }
 }

@@ -65,17 +65,25 @@ async function toApiError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, detail, code);
 }
 
+/** Restores the access token from the refresh cookie when missing (single-flight). */
+export async function ensureAccessToken(): Promise<void> {
+  if (accessToken) {
+    return;
+  }
+  try {
+    await refreshSession();
+  } catch {
+    // Guest request continues without credentials and surfaces its own error.
+  }
+}
+
 export async function apiRequest<T>(
   path: string,
   init: RequestInit & { auth?: boolean } = {},
 ): Promise<T> {
   const { auth = false, headers, body, ...rest } = init;
-  if (auth && !accessToken) {
-    try {
-      await refreshSession();
-    } catch {
-      // Guest request continues without credentials and surfaces its own error.
-    }
+  if (auth) {
+    await ensureAccessToken();
   }
   const requestHeaders = new Headers(headers);
   if (body !== undefined && !requestHeaders.has("Content-Type")) {

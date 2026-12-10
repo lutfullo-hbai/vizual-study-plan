@@ -1079,6 +1079,62 @@ h1 {
   color: var(--text-muted);
   font-size: 13px;
 }
+.tutor-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.tutor-welcome {
+  margin: 0;
+  color: var(--text-muted);
+}
+.tutor-messages {
+  display: grid;
+  gap: var(--space-xs);
+}
+.tutor-message {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  max-width: 90%;
+}
+.tutor-message-user {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.tutor-message-assistant {
+  justify-self: start;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+}
+.tutor-typing {
+  margin: 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.tutor-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.tutor-form {
+  display: grid;
+  gap: var(--space-xs);
+}
+.tutor-input-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+.tutor-input-row input {
+  flex: 1;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
 .lab-view {
   display: grid;
   gap: var(--space-md);

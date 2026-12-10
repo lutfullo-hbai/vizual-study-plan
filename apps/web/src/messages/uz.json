@@ -145,5 +145,19 @@
     "markComplete": "Bajardim",
     "nextStep": "Keyingi qadam",
     "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+  },
+  "Tutor": {
+    "title": "AI o‘qituvchi",
+    "welcome": "Dars bo‘yicha savol bering.",
+    "placeholder": "Savol yozing…",
+    "send": "Yuborish",
+    "explainSimpler": "Oddiyroq tushuntir",
+    "explainSimplerPrompt": "Buni oddiyroq tushuntir.",
+    "giveExample": "Misol keltir",
+    "giveExamplePrompt": "Shunga kichik misol keltir.",
+    "typing": "Tutor yozmoqda…",
+    "signInRequired": "Savol berish uchun kiring.",
+    "signIn": "Kirish",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
   }
 }
