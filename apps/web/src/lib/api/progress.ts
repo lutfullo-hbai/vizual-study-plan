@@ -14,7 +14,11 @@ export async function updateLessonProgress(
   trackSlug: string,
   moduleSlug: string,
   lessonSlug: string,
-  update: { status?: LessonProgressStatus; time_spent_s?: number },
+  update: {
+    status?: LessonProgressStatus;
+    time_spent_s?: number;
+    feynman_text?: string;
+  },
 ): Promise<LessonProgress> {
   const path =
     `/tracks/${encodeURIComponent(trackSlug)}` +
@@ -26,6 +30,7 @@ export async function updateLessonProgress(
     body: JSON.stringify({
       status: update.status ?? null,
       time_spent_s: update.time_spent_s ?? 0,
+      feynman_text: update.feynman_text ?? null,
     }),
   });
 }

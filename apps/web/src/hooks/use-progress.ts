@@ -23,7 +23,8 @@ export function useUpdateLessonProgress() {
       trackSlug: string;
       moduleSlug: string;
       lessonSlug: string;
-      status: LessonProgressStatus;
+      status?: LessonProgressStatus;
+      feynmanText?: string;
     }) =>
       updateLessonProgress(
         input.trackSlug,
@@ -31,6 +32,7 @@ export function useUpdateLessonProgress() {
         input.lessonSlug,
         {
           status: input.status,
+          feynman_text: input.feynmanText,
         },
       ),
     onSuccess: () => {

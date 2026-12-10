@@ -97,7 +97,12 @@
     "completeLesson": "Darsni tugatish",
     "streakDays": "{count} kun",
     "achievements": "Yutuqlar",
-    "earned": "Olingan"
+    "earned": "Olingan",
+    "feynmanTitle": "O‘z so‘zing bilan tushuntir",
+    "feynmanHint": "Darsni bir jumla qilib yozing — xuddi do‘stingizga tushuntirayotgandek.",
+    "feynmanPlaceholder": "O‘zgaruvchi — bu qiymat saqlaydigan nomli quti…",
+    "saveReflection": "Saqlash",
+    "saved": "Saqlanadi."
   },
   "Reviews": {
     "title": "Bugungi takrorlash",

@@ -100,7 +100,12 @@
     "completeLesson": "Complete lesson",
     "streakDays": "{count, plural, one {# day} other {# days}}",
     "achievements": "Achievements",
-    "earned": "Earned"
+    "earned": "Earned",
+    "feynmanTitle": "Explain in your own words",
+    "feynmanHint": "Write the lesson in one sentence — as if explaining to a friend.",
+    "feynmanPlaceholder": "A variable is a named box for a value…",
+    "saveReflection": "Save",
+    "saved": "Saved."
   },
   "Reviews": {
     "title": "Today's reviews",

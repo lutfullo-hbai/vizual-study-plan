@@ -100,7 +100,12 @@
     "completeLesson": "Завершить урок",
     "streakDays": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
     "achievements": "Достижения",
-    "earned": "Получено"
+    "earned": "Получено",
+    "feynmanTitle": "Объясни своими словами",
+    "feynmanHint": "Напишите урок одним предложением — как будто объясняете другу.",
+    "feynmanPlaceholder": "Переменная — это именованная коробка для значения…",
+    "saveReflection": "Сохранить",
+    "saved": "Сохранено."
   },
   "Reviews": {
     "title": "Повторение на сегодня",
