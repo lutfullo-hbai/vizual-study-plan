@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildVirtualFs,
+  promptFor,
   resolvePath,
   runShellCommand,
   type VirtualFs,
@@ -42,6 +43,8 @@ describe("runShellCommand", () => {
     const moved = runShellCommand(fs, "cd docs");
     expect(moved.fs.cwd).toEqual(["docs"]);
     expect(runShellCommand(moved.fs, "pwd").lines).toEqual(["/docs"]);
+    expect(promptFor(moved.fs)).toBe("/docs $ ");
+    expect(promptFor(fs)).toBe("/ $ ");
     expect(runShellCommand(moved.fs, "cd ..").fs.cwd).toEqual([]);
   });
 

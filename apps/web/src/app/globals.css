@@ -692,3 +692,15 @@ h1 {
   font-size: 14px;
   font-weight: 700;
 }
+.scene-terminal {
+  flex: 1 0 100%;
+  width: 100%;
+  max-width: 640px;
+  height: 220px;
+  padding: var(--space-sm);
+  background: #1d1b18;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink);
+  overflow: hidden;
+}

@@ -18,6 +18,8 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
     "next": "15.5.29",
     "next-intl": "^4.17.1",
     "react": "19.0.0-rc-66855b96-20241106",

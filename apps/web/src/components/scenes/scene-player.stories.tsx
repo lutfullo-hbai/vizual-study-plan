@@ -379,3 +379,33 @@ const embeddingScene: SceneDocument = {
 export const Embedding: Story = {
   args: { scene: embeddingScene },
 };
+
+const terminalScene: SceneDocument = {
+  id: "terminal-scene",
+  actors: [
+    {
+      id: "term",
+      type: "terminal",
+      label: "docs/\ndocs/salom.txt = Salom, dunyo!\nreadme.txt = Boshlang",
+    },
+  ],
+  steps: [
+    { caption: "Terminal chiqadi.", do: [{ type: "show", actor: "term" }] },
+    {
+      caption: "cat buyrug‘i faylni ko‘rsatadi.",
+      do: [{ type: "set", actor: "term", value: "Salom, dunyo!" }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "cat docs/salom.txt nima chiqaradi?",
+      options: ["Salom, dunyo!", "Bo‘sh"],
+      answer: "Salom, dunyo!",
+    },
+  ],
+};
+
+export const Terminal: Story = {
+  args: { scene: terminalScene },
+};

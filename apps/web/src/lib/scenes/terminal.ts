@@ -111,6 +111,10 @@ function formatCwd(fs: VirtualFs): string {
   return fs.cwd.length === 0 ? "/" : `/${fs.cwd.join("/")}`;
 }
 
+export function promptFor(fs: VirtualFs): string {
+  return `${formatCwd(fs)} $ `;
+}
+
 const HELP_LINES = [
   "Commands: pwd, ls [path], cd <path>, cat <file>, echo <text>, clear, help",
 ];

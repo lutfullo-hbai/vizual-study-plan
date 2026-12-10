@@ -61,6 +61,7 @@
     "pause": "Пауза",
     "step": "{current} / {total}",
     "correct": "Верно!",
-    "incorrect": "Неверно. Правильный ответ: {answer}."
+    "incorrect": "Неверно. Правильный ответ: {answer}.",
+    "terminalWelcome": "Добро пожаловать в терминал! Команды: help, ls, cat."
   }
 }
