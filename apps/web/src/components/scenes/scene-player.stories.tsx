@@ -301,3 +301,81 @@ const memoryCodeScene: SceneDocument = {
 export const MemoryCode: Story = {
   args: { scene: memoryCodeScene },
 };
+
+const tableScene: SceneDocument = {
+  id: "table-scene",
+  actors: [
+    {
+      id: "jadval",
+      type: "table",
+      label: "DataFrame\nIsm|Ball\nAli|90\nVali|75\nGuli|88",
+    },
+  ],
+  steps: [
+    { caption: "Jadval chiqadi.", do: [{ type: "show", actor: "jadval" }] },
+    {
+      caption: "Birinchi qator ajratiladi.",
+      do: [{ type: "set", actor: "jadval", value: 0 }],
+    },
+    {
+      caption: "Eng yuqori ballli qator ajratiladi.",
+      do: [{ type: "set", actor: "jadval", value: 0 }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "Eng yuqori ball kimda?",
+      options: ["Ali", "Vali"],
+      answer: "Ali",
+    },
+  ],
+};
+
+export const Table: Story = {
+  args: { scene: tableScene },
+};
+
+const embeddingScene: SceneDocument = {
+  id: "embedding-scene",
+  actors: [
+    { id: "mushuk", type: "embedding", label: "mushuk" },
+    { id: "it", type: "embedding", label: "it" },
+    { id: "avto", type: "embedding", label: "avtomobil" },
+  ],
+  steps: [
+    {
+      caption: "Birinchi so‘z chiqadi.",
+      do: [{ type: "show", actor: "mushuk" }],
+    },
+    {
+      caption: "Mushuk joylashadi.",
+      do: [{ type: "set", actor: "mushuk", value: "0.8,0.6" }],
+    },
+    { caption: "Ikkinchi so‘z chiqadi.", do: [{ type: "show", actor: "it" }] },
+    {
+      caption: "It mushukka yaqin joylashadi.",
+      do: [{ type: "set", actor: "it", value: "0.6,0.4" }],
+    },
+    {
+      caption: "Uchinchi so‘z chiqadi.",
+      do: [{ type: "show", actor: "avto" }],
+    },
+    {
+      caption: "Avtomobil uzoqroqda joylashadi.",
+      do: [{ type: "set", actor: "avto", value: "-0.8,-0.5" }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "Qaysi so‘z mushukka eng yaqin?",
+      options: ["it", "avtomobil"],
+      answer: "it",
+    },
+  ],
+};
+
+export const Embedding: Story = {
+  args: { scene: embeddingScene },
+};

@@ -34,6 +34,9 @@ Qoidalar:
   qiymatiga (minimum) siljiydi, nuqta joyi actorning `set` qiymati.
   `memory` actorlari xotira kataklari (nom + qiymat), `code` actorlari
   ko'p qatorli kod: `set` qiymati ajratilgan qator indeksini beradi.
+  `table` actorlari labelda pipe-format jadval saqlaydi (`set` = ajratilgan
+  qator indeksi). `embedding` actorlarining `set` qiymati `"x,y"` koordinata
+  bo'lib, nuqta 2D fazoda chiziladi.
 - `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
   caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
 - `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`
