@@ -18,6 +18,7 @@
     "home": "Home",
     "switchLanguage": "Select language",
     "logout": "Sign out",
+    "skipToContent": "Skip to content",
     "footer": "© {year} Visual Academy. All rights reserved."
   },
   "Auth": {

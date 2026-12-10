@@ -322,3 +322,25 @@ h1 {
   line-height: 1.45;
   text-align: left;
 }
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -100px;
+  z-index: 50;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus-visible {
+  top: var(--space-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

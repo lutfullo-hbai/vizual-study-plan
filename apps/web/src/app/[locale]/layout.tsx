@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -29,10 +29,14 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Nav" });
 
   return (
     <html lang={locale}>
       <body>
+        <a className="skip-link" href="#main-content">
+          {t("skipToContent")}
+        </a>
         <QueryProvider>
           <NextIntlClientProvider>
             <SiteHeader />

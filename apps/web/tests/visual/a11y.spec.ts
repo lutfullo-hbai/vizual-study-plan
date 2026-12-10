@@ -1,0 +1,23 @@
+import { AxeBuilder } from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const STORIES = [
+  { id: "ui-button--primary", name: "button-primary" },
+  { id: "ui-button--sizes", name: "button-sizes" },
+  { id: "ui-card--default", name: "card-default" },
+  { id: "ui-glossarytip--default", name: "glossary-tip" },
+] as const;
+
+for (const story of STORIES) {
+  test(`a11y: ${story.name}`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=${story.id}&viewMode=story`, {
+      waitUntil: "networkidle",
+    });
+    await expect(page.locator("#storybook-root")).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
