@@ -70,5 +70,20 @@
     "practiceSoon": "Amaliyot tez orada qo‘shiladi.",
     "recall": "Esla",
     "sceneUnavailable": "Sahna topilmadi."
+  },
+  "Quiz": {
+    "title": "Tekshiruv",
+    "passScore": "O‘tish balli: {score}%",
+    "loading": "Savollar yuklanmoqda…",
+    "loadError": "Savollarni yuklab bo‘lmadi.",
+    "submit": "Yuborish",
+    "submitting": "Yuborilmoqda…",
+    "correct": "To‘g‘ri",
+    "incorrect": "Noto‘g‘ri",
+    "retry": "Qayta urinish",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "score": "Natija: {score}% ({correct}/{total})",
+    "passed": "O‘tdingiz!",
+    "failed": "O‘tmadingiz."
   }
 }

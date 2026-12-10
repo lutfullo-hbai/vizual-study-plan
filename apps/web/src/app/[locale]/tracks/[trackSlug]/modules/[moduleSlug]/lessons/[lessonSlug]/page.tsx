@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { serialize } from "next-mdx-remote/serialize";
 import { fetchLessonDetail } from "@/lib/api/lesson";
 import { LessonBody } from "@/components/lesson/lesson-body";
+import { QuizSection } from "@/components/quiz/quiz-section";
 
 export default async function LessonPage({
   params,
@@ -55,6 +56,11 @@ export default async function LessonPage({
           {t("minutes", { count: lesson.estimated_minutes })}
         </p>
         <LessonBody serialized={serialized} scene={lesson.scene ?? null} />
+        <QuizSection
+          trackSlug={trackSlug}
+          moduleSlug={moduleSlug}
+          lessonSlug={lessonSlug}
+        />
       </article>
     </main>
   );
