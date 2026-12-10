@@ -11,4 +11,5 @@
 - [Admin content import API](./api-content-imports.md) — admin import va import tarixi.
 - [M2 catalog schema](./db-schema-m2.md) — katalog metadata, tarjimalar va dars prerequisites.
 - [Tutor qoidalari](./tutor-rules.md) — AI Tutor pedagogik va xavfsizlik qoidalari.
+- [Tutor API](./api-tutor.md) — suhbatlar, RAG kontekst va SSE oqim.
 - [Tutor system prompt](./tutor-system-prompt.md) — versiyalangan prompt matni (v1.0.0).

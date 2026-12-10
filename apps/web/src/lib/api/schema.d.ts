@@ -480,6 +480,74 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/tracks/{track_slug}/modules/{module_slug}/lessons/{lesson_slug}/tutor/conversations": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create Tutor Conversation */
+    post: operations["create_tutor_conversation_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__tutor_conversations_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/tutor/conversations/{conversation_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Tutor Conversation */
+    get: operations["get_tutor_conversation_api_v1_tutor_conversations__conversation_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/tutor/conversations/{conversation_id}/messages": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Send Tutor Message */
+    post: operations["send_tutor_message_api_v1_tutor_conversations__conversation_id__messages_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/tutor/conversations/{conversation_id}/messages/stream": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Stream Tutor Message */
+    post: operations["stream_tutor_message_api_v1_tutor_conversations__conversation_id__messages_stream_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/users/me": {
     parameters: {
       query?: never;
@@ -1133,6 +1201,11 @@ export interface components {
       /** Nodes */
       nodes: components["schemas"]["RoadmapNodeOut"][];
     };
+    /** SendTutorMessageRequest */
+    SendTutorMessageRequest: {
+      /** Content */
+      content: string;
+    };
     /** StreakOut */
     StreakOut: {
       /** Current */
@@ -1152,6 +1225,53 @@ export interface components {
       slug: string;
       /** Title */
       title: string;
+    };
+    /** TutorConversationDetailOut */
+    TutorConversationDetailOut: {
+      conversation: components["schemas"]["TutorConversationOut"];
+      /** Messages */
+      messages: components["schemas"]["TutorMessageOut"][];
+    };
+    /** TutorConversationOut */
+    TutorConversationOut: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Lesson Id */
+      lesson_id: string | null;
+    };
+    /** TutorMessageOut */
+    TutorMessageOut: {
+      /** Content */
+      content: string;
+      /**
+       * Conversation Id
+       * Format: uuid
+       */
+      conversation_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Prompt Version */
+      prompt_version: string | null;
+      /** Role */
+      role: string;
+      /** Tokens Used */
+      tokens_used: number;
     };
     /** UpdateLessonProgressRequest */
     UpdateLessonProgressRequest: {
@@ -2135,6 +2255,140 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["QuizOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_tutor_conversation_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__tutor_conversations_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        track_slug: string;
+        module_slug: string;
+        lesson_slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TutorConversationOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_tutor_conversation_api_v1_tutor_conversations__conversation_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        conversation_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TutorConversationDetailOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  send_tutor_message_api_v1_tutor_conversations__conversation_id__messages_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        conversation_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SendTutorMessageRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TutorMessageOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  stream_tutor_message_api_v1_tutor_conversations__conversation_id__messages_stream_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        conversation_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SendTutorMessageRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
         };
       };
       /** @description Validation Error */

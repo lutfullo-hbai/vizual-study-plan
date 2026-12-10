@@ -1127,3 +1127,74 @@ async def test_tutor_schema_messages_and_cascades(db_session: AsyncSession) -> N
     await db_session.delete(stored)
     await db_session.flush()
     assert await db_session.scalar(select(TutorMessage)) is None
+
+
+@pytest.mark.asyncio
+async def test_tutor_conversation_flow_with_rag_and_fake_llm(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    from app.application.ports.llm import LlmMessage
+    from app.application.prompts import TUTOR_PROMPT_VERSION
+    from app.application.use_cases.indexing import IndexLessonContent, SearchContent
+    from app.application.use_cases.tutor import SendTutorMessage
+    from app.domain.exceptions.catalog import CatalogNotFoundError
+    from app.infrastructure.db.repositories.content_index_repository import (
+        SqlAlchemyContentIndexRepository,
+    )
+    from app.infrastructure.db.repositories.tutor_repository import SqlAlchemyTutorRepository
+    from app.infrastructure.embeddings import FakeEmbeddings
+    from app.infrastructure.llm import FakeLlmAdapter
+
+    _write_content(tmp_path)
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(load_content(tmp_path))
+    user = User(email="tutor-flow@example.com", display_name="Tutor Flow", role="learner")
+    other = User(email="tutor-other@example.com", display_name="Other", role="learner")
+    db_session.add_all([user, other])
+    await db_session.commit()
+    user_id, other_id = user.id, other.id
+
+    embeddings = FakeEmbeddings()
+    index_repository = SqlAlchemyContentIndexRepository(db_session)
+    lesson = await db_session.scalar(select(Lesson).where(Lesson.slug == "first-lesson"))
+    assert lesson is not None
+    await IndexLessonContent(index_repository, embeddings).execute(
+        lesson.id, "uz", "Birinchi dars", "O'zgaruvchi qiymat saqlaydigan nomli quti."
+    )
+    await db_session.commit()
+
+    tutor_repository = SqlAlchemyTutorRepository(db_session)
+    conversation = await tutor_repository.create_conversation(
+        user_id, "ai-basics", "intro", "first-lesson"
+    )
+    send = SendTutorMessage(
+        tutor_repository,
+        FakeLlmAdapter(),
+        SearchContent(index_repository, embeddings),
+    )
+    reply = await send.execute(user_id, conversation.id, "O'zgaruvchi nima?", locale="uz")
+    await db_session.commit()
+
+    assert reply.role == "assistant"
+    assert reply.prompt_version == TUTOR_PROMPT_VERSION
+    assert reply.tokens_used > 0
+
+    detail = await tutor_repository.get_conversation(conversation.id, user_id)
+    assert [message.role for message in detail.messages] == ["user", "assistant"]
+
+    with pytest.raises(CatalogNotFoundError):
+        await tutor_repository.get_conversation(conversation.id, other_id)
+
+    captured: list[LlmMessage] = []
+
+    class _CapturingLlm(FakeLlmAdapter):
+        async def complete(self, messages, *, max_tokens: int = 800):  # type: ignore[override]
+            captured.extend(messages)
+            return await super().complete(messages, max_tokens=max_tokens)
+
+    await SendTutorMessage(
+        tutor_repository,
+        _CapturingLlm(),
+        SearchContent(index_repository, embeddings),
+    ).execute(user_id, conversation.id, "Yana yozing", locale="uz")
+    await db_session.commit()
+    assert "O'zgaruvchi qiymat saqlaydigan nomli quti." in captured[0].content
