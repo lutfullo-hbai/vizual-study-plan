@@ -1,6 +1,6 @@
 # Laboratoriya yaratish qo'llanmasi
 
-Lablar `content/labs/<slug>/lab.yaml` fayllarida deklaratsiya qilinadi va
+Lablar `labs/<slug>/lab.yaml` fayllarida deklaratsiya qilinadi va
 `make import-labs` orqali DBga yuklanadi (idempotent: qayta import
 lab/qadamlarni yangilaydi, mavjud submissionlar saqlanadi).
 
@@ -33,14 +33,14 @@ steps:
 ## Import
 
 ```bash
-make import-labs   # content/labs dagi barcha lab.yaml larni yuklaydi
+make import-labs   # labs/ papkasidagi barcha lab.yaml larni yuklaydi
 ```
 
 Yoki lokal venv bilan:
 
 ```bash
 cd apps/api
-python -m app.scripts.import_labs --labs-dir ../../content/labs
+python -m app.scripts.import_labs --labs-dir ../../labs
 ```
 
 ## Birinchi lablar

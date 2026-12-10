@@ -38,7 +38,7 @@ worker:
 	$(COMPOSE) up worker
 
 import-labs:
-	$(COMPOSE) run --rm api python -m app.scripts.import_labs --labs-dir /content/labs
+	$(COMPOSE) run --rm api python -m app.scripts.import_labs --labs-dir /labs
 
 test:
 	$(COMPOSE) run --rm api pytest
