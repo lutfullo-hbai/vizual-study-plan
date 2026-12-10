@@ -3,6 +3,10 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.application.checker import (
+    evaluate_results,
+    parse_pyodide_tests,
+)
 from app.application.dto.practice import (
     PracticeCheckItem,
     PracticeCheckOut,
@@ -67,11 +71,7 @@ class SqlAlchemyPracticeRepository:
         if task is None:
             raise CatalogNotFoundError("practice", str(task_id))
 
-        valid_names = {
-            str(item.get("name", ""))
-            for item in task.tests
-            if isinstance(item, dict) and isinstance(item.get("name"), str)
-        }
+        valid_names = {test.name for test in parse_pyodide_tests(task.tests)}
         unknown = sorted(set(results) - valid_names)
         if unknown:
             raise CatalogNotFoundError("practice_test", unknown[0])
@@ -82,6 +82,6 @@ class SqlAlchemyPracticeRepository:
         ]
         return PracticeCheckOut(
             task_id=str(task.id),
-            passed=all(item.passed for item in items) and len(items) > 0,
+            passed=evaluate_results(sorted(valid_names), results),
             results=items,
         )

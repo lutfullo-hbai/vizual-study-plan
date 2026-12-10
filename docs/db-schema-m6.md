@@ -26,3 +26,20 @@ steps and submissions.
 - `GET /tracks/{track}/modules/{module}/labs` — lab summaries with step counts.
 - `GET /tracks/{track}/modules/{module}/labs/{lab}` — lab detail with ordered steps and checker payloads.
 - `POST /labs/{lab_id}/steps/{step_id}/check` (auth) — records a submission from client-computed test results (stage-1 Pyodide execution, same contract as practice checks): unknown test names are rejected, `passed` requires every checker test to pass.
+
+## Checker engine (M6-07)
+
+Stage-1 execution stays in the browser (Pyodide); the server owns the
+checker contract in `app/application/checker.py`:
+
+- `parse_checker` turns stored payloads into typed specs: pyodide tests
+  (`{name, code}` asserts) or terminal expected commands.
+- `build_pyodide_snippet` mirrors the browser harness format
+  (`exec` per test, `PASS::`/`FAIL::` markers); `parse_pyodide_output`
+  aggregates marker lines back into per-test results.
+- Practice and lab check endpoints validate reported results against the
+  parsed spec (`evaluate_results`).
+
+When the server sandbox lands (M6-09), it executes the same snippet
+server-side behind the same endpoints; clients keep reporting code, not
+self-graded outcomes.

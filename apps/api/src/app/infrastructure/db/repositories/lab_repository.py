@@ -3,6 +3,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.application.checker import PyodideChecker, evaluate_results, parse_checker
 from app.application.dto.lab import (
     LabDetailOut,
     LabStepOut,
@@ -98,19 +99,13 @@ class SqlAlchemyLabRepository:
             raise CatalogNotFoundError("lab_step", str(step_id))
 
         checker = step.checker or {}
-        raw_tests = checker.get("tests") if isinstance(checker, dict) else None
-        valid_names: set[str] = set()
-        if isinstance(raw_tests, list):
-            valid_names = {
-                str(item["name"])
-                for item in raw_tests
-                if isinstance(item, dict) and isinstance(item.get("name"), str)
-            }
-        if valid_names:
+        spec = parse_checker(checker)
+        if isinstance(spec, PyodideChecker) and spec.tests:
+            valid_names = {test.name for test in spec.tests}
             unknown = sorted(set(results) - valid_names)
             if unknown:
                 raise CatalogNotFoundError("lab_test", unknown[0])
-            passed = all(results.get(name, False) for name in valid_names)
+            passed = evaluate_results(sorted(valid_names), results)
         else:
             passed = len(results) > 0 and all(results.values())
 
