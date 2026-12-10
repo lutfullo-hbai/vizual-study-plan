@@ -14,6 +14,8 @@ import { SliderControlView } from "./slider-control";
 import { GraphView } from "./graph-view";
 import { PlotView } from "./plot-view";
 import { CodeView } from "./code-view";
+import { TableView } from "./table-view";
+import { EmbeddingView } from "./embedding-view";
 import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
@@ -129,7 +131,11 @@ export function ScenePlayer({
   const depths = treeDepths(scene.actors);
   const nonGraphActors = visibleActors.filter(
     (actor) =>
-      actor.type !== "graph" && actor.type !== "plot" && actor.type !== "code",
+      actor.type !== "graph" &&
+      actor.type !== "plot" &&
+      actor.type !== "code" &&
+      actor.type !== "table" &&
+      actor.type !== "embedding",
   );
   const isTreeLayout =
     visibleActors.length > 0 &&
@@ -152,6 +158,16 @@ export function ScenePlayer({
           hideValue={predictPending}
         />
         <CodeView
+          scene={scene}
+          states={state.actors}
+          hideValue={predictPending}
+        />
+        <TableView
+          scene={scene}
+          states={state.actors}
+          hideValue={predictPending}
+        />
+        <EmbeddingView
           scene={scene}
           states={state.actors}
           hideValue={predictPending}
