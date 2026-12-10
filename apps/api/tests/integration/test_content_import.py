@@ -584,6 +584,13 @@ async def test_quiz_attempt_scoring_and_persistence(
     assert stored is not None
     assert stored.score == 100
 
+    earned_quiz_pass = await db_session.scalar(
+        select(UserAchievement)
+        .join(Achievement, Achievement.id == UserAchievement.achievement_id)
+        .where(Achievement.code == "quiz-pass")
+    )
+    assert earned_quiz_pass is not None
+
 
 @pytest.mark.asyncio
 async def test_progress_upsert_and_summary(db_session: AsyncSession, tmp_path: Path) -> None:
@@ -659,3 +666,70 @@ async def test_streaks_and_achievements_schema(db_session: AsyncSession) -> None
     with pytest.raises(IntegrityError):
         await db_session.flush()
     await db_session.rollback()
+
+
+@pytest.mark.asyncio
+async def test_streak_recording_and_achievements(db_session: AsyncSession, tmp_path: Path) -> None:
+    from datetime import date, timedelta
+
+    _write_content(tmp_path)
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(load_content(tmp_path))
+    user = User(email="streak-user@example.com", display_name="Streak User", role="learner")
+    db_session.add(user)
+    await db_session.commit()
+    user_id = user.id
+
+    repository = SqlAlchemyProgressRepository(db_session)
+    await repository.upsert_lesson_progress(
+        user_id,
+        "ai-basics",
+        "intro",
+        "first-lesson",
+        status="completed",
+        add_seconds=120,
+    )
+    await db_session.commit()
+
+    streak = await repository.get_streak(user_id)
+    assert streak.current == 1
+    assert streak.longest == 1
+    assert streak.last_active_date == date.today()
+
+    achievements = await repository.list_achievements(user_id)
+    earned = {item.code: item.earned_at for item in achievements}
+    assert earned["first-lesson"] is not None
+    assert earned["lessons-5"] is None
+
+    stored = await db_session.get(Streak, user_id)
+    assert stored is not None
+    stored.last_active_date = date.today() - timedelta(days=1)
+    await db_session.commit()
+
+    await repository.upsert_lesson_progress(
+        user_id,
+        "ai-basics",
+        "intro",
+        "first-lesson",
+        status=None,
+        add_seconds=10,
+    )
+    await db_session.commit()
+    assert (await repository.get_streak(user_id)).current == 2
+
+    stored = await db_session.get(Streak, user_id)
+    assert stored is not None
+    stored.last_active_date = date.today() - timedelta(days=3)
+    await db_session.commit()
+    await repository.upsert_lesson_progress(
+        user_id,
+        "ai-basics",
+        "intro",
+        "first-lesson",
+        status=None,
+        add_seconds=10,
+    )
+    await db_session.commit()
+    reset = await repository.get_streak(user_id)
+    assert reset.current == 1
+    assert reset.longest == 2
+    assert reset.last_active_date == date.today()
