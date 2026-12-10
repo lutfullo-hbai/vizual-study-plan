@@ -27,7 +27,9 @@ Qoidalar:
 - `actors` — kamida bitta; `id`/`type` slug, `label` bo'sh emas, id'lar takrorlanmaydi.
   `flow` turidagi actorlar tartib raqamli tugunlar sifatida strelkalar bilan ulanadi.
   Ixtiyoriy `parent` daraxt (Git) sahnalarida ota actorni ko'rsatadi; noma'lum
-  havola va parent tsikli validator xatosi.
+  havola va parent tsikli validator xatosi. Ixtiyoriy `edges` (`from`/`to`)
+  graf/neyron sahnalarda qirralarni belgilaydi; bo'lmasa qirralar `parent`
+  havolalaridan chiqariladi. `graph` actorlar qatlamlar ustunlari bo'yicha joylashadi.
 - `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
   caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
 - `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`

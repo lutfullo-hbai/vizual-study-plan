@@ -76,6 +76,19 @@ describe("validateScene", () => {
     );
   });
 
+  it("rejects unknown or duplicate edges", () => {
+    const scene = validScene();
+    scene.edges = [
+      { from: "missing", to: "quti" },
+      { from: "quti", to: "quti" },
+      { from: "quti", to: "quti" },
+    ];
+
+    const issues = validateScene(scene);
+    expect(issues).toContain('edges[0].from: unknown actor "missing"');
+    expect(issues).toContain('edges[2]: duplicate edge "quti->quti"');
+  });
+
   it("rejects actions referencing unknown actors", () => {
     const scene = validScene();
     scene.steps[0].do = [{ type: "show", actor: "missing" }];

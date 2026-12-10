@@ -551,3 +551,27 @@ h1 {
   text-align: left;
   border-left: 4px solid var(--accent);
 }
+.scene-graph {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  flex: 1 0 100%;
+}
+.scene-graph line {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+.scene-graph circle {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.scene-graph-label {
+  fill: var(--text);
+  font-size: 13px;
+}
+.scene-graph-value {
+  fill: var(--text-muted);
+  font-size: 12px;
+}

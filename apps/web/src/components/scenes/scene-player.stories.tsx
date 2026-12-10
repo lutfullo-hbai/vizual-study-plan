@@ -134,3 +134,68 @@ const treeScene: SceneDocument = {
 export const Tree: Story = {
   args: { scene: treeScene },
 };
+
+const graphScene: SceneDocument = {
+  id: "graph-scene",
+  actors: [
+    { id: "in-1", type: "graph", label: "X1" },
+    { id: "in-2", type: "graph", label: "X2" },
+    { id: "h-1", type: "graph", label: "H1" },
+    { id: "h-2", type: "graph", label: "H2" },
+    { id: "h-3", type: "graph", label: "H3" },
+    { id: "out", type: "graph", label: "Natija" },
+  ],
+  edges: [
+    { from: "in-1", to: "h-1" },
+    { from: "in-1", to: "h-2" },
+    { from: "in-1", to: "h-3" },
+    { from: "in-2", to: "h-1" },
+    { from: "in-2", to: "h-2" },
+    { from: "in-2", to: "h-3" },
+    { from: "h-1", to: "out" },
+    { from: "h-2", to: "out" },
+    { from: "h-3", to: "out" },
+  ],
+  steps: [
+    {
+      caption: "Birinchi kirish chiqadi.",
+      do: [{ type: "show", actor: "in-1" }],
+    },
+    {
+      caption: "Ikkinchi kirish chiqadi.",
+      do: [{ type: "show", actor: "in-2" }],
+    },
+    {
+      caption: "Yashirin tugunlar chiqadi.",
+      do: [{ type: "show", actor: "h-1" }],
+    },
+    {
+      caption: "Yashirin tugunlar chiqadi.",
+      do: [{ type: "show", actor: "h-2" }],
+    },
+    {
+      caption: "Yashirin tugunlar chiqadi.",
+      do: [{ type: "show", actor: "h-3" }],
+    },
+    {
+      caption: "Chiqish tuguni chiqadi.",
+      do: [{ type: "show", actor: "out" }],
+    },
+    {
+      caption: "Natija tayyor bo‘ladi.",
+      do: [{ type: "set", actor: "out", value: "Tayyor" }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "Chiqish tugunida nima chiqadi?",
+      options: ["Tayyor", "Bo‘sh"],
+      answer: "Tayyor",
+    },
+  ],
+};
+
+export const Graph: Story = {
+  args: { scene: graphScene },
+};

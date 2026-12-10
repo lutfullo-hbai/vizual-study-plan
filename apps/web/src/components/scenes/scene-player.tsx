@@ -11,6 +11,7 @@ import {
   type SliderValues,
 } from "@/lib/scenes/controls";
 import { SliderControlView } from "./slider-control";
+import { GraphView } from "./graph-view";
 import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
@@ -121,6 +122,9 @@ export function ScenePlayer({
   );
   const isFlow = flowIndexById.size > 0;
   const depths = treeDepths(scene.actors);
+  const nonGraphActors = visibleActors.filter(
+    (actor) => actor.type !== "graph",
+  );
   const isTreeLayout =
     visibleActors.length > 0 &&
     visibleActors.every((actor) => actor.type === "tree");
@@ -130,7 +134,12 @@ export function ScenePlayer({
       <div
         className={`scene-stage${isFlow ? " flow" : ""}${isTreeLayout ? " tree" : ""}`}
       >
-        {visibleActors.map((actor, index) => (
+        <GraphView
+          scene={scene}
+          states={state.actors}
+          hideValue={predictPending}
+        />
+        {nonGraphActors.map((actor, index) => (
           <Fragment key={actor.id}>
             <ActorView
               actor={actor}
@@ -139,7 +148,7 @@ export function ScenePlayer({
               flowIndex={flowIndexById.get(actor.id)}
               treeDepth={depths.get(actor.id) ?? 0}
             />
-            {actor.type === "flow" && index < visibleActors.length - 1 ? (
+            {actor.type === "flow" && index < nonGraphActors.length - 1 ? (
               <span className="flow-arrow" aria-hidden="true">
                 →
               </span>

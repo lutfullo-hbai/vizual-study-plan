@@ -239,7 +239,12 @@ export function validateScene(value: unknown): string[] {
   if (!isRecord(value)) {
     return ["scene: must be an object"];
   }
-  checkKeys(value, ["id", "actors", "steps", "controls"], "scene", issues);
+  checkKeys(
+    value,
+    ["id", "actors", "steps", "controls", "edges"],
+    "scene",
+    issues,
+  );
   if (!isSlug(value.id)) {
     issues.push("id: must be a slug");
   }
@@ -283,6 +288,41 @@ export function validateScene(value: unknown): string[] {
         issues.push(`actors: parent cycle detected at "${actorId}"`);
         break;
       }
+    }
+  }
+
+  if (value.edges !== undefined) {
+    if (!Array.isArray(value.edges)) {
+      issues.push("edges: must be an array");
+    } else {
+      const seenEdges = new Set<string>();
+      value.edges.forEach((edge, index) => {
+        const path = `edges[${index}]`;
+        if (!isRecord(edge)) {
+          issues.push(`${path}: must be an object`);
+          return;
+        }
+        checkKeys(edge, ["from", "to"], path, issues);
+        const fromOk = isSlug(edge.from);
+        const toOk = isSlug(edge.to);
+        if (!fromOk) {
+          issues.push(`${path}.from: must be a slug`);
+        } else if (!actorIds.has(edge.from as string)) {
+          issues.push(`${path}.from: unknown actor "${String(edge.from)}"`);
+        }
+        if (!toOk) {
+          issues.push(`${path}.to: must be a slug`);
+        } else if (!actorIds.has(edge.to as string)) {
+          issues.push(`${path}.to: unknown actor "${String(edge.to)}"`);
+        }
+        if (fromOk && toOk) {
+          const key = `${edge.from as string}->${edge.to as string}`;
+          if (seenEdges.has(key)) {
+            issues.push(`${path}: duplicate edge "${key}"`);
+          }
+          seenEdges.add(key);
+        }
+      });
     }
   }
 
