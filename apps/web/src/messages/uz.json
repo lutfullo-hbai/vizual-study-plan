@@ -134,5 +134,16 @@
     "loading": "Xarita yuklanmoqda…",
     "loadError": "Xaritani yuklab bo‘lmadi.",
     "prerequisite": "Oldin: {title}"
+  },
+  "Labs": {
+    "title": "Laboratoriya",
+    "loading": "Laboratoriya yuklanmoqda…",
+    "loadError": "Laboratoriyani yuklab bo‘lmadi.",
+    "progress": "Progress",
+    "stepOf": "Qadam {current} / {total}",
+    "hint": "Maslahat",
+    "markComplete": "Bajardim",
+    "nextStep": "Keyingi qadam",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
   }
 }

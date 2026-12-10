@@ -137,5 +137,16 @@
     "loading": "Loading roadmap…",
     "loadError": "Could not load the roadmap.",
     "prerequisite": "After: {title}"
+  },
+  "Labs": {
+    "title": "Laboratory",
+    "loading": "Loading laboratory…",
+    "loadError": "Could not load the laboratory.",
+    "progress": "Progress",
+    "stepOf": "Step {current} / {total}",
+    "hint": "Hint",
+    "markComplete": "Done",
+    "nextStep": "Next step",
+    "genericError": "Something went wrong. Please try again."
   }
 }

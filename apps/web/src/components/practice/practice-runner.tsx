@@ -23,10 +23,12 @@ export function PracticeRunner({
   starterCode,
   taskId,
   tests = [],
+  onCheckResults,
 }: {
   starterCode: string;
   taskId?: string;
   tests?: PracticeTestDetail[];
+  onCheckResults?: (results: CheckResults) => Promise<void>;
 }) {
   const t = useTranslations("Practice");
   const [code, setCode] = useState(starterCode);
@@ -68,16 +70,18 @@ export function PracticeRunner({
         : parseCheckOutput(snippetResult.stdout);
       setResult(snippetResult);
       setCheckResults(parsed);
-      if (taskId) {
-        try {
+      try {
+        if (onCheckResults) {
+          await onCheckResults(parsed);
+        } else if (taskId) {
           setCheckOutcome(
             await submitPracticeCheck(taskId, { code, results: parsed }),
           );
-        } catch (caught) {
-          setCheckError(
-            caught instanceof ApiError ? caught.detail : t("genericError"),
-          );
         }
+      } catch (caught) {
+        setCheckError(
+          caught instanceof ApiError ? caught.detail : t("genericError"),
+        );
       }
     } finally {
       setChecking(false);

@@ -1079,6 +1079,35 @@ h1 {
   color: var(--text-muted);
   font-size: 13px;
 }
+.lab-view {
+  display: grid;
+  gap: var(--space-md);
+}
+.lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.lab-header h1 {
+  margin: 0;
+}
+.lab-steps-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.lab-step {
+  display: grid;
+  gap: var(--space-md);
+}
+.lab-hints ol {
+  margin: var(--space-sm) 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 4px;
+}
 .mascot {
   display: inline-flex;
   flex-direction: column;
