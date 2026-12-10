@@ -69,6 +69,7 @@ async def update_lesson_progress(
         lesson_slug,
         status=payload.status,
         add_seconds=payload.time_spent_s,
+        feynman_text=payload.feynman_text,
     )
     await session.commit()
     return LessonProgressOut.model_validate(progress, from_attributes=True)

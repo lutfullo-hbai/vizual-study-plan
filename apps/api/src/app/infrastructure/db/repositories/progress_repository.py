@@ -32,7 +32,9 @@ class SqlAlchemyProgressRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    def _published_lessons(self, user_id: UUID | None) -> Select[Any, Any, Any, Any, Any, Any, Any]:
+    def _published_lessons(
+        self, user_id: UUID | None
+    ) -> Select[Any, Any, Any, Any, Any, Any, Any, Any]:
         stmt = (
             select(
                 Track.slug,
@@ -42,6 +44,7 @@ class SqlAlchemyProgressRepository:
                 LessonProgress.time_spent_s,
                 LessonProgress.started_at,
                 LessonProgress.completed_at,
+                LessonProgress.feynman_text,
             )
             .join(Module, Module.id == Lesson.module_id)
             .join(Track, Track.id == Module.track_id)
@@ -78,6 +81,7 @@ class SqlAlchemyProgressRepository:
                 time_spent_s=row[4] or 0,
                 started_at=row[5],
                 completed_at=row[6],
+                feynman_text=row[7],
             )
             for row in rows
         ]
@@ -100,6 +104,7 @@ class SqlAlchemyProgressRepository:
         *,
         status: str | None,
         add_seconds: int,
+        feynman_text: str | None = None,
     ) -> LessonProgressOut:
         lesson_id = await self._session.scalar(
             select(Lesson.id)
@@ -137,8 +142,10 @@ class SqlAlchemyProgressRepository:
         elif add_seconds > 0 and progress.started_at is None:
             progress.started_at = now
         progress.time_spent_s = (progress.time_spent_s or 0) + add_seconds
+        if feynman_text is not None:
+            progress.feynman_text = feynman_text.strip() or None
         await self._session.flush()
-        if status is not None or add_seconds > 0:
+        if status is not None or add_seconds > 0 or feynman_text is not None:
             await self._record_activity(user_id, now.date())
 
         return LessonProgressOut(
@@ -149,6 +156,7 @@ class SqlAlchemyProgressRepository:
             time_spent_s=progress.time_spent_s,
             started_at=progress.started_at,
             completed_at=progress.completed_at,
+            feynman_text=progress.feynman_text,
         )
 
     async def _record_activity(self, user_id: UUID, today: date) -> StreakOut:
