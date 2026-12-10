@@ -379,6 +379,23 @@ export interface paths {
     patch: operations["update_current_user_api_v1_users_me_patch"];
     trace?: never;
   };
+  "/api/v1/users/me/achievements": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List My Achievements */
+    get: operations["list_my_achievements_api_v1_users_me_achievements_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/users/me/progress": {
     parameters: {
       query?: never;
@@ -388,6 +405,23 @@ export interface paths {
     };
     /** Get My Progress */
     get: operations["get_my_progress_api_v1_users_me_progress_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/users/me/streak": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get My Streak */
+    get: operations["get_my_streak_api_v1_users_me_streak_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -434,6 +468,15 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** AchievementOut */
+    AchievementOut: {
+      /** Code */
+      code: string;
+      /** Earned At */
+      earned_at?: string | null;
+      /** Title */
+      title: string;
+    };
     /** AuthResponse */
     AuthResponse: {
       /** Access Token */
@@ -758,6 +801,15 @@ export interface components {
       edges: components["schemas"]["RoadmapEdgeOut"][];
       /** Nodes */
       nodes: components["schemas"]["RoadmapNodeOut"][];
+    };
+    /** StreakOut */
+    StreakOut: {
+      /** Current */
+      current: number;
+      /** Last Active Date */
+      last_active_date: string | null;
+      /** Longest */
+      longest: number;
     };
     /** TrackOut */
     TrackOut: {
@@ -1581,6 +1633,26 @@ export interface operations {
       };
     };
   };
+  list_my_achievements_api_v1_users_me_achievements_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AchievementOut"][];
+        };
+      };
+    };
+  };
   get_my_progress_api_v1_users_me_progress_get: {
     parameters: {
       query?: never;
@@ -1597,6 +1669,26 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["UserProgressOut"];
+        };
+      };
+    };
+  };
+  get_my_streak_api_v1_users_me_streak_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StreakOut"];
         };
       };
     };

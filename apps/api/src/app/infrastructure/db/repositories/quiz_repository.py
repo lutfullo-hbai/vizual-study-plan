@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.dto.quiz import (
@@ -10,6 +10,7 @@ from app.application.dto.quiz import (
     QuizOptionOut,
     QuizQuestionOut,
 )
+from app.application.use_cases.achievements import earned_codes
 from app.application.use_cases.quiz_scoring import AnswerKey, score_answers
 from app.domain.exceptions.catalog import CatalogNotFoundError
 from app.infrastructure.db.models import (
@@ -21,6 +22,7 @@ from app.infrastructure.db.models import (
     QuizAttempt,
     Track,
 )
+from app.infrastructure.db.repositories.achievement_awards import award_achievements
 
 
 class SqlAlchemyQuizRepository:
@@ -140,6 +142,24 @@ class SqlAlchemyQuizRepository:
         )
         self._session.add(attempt)
         await self._session.flush()
+        if score >= quiz.pass_score:
+            passed_count = await self._session.scalar(
+                select(func.count(QuizAttempt.id))
+                .join(Quiz, Quiz.id == QuizAttempt.quiz_id)
+                .where(
+                    QuizAttempt.user_id == user_id,
+                    QuizAttempt.score >= Quiz.pass_score,
+                )
+            )
+            await award_achievements(
+                self._session,
+                user_id,
+                earned_codes(
+                    completed_lessons=0,
+                    passed_quizzes=int(passed_count or 0),
+                    streak_current=0,
+                ),
+            )
 
         return QuizAttemptOut(
             id=str(attempt.id),

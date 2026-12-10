@@ -1,6 +1,11 @@
 from uuid import UUID
 
-from app.application.dto.progress import LessonProgressOut, UserProgressOut
+from app.application.dto.progress import (
+    AchievementOut,
+    LessonProgressOut,
+    StreakOut,
+    UserProgressOut,
+)
 from app.application.ports.progress_repository import ProgressRepository
 
 
@@ -34,3 +39,19 @@ class UpdateLessonProgress:
             status=status,
             add_seconds=add_seconds,
         )
+
+
+class GetUserStreak:
+    def __init__(self, progress: ProgressRepository) -> None:
+        self._progress = progress
+
+    async def execute(self, user_id: UUID) -> StreakOut:
+        return await self._progress.get_streak(user_id)
+
+
+class ListUserAchievements:
+    def __init__(self, progress: ProgressRepository) -> None:
+        self._progress = progress
+
+    async def execute(self, user_id: UUID) -> list[AchievementOut]:
+        return await self._progress.list_achievements(user_id)

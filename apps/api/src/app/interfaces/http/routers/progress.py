@@ -5,13 +5,20 @@ from fastapi import APIRouter, Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.application.use_cases.progress import GetUserProgress, UpdateLessonProgress
+from app.application.use_cases.progress import (
+    GetUserProgress,
+    GetUserStreak,
+    ListUserAchievements,
+    UpdateLessonProgress,
+)
 from app.domain.exceptions.auth import InvalidAccessTokenError
 from app.infrastructure.db.repositories.progress_repository import SqlAlchemyProgressRepository
 from app.infrastructure.db.session import get_db_session
 from app.interfaces.http.dependencies import UserProfileUseCases, get_user_profile_use_cases
 from app.interfaces.http.schemas.progress import (
+    AchievementOut,
     LessonProgressOut,
+    StreakOut,
     UpdateLessonProgressRequest,
     UserProgressOut,
 )
@@ -65,3 +72,27 @@ async def update_lesson_progress(
     )
     await session.commit()
     return LessonProgressOut.model_validate(progress, from_attributes=True)
+
+
+@router.get("/users/me/streak", response_model=StreakOut)
+async def get_my_streak(
+    session: DbSession,
+    credentials: BearerCredentials,
+    profile_cases: ProfileCases,
+) -> StreakOut:
+    user_id = await _current_user_id(credentials, profile_cases)
+    streak = await GetUserStreak(SqlAlchemyProgressRepository(session)).execute(user_id)
+    return StreakOut.model_validate(streak, from_attributes=True)
+
+
+@router.get("/users/me/achievements", response_model=list[AchievementOut])
+async def list_my_achievements(
+    session: DbSession,
+    credentials: BearerCredentials,
+    profile_cases: ProfileCases,
+) -> list[AchievementOut]:
+    user_id = await _current_user_id(credentials, profile_cases)
+    achievements = await ListUserAchievements(SqlAlchemyProgressRepository(session)).execute(
+        user_id
+    )
+    return [AchievementOut.model_validate(item, from_attributes=True) for item in achievements]

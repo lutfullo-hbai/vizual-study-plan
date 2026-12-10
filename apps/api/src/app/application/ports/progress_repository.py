@@ -1,7 +1,12 @@
 from typing import Protocol
 from uuid import UUID
 
-from app.application.dto.progress import LessonProgressOut, UserProgressOut
+from app.application.dto.progress import (
+    AchievementOut,
+    LessonProgressOut,
+    StreakOut,
+    UserProgressOut,
+)
 
 
 class ProgressRepository(Protocol):
@@ -17,3 +22,7 @@ class ProgressRepository(Protocol):
         status: str | None,
         add_seconds: int,
     ) -> LessonProgressOut: ...
+
+    async def get_streak(self, user_id: UUID) -> StreakOut: ...
+
+    async def list_achievements(self, user_id: UUID) -> list[AchievementOut]: ...
