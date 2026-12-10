@@ -17,18 +17,30 @@ LESSON_BODY = (
     '<Scene id="intro-scene" />\n<Practice id="first-practice" />\n<Recall />\n'
     '<GlossaryTip term="variable">O‘zgaruvchi</GlossaryTip>\n'
 )
+TRANSLATED_BODY = (
+    "<Hook>\nWhat do you think is inside the box?\n</Hook>\n"
+    '<Scene id="intro-scene" />\n<Practice id="first-practice" />\n<Recall />\n'
+    '<GlossaryTip term="variable">Variable</GlossaryTip>\n'
+)
 
 
 def _write_content(root: Path, body: str = LESSON_BODY) -> Path:
     lesson_dir = root / "ai-basics" / "intro" / "first-lesson"
     lesson_dir.mkdir(parents=True)
+    (lesson_dir / "translations").mkdir()
     files = {
         root / "ai-basics" / "track.yaml": (
             "slug: ai-basics\ntitle: AI asoslari\nsummary: Kirish\norder: 0\nstatus: draft\n"
+            "translations:\n"
+            "  - {locale: ru, title: Osnovy AI, summary: Vvedenie}\n"
+            "  - {locale: en, title: AI basics, summary: Introduction}\n"
         ),
         root / "ai-basics" / "intro" / "module.yaml": (
             "slug: intro\ntitle: Kirish\nsummary: Boshlanish\norder: 0\n"
             "estimatedMinutes: 8\nlevel: beginner\nstatus: draft\n"
+            "translations:\n"
+            "  - {locale: ru, title: Vvedenie, summary: Nachalo}\n"
+            "  - {locale: en, title: Introduction, summary: Getting started}\n"
         ),
         lesson_dir / "lesson.mdx": (
             "---\nslug: first-lesson\ntitle: Birinchi dars\ntrack: ai-basics\n"
@@ -58,6 +70,12 @@ def _write_content(root: Path, body: str = LESSON_BODY) -> Path:
             "terms: [{slug: variable, locale: uz, term: O‘zgaruvchi, "
             "kid_definition: Nomli quti, formal_definition: Qiymat saqlovchi nom}]\n"
         ),
+        lesson_dir / "translations" / "ru.mdx": (
+            "---\ntitle: Pervyy urok\n---\n" + TRANSLATED_BODY
+        ),
+        lesson_dir / "translations" / "en.mdx": (
+            "---\ntitle: First lesson\n---\n" + TRANSLATED_BODY
+        ),
     }
     for source, contents in files.items():
         source.write_text(contents, encoding="utf-8")
@@ -74,7 +92,19 @@ def test_lint_accepts_valid_content_without_running_practice(tmp_path: Path) -> 
     issues = lint_content(tmp_path, SCHEMA_DIR)
 
     assert _errors(issues) == []
-    assert any("M2-09" in issue.message and issue.warning for issue in issues)
+    assert any("native-speaker" in issue.message and issue.warning for issue in issues)
+
+
+def test_lint_requires_lesson_translations(tmp_path: Path) -> None:
+    lesson_dir = _write_content(tmp_path)
+    (lesson_dir / "translations" / "ru.mdx").unlink()
+
+    issues = lint_content(tmp_path, SCHEMA_DIR)
+
+    assert any(
+        issue.path.name == "ru.mdx" and issue.message == "required content file is missing"
+        for issue in issues
+    )
 
 
 def test_lint_reports_schema_and_authoring_violations(tmp_path: Path) -> None:

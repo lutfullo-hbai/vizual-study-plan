@@ -10,8 +10,13 @@ import yaml  # type: ignore[import-untyped]
 from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
 from jsonschema.exceptions import SchemaError  # type: ignore[import-untyped]
 
-from app.scripts.content_source import ContentImportError, _frontmatter
+from app.scripts.content_source import (
+    TRANSLATION_LOCALES,
+    ContentImportError,
+    _frontmatter,
+)
 
+TRANSLATION_SCHEMA = "lesson-translation.schema.json"
 SCHEMA_FILES = {
     "track.yaml": "track.schema.json",
     "module.yaml": "module.schema.json",
@@ -20,7 +25,7 @@ SCHEMA_FILES = {
     "quiz.yaml": "quiz.schema.json",
     "glossary.yaml": "glossary.schema.json",
 }
-SCHEMA_NAMES = tuple(sorted(set(SCHEMA_FILES.values())))
+SCHEMA_NAMES = tuple(sorted({*SCHEMA_FILES.values(), TRANSLATION_SCHEMA}))
 PROHIBITED_PATTERNS = {
     "oddiy": re.compile(r"(?<!\w)oddiy\w*", re.IGNORECASE),
     "shunchaki": re.compile(r"(?<!\w)shunchaki\w*", re.IGNORECASE),
@@ -37,7 +42,7 @@ MANUAL_REVIEW_NOTE = (
     "Manual checklist remains: one-idea focus, child comprehension, keyboard usability, "
     "and pedagogical approval require human review."
 )
-TRANSLATION_NOTE = "Translation completeness is deferred until M2-09 defines its source layout."
+TRANSLATION_REVIEW_NOTE = "Translations require native-speaker review before publishing."
 
 
 @dataclass(frozen=True)
@@ -166,6 +171,52 @@ def _lint_practice(source: Path, issues: list[LintIssue]) -> None:
         issues.append(LintIssue(source, f"practice code has invalid Python syntax: {error}"))
 
 
+def _lint_catalog_translations(source: Path, value: object, issues: list[LintIssue]) -> None:
+    mapping = _mapping(value)
+    translations = mapping.get("translations") if mapping is not None else None
+    if not isinstance(translations, list):
+        return
+    locales = [
+        item["locale"] for item in translations if isinstance(item, dict) and "locale" in item
+    ]
+    if len(locales) != len(set(locales)):
+        issues.append(LintIssue(source, "translation locales must be unique"))
+
+
+def _lint_lesson_translations(
+    lesson_dir: Path,
+    glossary: object | None,
+    validators: dict[str, Draft202012Validator],
+    issues: list[LintIssue],
+) -> None:
+    directory = lesson_dir / "translations"
+    if directory.is_symlink():
+        issues.append(LintIssue(directory, "symlinks are not allowed in content"))
+        return
+    if not directory.is_dir():
+        issues.append(LintIssue(directory, "required translation directory is missing"))
+        return
+    for locale in TRANSLATION_LOCALES:
+        source = directory / f"{locale}.mdx"
+        if not _ready_file(source, issues):
+            continue
+        metadata: dict[str, object] | None = None
+        body = ""
+        try:
+            raw_metadata, body = _frontmatter(source)
+            metadata = raw_metadata
+            _validate_value(source, metadata, TRANSLATION_SCHEMA, validators, issues)
+        except (ContentImportError, OSError, UnicodeError, yaml.YAMLError) as error:
+            issues.append(LintIssue(source, f"cannot parse frontmatter: {error}"))
+        if metadata is None:
+            continue
+        if not body.strip():
+            issues.append(LintIssue(source, "translated lesson body is empty"))
+        _lint_lesson_text(source, body, issues)
+        if glossary is not None:
+            _lint_glossary_references(source, body, glossary, issues)
+
+
 def _lint_glossary_references(
     source: Path, body: str, glossary: object, issues: list[LintIssue]
 ) -> None:
@@ -221,6 +272,7 @@ def _lint_lesson(
     _lint_practice(lesson_dir / "practice.py", issues)
     if metadata is not None and glossary is not None:
         _lint_glossary_references(lesson_file, body, glossary, issues)
+    _lint_lesson_translations(lesson_dir, glossary, validators, issues)
 
 
 def lint_content(root: Path, schema_dir: Path) -> list[LintIssue]:
@@ -234,6 +286,7 @@ def lint_content(root: Path, schema_dir: Path) -> list[LintIssue]:
         track = _validated_file(
             track_dir / "track.yaml", SCHEMA_FILES["track.yaml"], validators, issues
         )
+        _lint_catalog_translations(track_dir / "track.yaml", track, issues)
         track_mapping = _mapping(track)
         track_slug = track_mapping.get("slug") if track_mapping is not None else None
         if isinstance(track_slug, str) and track_slug != track_dir.name:
@@ -244,6 +297,7 @@ def lint_content(root: Path, schema_dir: Path) -> list[LintIssue]:
             module = _validated_file(
                 module_dir / "module.yaml", SCHEMA_FILES["module.yaml"], validators, issues
             )
+            _lint_catalog_translations(module_dir / "module.yaml", module, issues)
             module_mapping = _mapping(module)
             module_slug = module_mapping.get("slug") if module_mapping is not None else None
             if isinstance(module_slug, str) and module_slug != module_dir.name:
@@ -262,7 +316,7 @@ def lint_content(root: Path, schema_dir: Path) -> list[LintIssue]:
     issues.extend(
         [
             LintIssue(root, MANUAL_REVIEW_NOTE, warning=True),
-            LintIssue(root, TRANSLATION_NOTE, warning=True),
+            LintIssue(root, TRANSLATION_REVIEW_NOTE, warning=True),
         ]
     )
     return sorted(issues, key=lambda issue: (str(issue.path), issue.warning, issue.message))

@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.dto.catalog import CURSOR_PATTERN, CursorPage
+from app.application.dto.locale import DEFAULT_LOCALE, Locale
 from app.application.use_cases.get_lesson import GetLesson
 from app.application.use_cases.get_module import GetModule
 from app.application.use_cases.get_track import GetTrack
@@ -23,6 +24,7 @@ from app.interfaces.http.schemas.catalog import (
 
 router = APIRouter(prefix="/api/v1", tags=["catalog"])
 DbSession = Annotated[AsyncSession, Depends(get_db_session)]
+LocaleQuery = Annotated[Locale, Query()]
 Cursor = Annotated[str | None, Query(pattern=f"^{CURSOR_PATTERN}$")]
 Limit = Annotated[int, Query(ge=1, le=100)]
 
@@ -42,25 +44,36 @@ def _page_out[ItemIn, ItemOut: BaseModel](
 
 @router.get("/tracks", response_model=CursorPageOut[TrackOut])
 async def list_tracks(
-    session: DbSession, cursor: Cursor = None, limit: Limit = 20
+    session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
+    cursor: Cursor = None,
+    limit: Limit = 20,
 ) -> CursorPageOut[TrackOut]:
-    page = await ListTracks(_repo(session)).execute(cursor, limit)
+    page = await ListTracks(_repo(session)).execute(locale, cursor, limit)
     return _page_out(page, TrackOut)
 
 
 @router.get("/tracks/{track_slug}/modules", response_model=CursorPageOut[ModuleOut])
 async def list_modules(
-    track_slug: str, session: DbSession, cursor: Cursor = None, limit: Limit = 20
+    track_slug: str,
+    session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
+    cursor: Cursor = None,
+    limit: Limit = 20,
 ) -> CursorPageOut[ModuleOut]:
-    page = await ListModules(_repo(session)).execute(track_slug, cursor, limit)
+    page = await ListModules(_repo(session)).execute(track_slug, locale, cursor, limit)
     return _page_out(page, ModuleOut)
 
 
 @router.get("/modules/{module_slug}/lessons", response_model=CursorPageOut[LessonOut])
 async def list_lessons(
-    module_slug: str, session: DbSession, cursor: Cursor = None, limit: Limit = 20
+    module_slug: str,
+    session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
+    cursor: Cursor = None,
+    limit: Limit = 20,
 ) -> CursorPageOut[LessonOut]:
-    page = await ListLessons(_repo(session)).execute(module_slug, cursor, limit)
+    page = await ListLessons(_repo(session)).execute(module_slug, locale, cursor, limit)
     return _page_out(page, LessonOut)
 
 
@@ -72,24 +85,34 @@ async def list_track_module_lessons(
     track_slug: str,
     module_slug: str,
     session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
     cursor: Cursor = None,
     limit: Limit = 20,
 ) -> CursorPageOut[LessonOut]:
     page = await ListLessons(_repo(session)).execute(
-        module_slug, cursor, limit, track_slug=track_slug
+        module_slug, locale, cursor, limit, track_slug=track_slug
     )
     return _page_out(page, LessonOut)
 
 
 @router.get("/tracks/{track_slug}", response_model=TrackOut)
-async def get_track(track_slug: str, session: DbSession) -> TrackOut:
-    item = await GetTrack(_repo(session)).execute(track_slug)
+async def get_track(
+    track_slug: str,
+    session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
+) -> TrackOut:
+    item = await GetTrack(_repo(session)).execute(track_slug, locale)
     return TrackOut.model_validate(item, from_attributes=True)
 
 
 @router.get("/tracks/{track_slug}/modules/{module_slug}", response_model=ModuleOut)
-async def get_module(track_slug: str, module_slug: str, session: DbSession) -> ModuleOut:
-    item = await GetModule(_repo(session)).execute(track_slug, module_slug)
+async def get_module(
+    track_slug: str,
+    module_slug: str,
+    session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
+) -> ModuleOut:
+    item = await GetModule(_repo(session)).execute(track_slug, module_slug, locale)
     return ModuleOut.model_validate(item, from_attributes=True)
 
 
@@ -98,7 +121,11 @@ async def get_module(track_slug: str, module_slug: str, session: DbSession) -> M
     response_model=LessonDetailOut,
 )
 async def get_lesson(
-    track_slug: str, module_slug: str, lesson_slug: str, session: DbSession
+    track_slug: str,
+    module_slug: str,
+    lesson_slug: str,
+    session: DbSession,
+    locale: LocaleQuery = DEFAULT_LOCALE,
 ) -> LessonDetailOut:
-    item = await GetLesson(_repo(session)).execute(track_slug, module_slug, lesson_slug)
+    item = await GetLesson(_repo(session)).execute(track_slug, module_slug, lesson_slug, locale)
     return LessonDetailOut.model_validate(item, from_attributes=True)

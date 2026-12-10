@@ -1,7 +1,8 @@
 from typing import Protocol
 
-from sqlalchemy import and_, or_, select, true
+from sqlalchemy import and_, func, or_, select, true
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -13,8 +14,16 @@ from app.application.dto.catalog import (
     ModuleSummary,
     TrackSummary,
 )
+from app.application.dto.locale import DEFAULT_LOCALE, Locale
 from app.domain.exceptions.catalog import CatalogAmbiguousError, CatalogNotFoundError
-from app.infrastructure.db.models import Lesson, LessonTranslation, Module, Track
+from app.infrastructure.db.models import (
+    Lesson,
+    LessonTranslation,
+    Module,
+    ModuleTranslation,
+    Track,
+    TrackTranslation,
+)
 
 
 class _PageItem(Protocol):
@@ -52,9 +61,26 @@ class SqlAlchemyContentRepository:
             and_(order_column == position.order_no, slug_column > position.slug),
         )
 
-    async def list_tracks(self, cursor: str | None, limit: int) -> CursorPage[TrackSummary]:
+    async def list_tracks(
+        self, locale: Locale, cursor: str | None, limit: int
+    ) -> CursorPage[TrackSummary]:
+        requested = aliased(TrackTranslation)
+        fallback = aliased(TrackTranslation)
         stmt = (
-            select(Track.slug, Track.title, Track.description, Track.order_no)
+            select(
+                Track.slug,
+                func.coalesce(requested.title, fallback.title, Track.title),
+                func.coalesce(requested.summary, fallback.summary, Track.description),
+                Track.order_no,
+            )
+            .outerjoin(
+                fallback,
+                and_(fallback.track_id == Track.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.track_id == Track.id, requested.locale == locale),
+            )
             .where(
                 Track.is_published.is_(True),
                 Track.deleted_at.is_(None),
@@ -67,7 +93,7 @@ class SqlAlchemyContentRepository:
         return _page([TrackSummary(*row) for row in rows], limit)
 
     async def list_modules(
-        self, track_slug: str, cursor: str | None, limit: int
+        self, track_slug: str, locale: Locale, cursor: str | None, limit: int
     ) -> CursorPage[ModuleSummary]:
         track = (
             await self._session.execute(
@@ -81,9 +107,25 @@ class SqlAlchemyContentRepository:
         if track is None:
             raise CatalogNotFoundError("track", track_slug)
 
+        requested = aliased(ModuleTranslation)
+        fallback = aliased(ModuleTranslation)
         stmt = (
-            select(Module.slug, Track.slug, Module.title, Module.description, Module.order_no)
+            select(
+                Module.slug,
+                Track.slug,
+                func.coalesce(requested.title, fallback.title, Module.title),
+                func.coalesce(requested.summary, fallback.summary, Module.description),
+                Module.order_no,
+            )
             .join(Track, Track.id == Module.track_id)
+            .outerjoin(
+                fallback,
+                and_(fallback.module_id == Module.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.module_id == Module.id, requested.locale == locale),
+            )
             .where(
                 Module.track_id == track,
                 Module.is_published.is_(True),
@@ -99,6 +141,7 @@ class SqlAlchemyContentRepository:
     async def list_lessons(
         self,
         module_slug: str,
+        locale: Locale,
         cursor: str | None,
         limit: int,
         track_slug: str | None = None,
@@ -121,22 +164,30 @@ class SqlAlchemyContentRepository:
             raise CatalogAmbiguousError("module", module_slug)
         module = modules[0][0]
 
+        requested = aliased(LessonTranslation)
+        fallback = aliased(LessonTranslation)
         stmt = (
             select(
                 Lesson.slug,
                 Module.slug,
-                LessonTranslation.title,
-                LessonTranslation.summary,
+                func.coalesce(requested.title, fallback.title),
+                func.coalesce(requested.summary, fallback.summary),
                 Lesson.order_no,
                 Lesson.estimated_minutes,
             )
             .join(Module, Module.id == Lesson.module_id)
-            .join(LessonTranslation, LessonTranslation.lesson_id == Lesson.id)
+            .join(
+                fallback,
+                and_(fallback.lesson_id == Lesson.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.lesson_id == Lesson.id, requested.locale == locale),
+            )
             .where(
                 Lesson.module_id == module,
                 Lesson.is_published.is_(True),
                 Lesson.deleted_at.is_(None),
-                LessonTranslation.locale == "uz",
                 self._after_cursor(Lesson.order_no, Lesson.slug, cursor),
             )
             .order_by(Lesson.order_no, Lesson.slug)
@@ -145,21 +196,56 @@ class SqlAlchemyContentRepository:
         rows = (await self._session.execute(stmt)).all()
         return _page([LessonSummary(*row) for row in rows], limit)
 
-    async def get_track(self, track_slug: str) -> TrackSummary:
-        stmt = select(Track).where(
-            Track.slug == track_slug,
-            Track.is_published.is_(True),
-            Track.deleted_at.is_(None),
-        )
-        track = (await self._session.execute(stmt)).scalar_one_or_none()
-        if track is None:
-            raise CatalogNotFoundError("track", track_slug)
-        return TrackSummary(track.slug, track.title, track.description, track.order_no)
-
-    async def get_module(self, track_slug: str, module_slug: str) -> ModuleSummary:
+    async def get_track(self, track_slug: str, locale: Locale) -> TrackSummary:
+        requested = aliased(TrackTranslation)
+        fallback = aliased(TrackTranslation)
         stmt = (
-            select(Module, Track.slug)
+            select(
+                Track.slug,
+                func.coalesce(requested.title, fallback.title, Track.title),
+                func.coalesce(requested.summary, fallback.summary, Track.description),
+                Track.order_no,
+            )
+            .outerjoin(
+                fallback,
+                and_(fallback.track_id == Track.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.track_id == Track.id, requested.locale == locale),
+            )
+            .where(
+                Track.slug == track_slug,
+                Track.is_published.is_(True),
+                Track.deleted_at.is_(None),
+            )
+            .limit(1)
+        )
+        rows = (await self._session.execute(stmt)).all()
+        if not rows:
+            raise CatalogNotFoundError("track", track_slug)
+        return TrackSummary(*rows[0])
+
+    async def get_module(self, track_slug: str, module_slug: str, locale: Locale) -> ModuleSummary:
+        requested = aliased(ModuleTranslation)
+        fallback = aliased(ModuleTranslation)
+        stmt = (
+            select(
+                Module.slug,
+                Track.slug,
+                func.coalesce(requested.title, fallback.title, Module.title),
+                func.coalesce(requested.summary, fallback.summary, Module.description),
+                Module.order_no,
+            )
             .join(Track, Track.id == Module.track_id)
+            .outerjoin(
+                fallback,
+                and_(fallback.module_id == Module.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.module_id == Module.id, requested.locale == locale),
+            )
             .where(
                 Track.slug == track_slug,
                 Track.is_published.is_(True),
@@ -168,34 +254,39 @@ class SqlAlchemyContentRepository:
                 Module.is_published.is_(True),
                 Module.deleted_at.is_(None),
             )
+            .limit(1)
         )
         rows = (await self._session.execute(stmt)).all()
         if not rows:
             raise CatalogNotFoundError("module", module_slug)
-        module, parent_slug = rows[0]
-        return ModuleSummary(
-            module.slug,
-            parent_slug,
-            module.title,
-            module.description,
-            module.order_no,
-        )
+        return ModuleSummary(*rows[0])
 
-    async def get_lesson(self, track_slug: str, module_slug: str, lesson_slug: str) -> LessonDetail:
+    async def get_lesson(
+        self, track_slug: str, module_slug: str, lesson_slug: str, locale: Locale
+    ) -> LessonDetail:
+        requested = aliased(LessonTranslation)
+        fallback = aliased(LessonTranslation)
         stmt = (
             select(
                 Lesson.slug,
                 Module.slug,
-                LessonTranslation.title,
-                LessonTranslation.summary,
+                func.coalesce(requested.title, fallback.title),
+                func.coalesce(requested.summary, fallback.summary),
                 Lesson.order_no,
                 Lesson.estimated_minutes,
-                LessonTranslation.body_mdx,
+                func.coalesce(requested.body_mdx, fallback.body_mdx),
                 Lesson.scene_key,
             )
             .join(Module, Module.id == Lesson.module_id)
             .join(Track, Track.id == Module.track_id)
-            .join(LessonTranslation, LessonTranslation.lesson_id == Lesson.id)
+            .join(
+                fallback,
+                and_(fallback.lesson_id == Lesson.id, fallback.locale == DEFAULT_LOCALE),
+            )
+            .outerjoin(
+                requested,
+                and_(requested.lesson_id == Lesson.id, requested.locale == locale),
+            )
             .where(
                 Track.slug == track_slug,
                 Track.is_published.is_(True),
@@ -206,8 +297,8 @@ class SqlAlchemyContentRepository:
                 Lesson.slug == lesson_slug,
                 Lesson.is_published.is_(True),
                 Lesson.deleted_at.is_(None),
-                LessonTranslation.locale == "uz",
             )
+            .limit(1)
         )
         rows = (await self._session.execute(stmt)).all()
         if not rows:

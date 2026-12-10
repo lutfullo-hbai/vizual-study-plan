@@ -10,14 +10,17 @@ import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from app.application.dto.content_import import (
+    CatalogTranslation,
     GlossaryMetadata,
     LessonBundle,
     LessonMetadata,
+    LessonTranslationMetadata,
     ModuleMetadata,
     TrackMetadata,
 )
 
 CONTENT_FILES = ("lesson.mdx", "scene.json", "quiz.yaml", "practice.py", "glossary.yaml")
+TRANSLATION_LOCALES = ("ru", "en")
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
 
@@ -34,6 +37,12 @@ class _Analogy(_ContentModel):
     limit: str = Field(min_length=1)
 
 
+class _CatalogTranslation(_ContentModel):
+    locale: Literal["ru", "en"]
+    title: str = Field(min_length=1, max_length=200)
+    summary: str
+
+
 class TrackManifest(_ContentModel):
     slug: str = Field(pattern=SLUG_PATTERN)
     title: str = Field(min_length=1, max_length=200)
@@ -41,6 +50,16 @@ class TrackManifest(_ContentModel):
     order: int = Field(ge=0)
     icon: str | None = Field(default=None, max_length=64)
     status: Literal["draft", "published"]
+    translations: list[_CatalogTranslation] = Field(default_factory=list)
+
+    @field_validator("translations")
+    @classmethod
+    def translations_are_unique(
+        cls, values: list[_CatalogTranslation]
+    ) -> list[_CatalogTranslation]:
+        if len({value.locale for value in values}) != len(values):
+            raise ValueError("translation locales must be unique")
+        return values
 
 
 class ModuleManifest(_ContentModel):
@@ -51,6 +70,16 @@ class ModuleManifest(_ContentModel):
     estimated_minutes: int | None = Field(default=None, alias="estimatedMinutes", ge=1)
     level: Literal["beginner", "intermediate", "advanced"] | None = None
     status: Literal["draft", "published"]
+    translations: list[_CatalogTranslation] = Field(default_factory=list)
+
+    @field_validator("translations")
+    @classmethod
+    def translations_are_unique(
+        cls, values: list[_CatalogTranslation]
+    ) -> list[_CatalogTranslation]:
+        if len({value.locale for value in values}) != len(values):
+            raise ValueError("translation locales must be unique")
+        return values
 
 
 class LessonFrontmatter(_ContentModel):
@@ -69,6 +98,11 @@ class LessonFrontmatter(_ContentModel):
         if len(values) != len(set(values)):
             raise ValueError("prerequisite slugs must be unique")
         return values
+
+
+class LessonTranslation(_ContentModel):
+    title: str = Field(min_length=1, max_length=200)
+    summary: str = ""
 
 
 class GlossarySourceTerm(_ContentModel):
@@ -98,6 +132,7 @@ class ParsedLesson:
     scene_key: str
     glossary_terms: list[GlossaryMetadata]
     files: list[Path]
+    translations: list[LessonTranslationMetadata]
 
 
 def _mapping(value: object, source: Path) -> dict[str, object]:
@@ -167,7 +202,14 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
     missing = [source.name for source in files if not source.is_file()]
     if missing:
         raise ContentImportError(f"{lesson_dir}: missing {', '.join(missing)}")
-    for source in files:
+    translation_dir = lesson_dir / "translations"
+    if translation_dir.is_symlink() or not translation_dir.is_dir():
+        raise ContentImportError(f"{translation_dir}: required translation directory is missing")
+    translation_files = [translation_dir / f"{locale}.mdx" for locale in TRANSLATION_LOCALES]
+    missing_translations = [source.name for source in translation_files if not source.is_file()]
+    if missing_translations:
+        raise ContentImportError(f"{translation_dir}: missing {', '.join(missing_translations)}")
+    for source in [*files, *translation_files]:
         if source.is_symlink():
             raise ContentImportError(f"{source}: symlinks are not allowed in content")
     lesson_file = files[0]
@@ -196,7 +238,21 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         )
         for term in glossary.terms
     ]
-    return ParsedLesson(frontmatter, body, str(scene["id"]), glossary_terms, files)
+    translations = []
+    for locale, source in zip(TRANSLATION_LOCALES, translation_files, strict=True):
+        metadata, translated_body = _frontmatter(source)
+        translated = _validate(LessonTranslation, metadata, source)
+        translations.append(
+            LessonTranslationMetadata(locale, translated.title, translated.summary, translated_body)
+        )
+    return ParsedLesson(
+        frontmatter,
+        body,
+        str(scene["id"]),
+        glossary_terms,
+        [*files, *translation_files],
+        translations,
+    )
 
 
 def _lesson_bundle(
@@ -220,6 +276,7 @@ def _lesson_bundle(
         glossary_terms=parsed.glossary_terms,
         content_path=lesson_dir.relative_to(root).as_posix(),
         content_hash=_hash_lesson(parsed.files, root),
+        translations=parsed.translations,
     )
 
 
@@ -235,6 +292,10 @@ def _load_track(track_dir: Path) -> TrackMetadata:
         manifest.order,
         manifest.icon,
         manifest.status,
+        [
+            CatalogTranslation(item.locale, item.title, item.summary)
+            for item in manifest.translations
+        ],
     )
 
 
@@ -251,6 +312,10 @@ def _load_module(module_dir: Path) -> ModuleMetadata:
         manifest.estimated_minutes,
         manifest.level,
         manifest.status,
+        [
+            CatalogTranslation(item.locale, item.title, item.summary)
+            for item in manifest.translations
+        ],
     )
 
 

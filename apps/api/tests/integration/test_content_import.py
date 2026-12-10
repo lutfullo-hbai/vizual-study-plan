@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from testcontainers.community.postgres import PostgresContainer
 
+from app.application.dto.content_import import LessonBundle
 from app.domain.exceptions.catalog import CatalogAmbiguousError
 from app.infrastructure.db.base import Base
 from app.infrastructure.db.models import (
@@ -15,7 +16,9 @@ from app.infrastructure.db.models import (
     LessonPrerequisite,
     LessonTranslation,
     Module,
+    ModuleTranslation,
     Track,
+    TrackTranslation,
     User,
 )
 from app.infrastructure.db.repositories.content_import_repository import (
@@ -102,12 +105,18 @@ def _write_content(
     lesson_dir = root / "ai-basics" / "intro" / "first-lesson"
     lesson_dir.mkdir(parents=True, exist_ok=True)
     (root / "ai-basics" / "track.yaml").write_text(
-        "slug: ai-basics\ntitle: AI asoslari\nsummary: Kirish\norder: 0\nstatus: draft\n",
+        "slug: ai-basics\ntitle: AI asoslari\nsummary: Kirish\norder: 0\nstatus: published\n"
+        "translations:\n"
+        "  - {locale: ru, title: Osnovy AI, summary: Vvedenie}\n"
+        "  - {locale: en, title: AI basics, summary: Introduction}\n",
         encoding="utf-8",
     )
     (root / "ai-basics" / "intro" / "module.yaml").write_text(
         "slug: intro\ntitle: Kirish\nsummary: Boshlanish\norder: 0\n"
-        "estimatedMinutes: 8\nlevel: beginner\nstatus: draft\n",
+        "estimatedMinutes: 8\nlevel: beginner\nstatus: published\n"
+        "translations:\n"
+        "  - {locale: ru, title: Vvedenie, summary: Nachalo}\n"
+        "  - {locale: en, title: Introduction, summary: Getting started}\n",
         encoding="utf-8",
     )
     (lesson_dir / "lesson.mdx").write_text(
@@ -136,6 +145,91 @@ def _write_content(
         ),
     }.items():
         (lesson_dir / name).write_text(contents, encoding="utf-8")
+    translations = lesson_dir / "translations"
+    translations.mkdir(exist_ok=True)
+    (translations / "ru.mdx").write_text(
+        "---\ntitle: Pervyy urok\nsummary: Vvedenie\n---\nRusskiy tekst.\n",
+        encoding="utf-8",
+    )
+    (translations / "en.mdx").write_text(
+        "---\ntitle: First lesson\nsummary: Introduction\n---\nEnglish text.\n",
+        encoding="utf-8",
+    )
+
+
+async def _assert_catalog_translations(
+    db_session: AsyncSession, bundles: list[LessonBundle]
+) -> bool:
+    track = await db_session.scalar(select(Track).where(Track.slug == "ai-basics"))
+    module = await db_session.scalar(select(Module).where(Module.slug == "intro"))
+    lesson = await db_session.scalar(select(Lesson).where(Lesson.slug == "first-lesson"))
+    assert track is not None and module is not None and lesson is not None
+    lesson.is_published = True
+    await db_session.flush()
+    track_ru = await db_session.scalar(
+        select(TrackTranslation).where(
+            TrackTranslation.track_id == track.id, TrackTranslation.locale == "ru"
+        )
+    )
+    module_en = await db_session.scalar(
+        select(ModuleTranslation).where(
+            ModuleTranslation.module_id == module.id, ModuleTranslation.locale == "en"
+        )
+    )
+    lesson_ru = await db_session.scalar(
+        select(LessonTranslation).where(
+            LessonTranslation.lesson_id == lesson.id, LessonTranslation.locale == "ru"
+        )
+    )
+    assert track_ru is not None and track_ru.title == "Osnovy AI"
+    assert module_en is not None and module_en.title == "Introduction"
+    assert lesson_ru is not None
+    assert lesson_ru.title == "Pervyy urok"
+    assert lesson_ru.body_mdx == "Russkiy tekst.\n"
+
+    repository = SqlAlchemyContentRepository(db_session)
+    assert (await repository.get_track("ai-basics", "ru")).title == "Osnovy AI"
+    assert (await repository.get_track("ai-basics", "uz")).title == "AI asoslari"
+    assert (await repository.get_module("ai-basics", "intro", "en")).title == "Introduction"
+    ru_tracks = await repository.list_tracks("ru", None, 10)
+    assert [item.title for item in ru_tracks.items] == ["Osnovy AI"]
+    en_modules = await repository.list_modules("ai-basics", "en", None, 10)
+    assert [item.title for item in en_modules.items] == ["Introduction"]
+    ru_lessons = await repository.list_lessons("intro", "ru", None, 10, "ai-basics")
+    assert [item.title for item in ru_lessons.items] == ["Pervyy urok"]
+    lesson_detail = await repository.get_lesson("ai-basics", "intro", "first-lesson", "ru")
+    assert lesson_detail.title == "Pervyy urok"
+    assert lesson_detail.body_mdx == "Russkiy tekst.\n"
+
+    roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph("ru")
+    assert next(node.title for node in roadmap.nodes if node.type == "track") == "Osnovy AI"
+    assert next(node.title for node in roadmap.nodes if node.type == "module") == "Vvedenie"
+    assert next(node.title for node in roadmap.nodes if node.type == "lesson") == "Pervyy urok"
+
+    en_track = await db_session.scalar(
+        select(TrackTranslation).where(
+            TrackTranslation.track_id == track.id, TrackTranslation.locale == "en"
+        )
+    )
+    en_lesson = await db_session.scalar(
+        select(LessonTranslation).where(
+            LessonTranslation.lesson_id == lesson.id, LessonTranslation.locale == "en"
+        )
+    )
+    assert en_track is not None and en_lesson is not None
+    await db_session.delete(en_track)
+    await db_session.delete(en_lesson)
+    await db_session.flush()
+    assert (await repository.get_track("ai-basics", "en")).title == "AI asoslari"
+    assert (await repository.get_lesson("ai-basics", "intro", "first-lesson", "en")).body_mdx == (
+        "Dars matni.\n"
+    )
+    fallback_tracks = await repository.list_tracks("en", None, 10)
+    assert [item.title for item in fallback_tracks.items] == ["AI asoslari"]
+    fallback_lessons = await repository.list_lessons("intro", "en", None, 10, "ai-basics")
+    assert [item.title for item in fallback_lessons.items] == ["Birinchi dars"]
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(bundles)
+    return True
 
 
 @pytest.mark.asyncio
@@ -153,6 +247,7 @@ async def test_import_is_idempotent_and_updates_changed_content(
     assert stored_term.slug == "variable"
     assert stored_term.short_definition == "Nomli quti"
     assert stored_term.long_definition == "Qiymat saqlovchi nomlangan joy"
+    assert await _assert_catalog_translations(db_session, first)
     assert await repository.import_lessons(first) == dict(created=0, updated=0, unchanged=1)
     _write_content(
         tmp_path,
@@ -165,7 +260,9 @@ async def test_import_is_idempotent_and_updates_changed_content(
     lesson = await db_session.scalar(select(Lesson))
     assert lesson is not None
     assert lesson.version == 2
-    translation = await db_session.scalar(select(LessonTranslation))
+    translation = await db_session.scalar(
+        select(LessonTranslation).where(LessonTranslation.locale == "uz")
+    )
     assert translation is not None
     assert translation.body_mdx == "Yangilangan dars matni.\n"
     stored_term = await db_session.scalar(select(GlossaryTerm).where(GlossaryTerm.locale == "uz"))
@@ -252,17 +349,17 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
     )
     repository = SqlAlchemyContentRepository(db_session)
 
-    track_page = await repository.list_tracks(None, 1)
-    module_page = await repository.list_modules("catalog-a", None, 1)
-    lesson_page = await repository.list_lessons("intro", None, 1, track_slug="catalog-a")
-    track_detail = await repository.get_track("catalog-a")
-    module_detail = await repository.get_module("catalog-a", "intro")
-    lesson_detail = await repository.get_lesson("catalog-a", "intro", "first-lesson")
-    roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph()
-    next_track_page = await repository.list_tracks(track_page.next_cursor, 1)
-    next_module_page = await repository.list_modules("catalog-a", module_page.next_cursor, 1)
+    track_page = await repository.list_tracks("uz", None, 1)
+    module_page = await repository.list_modules("catalog-a", "uz", None, 1)
+    lesson_page = await repository.list_lessons("intro", "uz", None, 1, track_slug="catalog-a")
+    track_detail = await repository.get_track("catalog-a", "uz")
+    module_detail = await repository.get_module("catalog-a", "intro", "uz")
+    lesson_detail = await repository.get_lesson("catalog-a", "intro", "first-lesson", "uz")
+    roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph("uz")
+    next_track_page = await repository.list_tracks("uz", track_page.next_cursor, 1)
+    next_module_page = await repository.list_modules("catalog-a", "uz", module_page.next_cursor, 1)
     next_lesson_page = await repository.list_lessons(
-        "intro", lesson_page.next_cursor, 1, track_slug="catalog-a"
+        "intro", "uz", lesson_page.next_cursor, 1, track_slug="catalog-a"
     )
 
     assert [item.slug for item in track_page.items] == ["catalog-a"]
@@ -283,4 +380,4 @@ async def test_catalog_lists_use_stable_cursors_for_published_content(
     assert roadmap.edges[-1].target == "lesson:catalog-a/intro/second-lesson"
     assert roadmap.edges[-1].type == "prerequisite"
     with pytest.raises(CatalogAmbiguousError):
-        await repository.list_lessons("intro", None, 1)
+        await repository.list_lessons("intro", "uz", None, 1)

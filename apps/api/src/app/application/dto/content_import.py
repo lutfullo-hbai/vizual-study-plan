@@ -1,4 +1,11 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class CatalogTranslation:
+    locale: str
+    title: str
+    summary: str
 
 
 @dataclass(frozen=True)
@@ -9,6 +16,7 @@ class TrackMetadata:
     order: int
     icon: str | None
     status: str
+    translations: list[CatalogTranslation] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -20,6 +28,7 @@ class ModuleMetadata:
     estimated_minutes: int | None
     level: str | None
     status: str
+    translations: list[CatalogTranslation] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -43,6 +52,14 @@ class GlossaryMetadata:
 
 
 @dataclass(frozen=True)
+class LessonTranslationMetadata:
+    locale: str
+    title: str
+    summary: str
+    body_mdx: str
+
+
+@dataclass(frozen=True)
 class LessonBundle:
     track: TrackMetadata
     module: ModuleMetadata
@@ -52,3 +69,4 @@ class LessonBundle:
     glossary_terms: list[GlossaryMetadata]
     content_path: str
     content_hash: str
+    translations: list[LessonTranslationMetadata] = field(default_factory=list)

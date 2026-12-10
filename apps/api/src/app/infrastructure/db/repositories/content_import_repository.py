@@ -4,6 +4,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.dto.content_import import (
+    CatalogTranslation,
     GlossaryMetadata,
     LessonBundle,
     ModuleMetadata,
@@ -19,6 +20,15 @@ from app.infrastructure.db.models import (
     Track,
     TrackTranslation,
 )
+
+
+def _catalog_translations(
+    title: str, summary: str, translations: list[CatalogTranslation]
+) -> list[tuple[str, str, str]]:
+    return [
+        ("uz", title, summary),
+        *((item.locale, item.title, item.summary) for item in translations),
+    ]
 
 
 class SqlAlchemyContentImportRepository:
@@ -37,6 +47,7 @@ class SqlAlchemyContentImportRepository:
             lesson, is_new = await self._lesson(bundle, module)
             lessons_by_slug[bundle.frontmatter.slug] = lesson
             if lesson.content_hash == bundle.content_hash:
+                await self._lesson_translation(lesson, bundle)
                 stats["unchanged"] += 1
                 continue
             await self._store_lesson(lesson, bundle)
@@ -101,16 +112,19 @@ class SqlAlchemyContentImportRepository:
         return track
 
     async def _track_translation(self, track: Track, data: TrackMetadata) -> None:
-        translation = await self._session.scalar(
-            select(TrackTranslation).where(
-                TrackTranslation.track_id == track.id, TrackTranslation.locale == "uz"
+        for locale, title, summary in _catalog_translations(
+            data.title, data.summary, data.translations
+        ):
+            translation = await self._session.scalar(
+                select(TrackTranslation).where(
+                    TrackTranslation.track_id == track.id, TrackTranslation.locale == locale
+                )
             )
-        )
-        if translation is None:
-            translation = TrackTranslation(track_id=track.id, locale="uz", title="")
-            self._session.add(translation)
-        translation.title = data.title
-        translation.summary = data.summary
+            if translation is None:
+                translation = TrackTranslation(track_id=track.id, locale=locale, title="")
+                self._session.add(translation)
+            translation.title = title
+            translation.summary = summary
 
     async def _module(
         self, data: ModuleMetadata, track: Track, cache: dict[tuple[str, str], Module]
@@ -138,16 +152,19 @@ class SqlAlchemyContentImportRepository:
         return module
 
     async def _module_translation(self, module: Module, data: ModuleMetadata) -> None:
-        translation = await self._session.scalar(
-            select(ModuleTranslation).where(
-                ModuleTranslation.module_id == module.id, ModuleTranslation.locale == "uz"
+        for locale, title, summary in _catalog_translations(
+            data.title, data.summary, data.translations
+        ):
+            translation = await self._session.scalar(
+                select(ModuleTranslation).where(
+                    ModuleTranslation.module_id == module.id, ModuleTranslation.locale == locale
+                )
             )
-        )
-        if translation is None:
-            translation = ModuleTranslation(module_id=module.id, locale="uz", title="")
-            self._session.add(translation)
-        translation.title = data.title
-        translation.summary = data.summary
+            if translation is None:
+                translation = ModuleTranslation(module_id=module.id, locale=locale, title="")
+                self._session.add(translation)
+            translation.title = title
+            translation.summary = summary
 
     async def _lesson(self, bundle: LessonBundle, module: Module) -> tuple[Lesson, bool]:
         data = bundle.frontmatter
@@ -175,17 +192,28 @@ class SqlAlchemyContentImportRepository:
         await self._lesson_translation(lesson, bundle)
 
     async def _lesson_translation(self, lesson: Lesson, bundle: LessonBundle) -> None:
-        translation = await self._session.scalar(
-            select(LessonTranslation).where(
-                LessonTranslation.lesson_id == lesson.id, LessonTranslation.locale == "uz"
+        translations = [
+            ("uz", bundle.frontmatter.title, "", bundle.body_mdx),
+            *(
+                (item.locale, item.title, item.summary, item.body_mdx)
+                for item in bundle.translations
+            ),
+        ]
+        for locale, title, summary, body_mdx in translations:
+            translation = await self._session.scalar(
+                select(LessonTranslation).where(
+                    LessonTranslation.lesson_id == lesson.id,
+                    LessonTranslation.locale == locale,
+                )
             )
-        )
-        if translation is None:
-            translation = LessonTranslation(lesson_id=lesson.id, locale="uz", title="", body_mdx="")
-            self._session.add(translation)
-        translation.title = bundle.frontmatter.title
-        translation.summary = ""
-        translation.body_mdx = bundle.body_mdx
+            if translation is None:
+                translation = LessonTranslation(
+                    lesson_id=lesson.id, locale=locale, title="", body_mdx=""
+                )
+                self._session.add(translation)
+            translation.title = title
+            translation.summary = summary
+            translation.body_mdx = body_mdx
 
     async def _prerequisites(
         self,

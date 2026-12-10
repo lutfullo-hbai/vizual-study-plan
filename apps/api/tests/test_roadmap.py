@@ -15,7 +15,7 @@ def test_roadmap_returns_typed_nodes_and_edges() -> None:
             FakeResult(rows=[("lesson-2", "lesson-1")]),
         ]
     ) as client:
-        response = client.get("/api/v1/roadmap")
+        response = client.get("/api/v1/roadmap?locale=ru")
 
     assert response.status_code == 200
     body = response.json()

@@ -13,7 +13,20 @@
       "type": ["string", "null"],
       "enum": ["beginner", "intermediate", "advanced", null]
     },
-    "status": { "enum": ["draft", "published"] }
+    "status": { "enum": ["draft", "published"] },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["locale", "title", "summary"],
+        "properties": {
+          "locale": { "enum": ["ru", "en"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "summary": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
   },
   "additionalProperties": false
 }
