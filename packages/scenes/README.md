@@ -28,7 +28,9 @@ Qoidalar:
 - `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
   caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
 - `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`
-  (`label`, `min < max`, ixtiyoriy `step`/`default`/`unit`).
+  (`label`, `min < max`, ixtiyoriy `step`/`default`/`unit`). `predict` ixtiyoriy
+  `options` (kamida 2 ta) va `answer` (options ichidan) olishi mumkin; bo'lmasa
+  variantlar sahnadagi `set` qiymatlardan chiqariladi (oxirgisi to'g'ri javob).
 - Qo'shimcha maydonlar qabul qilinmaydi. Sxema qoidalarini content-lint,
   id takrorlari va actor havolalarini TS validator (`parseScene`) tekshiradi.
 

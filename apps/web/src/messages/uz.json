@@ -56,6 +56,8 @@
     "restart": "Qayta",
     "play": "Avto",
     "pause": "Pauza",
-    "step": "{current} / {total}"
+    "step": "{current} / {total}",
+    "correct": "To‘g‘ri!",
+    "incorrect": "Noto‘g‘ri. To‘g‘ri javob: {answer}."
   }
 }

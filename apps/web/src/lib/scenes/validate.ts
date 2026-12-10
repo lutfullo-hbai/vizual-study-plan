@@ -138,9 +138,29 @@ function validateControl(
     return false;
   }
   if (value.type === "predict") {
-    checkKeys(value, ["type", "question"], path, issues);
+    checkKeys(value, ["type", "question", "options", "answer"], path, issues);
     if (!isNonEmptyString(value.question)) {
       issues.push(`${path}.question: must be a non-empty string`);
+    }
+    if (value.options !== undefined) {
+      const options = value.options;
+      if (
+        !Array.isArray(options) ||
+        options.length < 2 ||
+        !options.every(isNonEmptyString) ||
+        new Set(options).size !== options.length
+      ) {
+        issues.push(
+          `${path}.options: must contain at least two unique non-empty strings`,
+        );
+      } else if (
+        value.answer !== undefined &&
+        (typeof value.answer !== "string" || !options.includes(value.answer))
+      ) {
+        issues.push(`${path}.answer: must be one of the options`);
+      }
+    } else if (value.answer !== undefined && !isNonEmptyString(value.answer)) {
+      issues.push(`${path}.answer: must be a non-empty string`);
     }
     return true;
   }

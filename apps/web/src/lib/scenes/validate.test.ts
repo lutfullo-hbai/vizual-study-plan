@@ -93,6 +93,22 @@ describe("validateScene", () => {
     );
   });
 
+  it("rejects predict answers that are not among the options", () => {
+    const scene = validScene();
+    scene.controls = [
+      {
+        type: "predict",
+        question: "Nima bo‘ladi?",
+        options: ["5", "42"],
+        answer: "7",
+      },
+    ];
+
+    expect(validateScene(scene)).toContain(
+      "controls[0].answer: must be one of the options",
+    );
+  });
+
   it("rejects invalid slider ranges", () => {
     const scene = validScene();
     scene.controls = [
