@@ -14,6 +14,9 @@ from app.infrastructure.db.base import Base
 from app.infrastructure.db.models import (
     Achievement,
     GlossaryTerm,
+    Lab,
+    LabStep,
+    LabSubmission,
     Lesson,
     LessonPrerequisite,
     LessonProgress,
@@ -813,3 +816,76 @@ async def test_review_due_and_grading(db_session: AsyncSession, tmp_path: Path) 
     await db_session.commit()
     due = await repository.list_due_reviews(user.id)
     assert [card.question_id for card in due] == [str(question_id)]
+
+
+@pytest.mark.asyncio
+async def test_labs_schema_constraints_and_cascades(db_session: AsyncSession) -> None:
+    user = User(email="lab@example.com", display_name="Lab User", role="learner")
+    track = Track(slug="labs-track", title="Labs", order_no=0, status="published")
+    db_session.add_all([user, track])
+    await db_session.flush()
+    module = Module(track_id=track.id, slug="intro", title="Kirish", order_no=0, status="published")
+    db_session.add(module)
+    await db_session.flush()
+    module_id = module.id
+
+    lab = Lab(
+        module_id=module.id,
+        slug="git-basics",
+        title="Git asoslari",
+        difficulty="beginner",
+        runner_kind="terminal",
+    )
+    db_session.add(lab)
+    await db_session.flush()
+    step = LabStep(
+        lab_id=lab.id,
+        order_no=0,
+        instruction="Holatni ko'rsating",
+        checker={"type": "terminal_commands", "commands": ["git status"]},
+    )
+    db_session.add(step)
+    await db_session.flush()
+    submission = LabSubmission(
+        user_id=user.id,
+        lab_id=lab.id,
+        step_id=step.id,
+        status="passed",
+        result={"tests": [{"name": "status", "passed": True}]},
+        duration_ms=1200,
+    )
+    db_session.add(submission)
+    await db_session.commit()
+    assert submission.status == "passed"
+    lab_id = lab.id
+
+    duplicate = Lab(
+        module_id=module_id,
+        slug="git-basics",
+        title="Takroriy",
+        difficulty="beginner",
+        runner_kind="pyodide",
+    )
+    db_session.add(duplicate)
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()
+
+    bad_difficulty = Lab(
+        module_id=module_id,
+        slug="other-lab",
+        title="Boshqa",
+        difficulty="extreme",
+        runner_kind="pyodide",
+    )
+    db_session.add(bad_difficulty)
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()
+
+    stored_lab = await db_session.get(Lab, lab_id)
+    assert stored_lab is not None
+    await db_session.delete(stored_lab)
+    await db_session.flush()
+    assert await db_session.scalar(select(LabStep)) is None
+    assert await db_session.scalar(select(LabSubmission)) is None
