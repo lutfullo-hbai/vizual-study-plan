@@ -4,6 +4,7 @@ from uuid import UUID
 
 import pytest
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from testcontainers.community.postgres import PostgresContainer
 
@@ -14,9 +15,14 @@ from app.infrastructure.db.models import (
     GlossaryTerm,
     Lesson,
     LessonPrerequisite,
+    LessonProgress,
     LessonTranslation,
     Module,
     ModuleTranslation,
+    Question,
+    QuestionOption,
+    Quiz,
+    QuizAttempt,
     Track,
     TrackTranslation,
     User,
@@ -416,3 +422,84 @@ async def test_sample_phase0_content_is_importable_and_readable(
     assert next(node.title for node in roadmap.nodes if node.type == "lesson") == (
         "What is a variable?"
     )
+
+
+@pytest.mark.asyncio
+async def test_learning_schema_quiz_progress_and_cascades(db_session: AsyncSession) -> None:
+    user = User(email="learner@example.com", display_name="Learner", role="learner")
+    track = Track(slug="ai-basics", title="AI asoslari", order_no=0, status="published")
+    db_session.add_all([user, track])
+    await db_session.flush()
+    module = Module(
+        track_id=track.id,
+        slug="intro",
+        title="Kirish",
+        order_no=0,
+        status="published",
+    )
+    db_session.add(module)
+    await db_session.flush()
+    lesson = Lesson(
+        module_id=module.id,
+        slug="first-lesson",
+        order_no=0,
+        estimated_minutes=8,
+        status="published",
+    )
+    db_session.add(lesson)
+    await db_session.flush()
+
+    quiz = Quiz(lesson_id=lesson.id)
+    db_session.add(quiz)
+    await db_session.flush()
+    question = Question(
+        quiz_id=quiz.id,
+        type="single",
+        prompt="O'zgaruvchi nimani saqlaydi?",
+        explanation="Bitta qiymatni.",
+        order_no=0,
+    )
+    db_session.add(question)
+    await db_session.flush()
+    db_session.add_all(
+        [
+            QuestionOption(
+                question_id=question.id, text="Bitta qiymat", is_correct=True, order_no=0
+            ),
+            QuestionOption(question_id=question.id, text="Hammasi", is_correct=False, order_no=1),
+        ]
+    )
+    attempt = QuizAttempt(
+        user_id=user.id,
+        quiz_id=quiz.id,
+        score=80,
+        answers={str(question.id): 0},
+    )
+    progress = LessonProgress(user_id=user.id, lesson_id=lesson.id)
+    db_session.add_all([attempt, progress])
+    await db_session.commit()
+
+    assert quiz.pass_score == 70
+    assert await db_session.scalar(
+        select(QuestionOption).where(QuestionOption.is_correct.is_(True))
+    )
+    assert progress.status == "not_started"
+    assert progress.time_spent_s == 0
+    user_id, lesson_id, quiz_id = user.id, lesson.id, quiz.id
+
+    db_session.add(QuizAttempt(user_id=user_id, quiz_id=quiz_id, score=101, answers={}))
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()
+
+    db_session.add(LessonProgress(user_id=user_id, lesson_id=lesson_id))
+    with pytest.raises(IntegrityError):
+        await db_session.flush()
+    await db_session.rollback()
+
+    stored_quiz = await db_session.get(Quiz, quiz_id)
+    assert stored_quiz is not None
+    await db_session.delete(stored_quiz)
+    await db_session.flush()
+    assert await db_session.scalar(select(Question)) is None
+    assert await db_session.scalar(select(QuizAttempt)) is None

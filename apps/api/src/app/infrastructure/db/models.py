@@ -25,6 +25,13 @@ from app.infrastructure.db.catalog_relations import (
     TrackTranslation,
 )
 from app.infrastructure.db.content_import_model import ContentImport
+from app.infrastructure.db.learning_models import (
+    LessonProgress,
+    Question,
+    QuestionOption,
+    Quiz,
+    QuizAttempt,
+)
 from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
 
 __all__ = [
@@ -32,11 +39,16 @@ __all__ = [
     "Enrollment",
     "GlossaryTerm",
     "Lesson",
+    "LessonProgress",
     "LessonPrerequisite",
     "LessonTranslation",
     "Module",
     "ModuleTranslation",
     "ProgressEvent",
+    "Question",
+    "QuestionOption",
+    "Quiz",
+    "QuizAttempt",
     "QuizChoice",
     "QuizQuestion",
     "RefreshToken",
