@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useUpdateLessonProgress, useUserProgress } from "@/hooks/use-progress";
 import { ProgressRing } from "./progress-ring";
+import { Mascot } from "@/components/mascot/mascot";
 import { Button } from "@/components/ui/button";
 
 export function LessonProgressSection({
@@ -61,6 +62,7 @@ export function LessonProgressSection({
         <p className="progress-counts">
           {data.completed_count} / {data.total_count}
         </p>
+        {status === "completed" ? <Mascot mood="happy" size={56} /> : null}
         {status !== "completed" ? (
           <Button
             disabled={update.isPending}
