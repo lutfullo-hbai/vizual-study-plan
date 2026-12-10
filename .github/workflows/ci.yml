@@ -94,7 +94,7 @@ jobs:
         run: pnpm build
       - name: Visual regression
         run: |
-          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install chromium
           pnpm test:visual
       - uses: actions/setup-python@v5
         with:
