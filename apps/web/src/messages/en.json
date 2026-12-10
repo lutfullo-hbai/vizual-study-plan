@@ -96,7 +96,10 @@
     "completed": "Completed",
     "inProgress": "In progress",
     "notStarted": "Not started",
-    "completeLesson": "Complete lesson"
+    "completeLesson": "Complete lesson",
+    "streakDays": "{count, plural, one {# day} other {# days}}",
+    "achievements": "Achievements",
+    "earned": "Earned"
   },
   "Roadmap": {
     "title": "Learning roadmap",

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RoadmapMap } from "@/components/roadmap/roadmap-map";
+import { AchievementsList } from "@/components/progress/achievements-list";
 
 export default async function RoadmapPage({
   params,
@@ -16,6 +17,7 @@ export default async function RoadmapPage({
         <h1>{t("title")}</h1>
         <p className="lead">{t("subtitle")}</p>
         <RoadmapMap />
+        <AchievementsList />
       </div>
     </main>
   );

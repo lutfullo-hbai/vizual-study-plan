@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { AuthNav } from "./auth-nav";
+import { StreakChip } from "@/components/progress/streak-chip";
 
 export async function SiteHeader() {
   const t = await getTranslations("Nav");
@@ -17,6 +18,7 @@ export async function SiteHeader() {
           <Link href="/roadmap">{t("roadmap")}</Link>
           <AuthNav />
         </nav>
+        <StreakChip />
         <LocaleSwitcher />
       </div>
     </header>
