@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.interfaces.http.routers import admin, auth, catalog, glossary, health, roadmap, users
+from app.interfaces.http.routers import admin, auth, catalog, glossary, health, quiz, roadmap, users
 
 
 def register_routers(app: FastAPI) -> None:
@@ -9,5 +9,6 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(admin.router)
     app.include_router(catalog.router)
     app.include_router(glossary.router)
+    app.include_router(quiz.router)
     app.include_router(roadmap.router)
     app.include_router(users.router)

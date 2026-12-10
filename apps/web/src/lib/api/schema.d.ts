@@ -310,6 +310,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/tracks/{track_slug}/modules/{module_slug}/lessons/{lesson_slug}/quiz": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Quiz */
+    get: operations["get_quiz_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__quiz_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/users/me": {
     parameters: {
       query?: never;
@@ -548,6 +565,35 @@ export interface components {
       title: string;
       /** Track Slug */
       track_slug: string;
+    };
+    /** QuizOptionOut */
+    QuizOptionOut: {
+      /** Id */
+      id: string;
+      /** Text */
+      text: string;
+    };
+    /** QuizOut */
+    QuizOut: {
+      /** Id */
+      id: string;
+      /** Lesson Slug */
+      lesson_slug: string;
+      /** Pass Score */
+      pass_score: number;
+      /** Questions */
+      questions: components["schemas"]["QuizQuestionOut"][];
+    };
+    /** QuizQuestionOut */
+    QuizQuestionOut: {
+      /** Id */
+      id: string;
+      /** Options */
+      options: components["schemas"]["QuizOptionOut"][];
+      /** Prompt */
+      prompt: string;
+      /** Type */
+      type: string;
     };
     /** RefreshResponse */
     RefreshResponse: {
@@ -1238,6 +1284,39 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["LessonDetailOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_quiz_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__quiz_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        track_slug: string;
+        module_slug: string;
+        lesson_slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["QuizOut"];
         };
       };
       /** @description Validation Error */

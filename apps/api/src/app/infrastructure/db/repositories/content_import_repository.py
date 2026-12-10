@@ -17,6 +17,9 @@ from app.infrastructure.db.models import (
     LessonTranslation,
     Module,
     ModuleTranslation,
+    Question,
+    QuestionOption,
+    Quiz,
     Scene,
     Track,
     TrackTranslation,
@@ -50,6 +53,7 @@ class SqlAlchemyContentImportRepository:
             if lesson.content_hash == bundle.content_hash:
                 await self._lesson_translation(lesson, bundle)
                 await self._scene(lesson, bundle)
+                await self._quiz(lesson, bundle, recreate=False)
                 stats["unchanged"] += 1
                 continue
             await self._store_lesson(lesson, bundle)
@@ -195,6 +199,44 @@ class SqlAlchemyContentImportRepository:
         await self._session.flush()
         await self._lesson_translation(lesson, bundle)
         await self._scene(lesson, bundle)
+        await self._quiz(lesson, bundle, recreate=True)
+
+    async def _quiz(self, lesson: Lesson, bundle: LessonBundle, *, recreate: bool) -> None:
+        quiz = await self._session.scalar(select(Quiz).where(Quiz.lesson_id == lesson.id))
+        if quiz is None:
+            quiz = Quiz(lesson_id=lesson.id)
+            self._session.add(quiz)
+            await self._session.flush()
+        elif not recreate:
+            return
+        else:
+            existing = await self._session.scalars(
+                select(Question).where(Question.quiz_id == quiz.id)
+            )
+            for question in existing:
+                await self._session.delete(question)
+            await self._session.flush()
+        for order, item in enumerate(bundle.quiz):
+            question = Question(
+                quiz_id=quiz.id,
+                type=item.type,
+                prompt=item.prompt,
+                explanation=item.explanation,
+                payload=item.payload,
+                order_no=order,
+            )
+            self._session.add(question)
+            await self._session.flush()
+            for option_order, option in enumerate(item.options):
+                self._session.add(
+                    QuestionOption(
+                        question_id=question.id,
+                        text=option.text,
+                        is_correct=option.is_correct,
+                        order_no=option_order,
+                    )
+                )
+        await self._session.flush()
 
     async def _scene(self, lesson: Lesson, bundle: LessonBundle) -> None:
         scene = await self._session.scalar(

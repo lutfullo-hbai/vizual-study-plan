@@ -35,6 +35,7 @@ from app.infrastructure.db.repositories.glossary_repository import SqlAlchemyGlo
 from app.infrastructure.db.repositories.import_history_repository import (
     SqlAlchemyImportHistoryRepository,
 )
+from app.infrastructure.db.repositories.quiz_repository import SqlAlchemyQuizRepository
 from app.infrastructure.db.repositories.roadmap_repository import SqlAlchemyRoadmapRepository
 from app.scripts.content_source import load_content
 
@@ -134,7 +135,20 @@ def _write_content(
     )
     for name, contents in {
         "scene.json": '{"id":"intro-scene"}',
-        "quiz.yaml": "{}",
+        "quiz.yaml": (
+            "questions:\n"
+            "  - type: single\n"
+            "    prompt: O'zgaruvchi nimani saqlaydi?\n"
+            "    explanation: Bitta qiymatni.\n"
+            "    options: [{text: Bitta qiymat, correct: true}, {text: Hammasi}]\n"
+            "  - type: true_false\n"
+            "    prompt: O'zgaruvchi nom bilan chaqiriladi.\n"
+            "    explanation: Nom orqali murojaat qilamiz.\n"
+            "    options: [{text: To'g'ri, correct: true}, {text: Noto'g'ri}]\n"
+            "  - type: short_text\n"
+            "    prompt: Qiymat saqlaydigan nomli narsa nima?\n"
+            "    explanation: O'zgaruvchi.\n"
+        ),
         "practice.py": "answer = 1\n",
         "glossary.yaml": (
             "terms:\n"
@@ -419,6 +433,16 @@ async def test_sample_phase0_content_is_importable_and_readable(
     assert "Как вы думаете" in lesson_detail.body_mdx
     assert lesson_detail.scene is not None
     assert lesson_detail.scene["id"] == "variable-scene"
+
+    quiz = await SqlAlchemyQuizRepository(db_session).get_quiz_for_lesson(
+        "ai-basics", "dasturlash-asoslari", "ozgaruvchi-nima"
+    )
+    assert len(quiz.questions) == 3
+    assert [option.text for option in quiz.questions[0].options] == [
+        "Bitta qiymat",
+        "Butun dastur",
+    ]
+    assert not hasattr(quiz.questions[0].options[0], "is_correct")
 
     roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph("en")
     assert next(node.title for node in roadmap.nodes if node.type == "lesson") == (
