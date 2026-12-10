@@ -1,0 +1,22 @@
+slug: data-table
+title: Sonlar jadvali
+module: {track: ai-basics, module: dasturlash-asoslari}
+difficulty: intermediate
+runner_kind: pyodide
+steps:
+  - instruction: sonlar ro'yxatidagi sonlar yig'indisini jami ga yozing
+    checker:
+      starter_code: "sonlar = [1, 2, 3]\n# jami = sum(sonlar)\n"
+      tests:
+        - name: jami 6 ga teng
+          code: assert jami == 6
+      hints:
+        - sum() funksiyasi ro'yxat yig'indisini qaytaradi.
+  - instruction: eng katta sonni eng_katta ga yozing
+    checker:
+      starter_code: "sonlar = [1, 2, 3]\n# eng_katta = max(sonlar)\n"
+      tests:
+        - name: eng katta 3
+          code: assert eng_katta == 3
+      hints:
+        - max() funksiyasi eng kattasini topadi.
