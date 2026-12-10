@@ -10,7 +10,9 @@
     "lint": "next lint",
     "format": "prettier --check .",
     "test": "vitest",
-    "api:generate": "openapi-typescript ../../packages/api-client/openapi.json -o src/lib/api/schema.d.ts && prettier --write src/lib/api/schema.d.ts"
+    "api:generate": "openapi-typescript ../../packages/api-client/openapi.json -o src/lib/api/schema.d.ts && prettier --write src/lib/api/schema.d.ts",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
   },
   "dependencies": {
     "next": "15.0.3",
@@ -19,6 +21,10 @@
     "react-dom": "19.0.0-rc-66855b96-20241106"
   },
   "devDependencies": {
+    "@storybook/addon-essentials": "8.6.19",
+    "@storybook/addon-links": "8.6.19",
+    "@storybook/react": "8.6.19",
+    "@storybook/react-vite": "8.6.19",
     "@types/node": "22.9.0",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
@@ -26,7 +32,9 @@
     "eslint-config-next": "15.0.3",
     "openapi-typescript": "^7.13.0",
     "prettier": "3.3.3",
+    "storybook": "8.6.19",
     "typescript": "5.6.3",
+    "vite": "^6",
     "vitest": "2.1.4"
   }
 }
