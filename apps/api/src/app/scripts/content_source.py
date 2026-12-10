@@ -16,6 +16,8 @@ from app.application.dto.content_import import (
     LessonMetadata,
     LessonTranslationMetadata,
     ModuleMetadata,
+    QuizOptionMetadata,
+    QuizQuestionMetadata,
     TrackMetadata,
 )
 
@@ -125,6 +127,26 @@ class GlossaryFile(_ContentModel):
         return terms
 
 
+class QuizOptionSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=1)
+    correct: bool = False
+
+
+class QuizQuestionSource(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    type: Literal["single", "multiple", "true_false", "short_text"]
+    prompt: str = Field(min_length=1)
+    explanation: str = Field(min_length=1)
+    options: list[QuizOptionSource] = Field(default_factory=list)
+
+
+class QuizFile(_ContentModel):
+    questions: list[QuizQuestionSource] = Field(min_length=3, max_length=3)
+
+
 @dataclass(frozen=True)
 class ParsedLesson:
     frontmatter: LessonMetadata
@@ -134,6 +156,7 @@ class ParsedLesson:
     files: list[Path]
     translations: list[LessonTranslationMetadata]
     scene_config: dict[str, object]
+    quiz: list[QuizQuestionMetadata]
 
 
 def _mapping(value: object, source: Path) -> dict[str, object]:
@@ -220,6 +243,7 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
     if not isinstance(scene.get("id"), str):
         raise ContentImportError(f"{files[1]}: scene id must be a string")
     glossary = _validate(GlossaryFile, _load_yaml(files[4]), files[4])
+    quiz_file = _validate(QuizFile, _load_yaml(files[2]), files[2])
     frontmatter = LessonMetadata(
         slug=parsed.slug,
         title=parsed.title,
@@ -246,6 +270,16 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         translations.append(
             LessonTranslationMetadata(locale, translated.title, translated.summary, translated_body)
         )
+    quiz = [
+        QuizQuestionMetadata(
+            type=item.type,
+            prompt=item.prompt,
+            explanation=item.explanation,
+            options=[QuizOptionMetadata(option.text, option.correct) for option in item.options],
+            payload=dict(item.model_extra or {}),
+        )
+        for item in quiz_file.questions
+    ]
     return ParsedLesson(
         frontmatter,
         body,
@@ -254,6 +288,7 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         [*files, *translation_files],
         translations,
         scene,
+        quiz,
     )
 
 
@@ -280,6 +315,7 @@ def _lesson_bundle(
         content_hash=_hash_lesson(parsed.files, root),
         translations=parsed.translations,
         scene=parsed.scene_config,
+        quiz=parsed.quiz,
     )
 
 

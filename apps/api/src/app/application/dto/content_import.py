@@ -60,6 +60,21 @@ class LessonTranslationMetadata:
 
 
 @dataclass(frozen=True)
+class QuizOptionMetadata:
+    text: str
+    is_correct: bool
+
+
+@dataclass(frozen=True)
+class QuizQuestionMetadata:
+    type: str
+    prompt: str
+    explanation: str
+    options: list[QuizOptionMetadata]
+    payload: dict[str, object]
+
+
+@dataclass(frozen=True)
 class LessonBundle:
     track: TrackMetadata
     module: ModuleMetadata
@@ -71,3 +86,4 @@ class LessonBundle:
     content_hash: str
     translations: list[LessonTranslationMetadata] = field(default_factory=list)
     scene: dict[str, object] = field(default_factory=dict)
+    quiz: list[QuizQuestionMetadata] = field(default_factory=list)
