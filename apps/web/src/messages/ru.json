@@ -73,5 +73,20 @@
     "practiceSoon": "Практика скоро появится.",
     "recall": "Запомни",
     "sceneUnavailable": "Сцена не найдена."
+  },
+  "Quiz": {
+    "title": "Проверка",
+    "passScore": "Проходной балл: {score}%",
+    "loading": "Загрузка вопросов…",
+    "loadError": "Не удалось загрузить вопросы.",
+    "submit": "Отправить",
+    "submitting": "Отправка…",
+    "correct": "Верно",
+    "incorrect": "Неверно",
+    "retry": "Ещё раз",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз.",
+    "score": "Результат: {score}% ({correct}/{total})",
+    "passed": "Вы прошли!",
+    "failed": "Вы не прошли."
   }
 }

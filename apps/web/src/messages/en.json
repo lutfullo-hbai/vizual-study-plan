@@ -73,5 +73,20 @@
     "practiceSoon": "Practice is coming soon.",
     "recall": "Remember",
     "sceneUnavailable": "Scene not found."
+  },
+  "Quiz": {
+    "title": "Quiz",
+    "passScore": "Pass score: {score}%",
+    "loading": "Loading questions…",
+    "loadError": "Could not load the questions.",
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "retry": "Try again",
+    "genericError": "Something went wrong. Please try again.",
+    "score": "Result: {score}% ({correct}/{total})",
+    "passed": "You passed!",
+    "failed": "You did not pass."
   }
 }
