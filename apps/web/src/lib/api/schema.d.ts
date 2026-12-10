@@ -208,6 +208,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/practice-checks/{job_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Practice Check Status */
+    get: operations["get_practice_check_status_api_v1_practice_checks__job_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/practice-tasks/{task_id}/check": {
     parameters: {
       query?: never;
@@ -219,6 +236,23 @@ export interface paths {
     put?: never;
     /** Check Practice */
     post: operations["check_practice_api_v1_practice_tasks__task_id__check_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/practice-tasks/{task_id}/check-async": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Submit Practice Check Async */
+    post: operations["submit_practice_check_async_api_v1_practice_tasks__task_id__check_async_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -872,12 +906,48 @@ export interface components {
       /** Track Slug */
       track_slug: string;
     };
+    /** PracticeCheckAsyncRequest */
+    PracticeCheckAsyncRequest: {
+      /** Code */
+      code: string;
+    };
     /** PracticeCheckItemOut */
     PracticeCheckItemOut: {
       /** Name */
       name: string;
       /** Passed */
       passed: boolean;
+    };
+    /** PracticeCheckJobOut */
+    PracticeCheckJobOut: {
+      /** Job Id */
+      job_id: string;
+      /** Status */
+      status: string;
+      /** Task Id */
+      task_id: string;
+    };
+    /** PracticeCheckJobStatusOut */
+    PracticeCheckJobStatusOut: {
+      /** Error */
+      error?: string | null;
+      /** Job Id */
+      job_id: string;
+      /** Passed */
+      passed?: boolean | null;
+      /** Results */
+      results?: {
+        [key: string]: boolean;
+      };
+      /** Status */
+      status: string;
+      /** Task Id */
+      task_id: string;
+      /**
+       * Timed Out
+       * @default false
+       */
+      timed_out: boolean;
     };
     /** PracticeCheckOut */
     PracticeCheckOut: {
@@ -1537,6 +1607,37 @@ export interface operations {
       };
     };
   };
+  get_practice_check_status_api_v1_practice_checks__job_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        job_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PracticeCheckJobStatusOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   check_practice_api_v1_practice_tasks__task_id__check_post: {
     parameters: {
       query?: never;
@@ -1559,6 +1660,41 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["PracticeCheckOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  submit_practice_check_async_api_v1_practice_tasks__task_id__check_async_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        task_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PracticeCheckAsyncRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PracticeCheckJobOut"];
         };
       };
       /** @description Validation Error */

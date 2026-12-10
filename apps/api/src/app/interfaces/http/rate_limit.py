@@ -1,6 +1,7 @@
 import hashlib
 import time
 from collections.abc import Awaitable, Callable
+from typing import Any, cast
 
 import structlog
 from fastapi import Request
@@ -45,11 +46,7 @@ def _window_state() -> tuple[int, int]:
 
 def _rate_limit(request: Request) -> tuple[str, int] | None:
     path = request.url.path
-    if (
-        request.method == "OPTIONS"
-        or path in HEALTH_PATHS
-        or not path.startswith("/api/v1/")
-    ):
+    if request.method == "OPTIONS" or path in HEALTH_PATHS or not path.startswith("/api/v1/"):
         return None
     if request.method == "POST" and path in AUTH_LIMIT_PATHS:
         return "auth", AUTH_REQUEST_LIMIT
@@ -63,7 +60,10 @@ def _rate_limit_key(request: Request, scope: str, window: int) -> str:
 
 
 async def _increment_counter(request: Request, key: str, ttl: int) -> int:
-    result: object = await get_redis_client(request).eval(RATE_LIMIT_SCRIPT, 1, key, ttl)
+    result: Any = await cast(
+        Awaitable[Any],
+        get_redis_client(request).eval(RATE_LIMIT_SCRIPT, 1, key, str(ttl)),
+    )
     if not isinstance(result, int) or isinstance(result, bool):
         raise RedisError("Unexpected response from Redis rate-limit counter.")
     return result
@@ -124,9 +124,7 @@ class RedisRateLimitMiddleware(BaseHTTPMiddleware):
         self, request: Request, scope: str, window: int, ttl: int
     ) -> int | Response:
         try:
-            return await _increment_counter(
-                request, _rate_limit_key(request, scope, window), ttl
-            )
+            return await _increment_counter(request, _rate_limit_key(request, scope, window), ttl)
         except RedisError as exc:
             structlog.get_logger().error(
                 "rate_limit_redis_unavailable", error_type=type(exc).__name__
@@ -140,9 +138,7 @@ class RedisRateLimitMiddleware(BaseHTTPMiddleware):
             )
 
     @staticmethod
-    def _set_rate_limit_headers(
-        response: Response, limit: int, count: int, ttl: int
-    ) -> None:
+    def _set_rate_limit_headers(response: Response, limit: int, count: int, ttl: int) -> None:
         response.headers["X-RateLimit-Limit"] = str(limit)
         response.headers["X-RateLimit-Remaining"] = str(max(0, limit - count))
         response.headers["X-RateLimit-Reset"] = str(ttl)
