@@ -21,6 +21,7 @@ from app.domain.exceptions.import_history import (
     ContentImportConflictError,
     ContentImportFailedError,
 )
+from app.domain.exceptions.llm import LlmTimeoutError, LlmUnavailableError
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -183,6 +184,26 @@ def register_exception_handlers(app: FastAPI) -> None:
             title="Resource is ambiguous",
             detail=str(exc),
             code="resource_ambiguous",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(LlmTimeoutError)
+    async def llm_timeout_handler(request: Request, exc: LlmTimeoutError) -> JSONResponse:
+        return problem(
+            status=504,
+            title="LLM request timed out",
+            detail=str(exc),
+            code="llm_timeout",
+            request_id=getattr(request.state, "request_id", "unknown"),
+        )
+
+    @app.exception_handler(LlmUnavailableError)
+    async def llm_unavailable_handler(request: Request, exc: LlmUnavailableError) -> JSONResponse:
+        return problem(
+            status=502,
+            title="LLM provider unavailable",
+            detail=str(exc),
+            code="llm_unavailable",
             request_id=getattr(request.state, "request_id", "unknown"),
         )
 
