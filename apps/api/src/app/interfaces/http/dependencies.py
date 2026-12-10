@@ -13,8 +13,14 @@ from app.application.use_cases.auth import (
     RefreshUserSession,
     RegisterUser,
 )
+from app.application.use_cases.indexing import SearchContent
 from app.application.use_cases.list_content_imports import ListContentImports
 from app.application.use_cases.run_content_import import RunContentImport
+from app.application.use_cases.tutor import (
+    CreateTutorConversation,
+    GetTutorConversation,
+    SendTutorMessage,
+)
 from app.application.use_cases.user_profile import GetUserProfile, UpdateUserProfile
 from app.core.config import settings
 from app.infrastructure.content.mounted_content_source import MountedContentSource
@@ -22,9 +28,13 @@ from app.infrastructure.db.repositories.auth_repository import SqlAlchemyAuthRep
 from app.infrastructure.db.repositories.content_import_repository import (
     SqlAlchemyContentImportRepository,
 )
+from app.infrastructure.db.repositories.content_index_repository import (
+    SqlAlchemyContentIndexRepository,
+)
 from app.infrastructure.db.repositories.import_history_repository import (
     SqlAlchemyImportHistoryRepository,
 )
+from app.infrastructure.db.repositories.tutor_repository import SqlAlchemyTutorRepository
 from app.infrastructure.db.session import get_db_session
 from app.infrastructure.db.uow import UnitOfWork
 from app.infrastructure.embeddings import build_embedding_port
@@ -100,3 +110,28 @@ def get_llm_port() -> LlmPort:
 
 def get_embedding_port() -> EmbeddingPort:
     return build_embedding_port(settings)
+
+
+@dataclass(frozen=True, slots=True)
+class TutorUseCases:
+    create_conversation: CreateTutorConversation
+    get_conversation: GetTutorConversation
+    send_message: SendTutorMessage
+
+
+def get_tutor_use_cases(
+    session: Annotated[AsyncSession, Depends(get_db_session)],
+) -> TutorUseCases:
+    repository = SqlAlchemyTutorRepository(session)
+    return TutorUseCases(
+        create_conversation=CreateTutorConversation(repository),
+        get_conversation=GetTutorConversation(repository),
+        send_message=SendTutorMessage(
+            repository,
+            build_llm_port(settings),
+            SearchContent(
+                SqlAlchemyContentIndexRepository(session),
+                build_embedding_port(settings),
+            ),
+        ),
+    )
