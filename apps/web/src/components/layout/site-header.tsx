@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
+import { AuthNav } from "./auth-nav";
 
 export async function SiteHeader() {
   const t = await getTranslations("Nav");
-  const tAuth = await getTranslations("Auth");
 
   return (
     <header className="site-header">
@@ -14,8 +14,7 @@ export async function SiteHeader() {
         </Link>
         <nav className="main-nav" aria-label={t("main")}>
           <Link href="/">{t("home")}</Link>
-          <Link href="/login">{tAuth("login")}</Link>
-          <Link href="/register">{tAuth("register")}</Link>
+          <AuthNav />
         </nav>
         <LocaleSwitcher />
       </div>

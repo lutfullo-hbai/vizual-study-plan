@@ -204,6 +204,14 @@ h1 {
   color: var(--text);
   text-decoration: none;
 }
+.auth-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.user-name {
+  font-weight: 700;
+}
 .locale-switcher {
   display: flex;
   flex-wrap: wrap;
