@@ -35,6 +35,7 @@ from app.infrastructure.db.repositories.glossary_repository import SqlAlchemyGlo
 from app.infrastructure.db.repositories.import_history_repository import (
     SqlAlchemyImportHistoryRepository,
 )
+from app.infrastructure.db.repositories.progress_repository import SqlAlchemyProgressRepository
 from app.infrastructure.db.repositories.quiz_repository import SqlAlchemyQuizRepository
 from app.infrastructure.db.repositories.roadmap_repository import SqlAlchemyRoadmapRepository
 from app.scripts.content_source import load_content
@@ -579,3 +580,45 @@ async def test_quiz_attempt_scoring_and_persistence(
     stored = await db_session.scalar(select(QuizAttempt).where(QuizAttempt.user_id == user.id))
     assert stored is not None
     assert stored.score == 100
+
+
+@pytest.mark.asyncio
+async def test_progress_upsert_and_summary(db_session: AsyncSession, tmp_path: Path) -> None:
+    _write_content(tmp_path)
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(load_content(tmp_path))
+    user = User(email="progress@example.com", display_name="Progress", role="learner")
+    db_session.add(user)
+    await db_session.commit()
+
+    repository = SqlAlchemyProgressRepository(db_session)
+    started = await repository.upsert_lesson_progress(
+        user.id,
+        "ai-basics",
+        "intro",
+        "first-lesson",
+        status="in_progress",
+        add_seconds=240,
+    )
+    await db_session.commit()
+    assert started.status == "in_progress"
+    assert started.started_at is not None
+    assert started.time_spent_s == 240
+
+    completed = await repository.upsert_lesson_progress(
+        user.id,
+        "ai-basics",
+        "intro",
+        "first-lesson",
+        status="completed",
+        add_seconds=60,
+    )
+    await db_session.commit()
+    assert completed.status == "completed"
+    assert completed.completed_at is not None
+    assert completed.time_spent_s == 300
+
+    summary = await repository.get_user_progress(user.id)
+    assert summary.completed_count == 1
+    assert summary.total_count == 1
+    assert summary.percent == 100
+    assert summary.lessons[0].status == "completed"
