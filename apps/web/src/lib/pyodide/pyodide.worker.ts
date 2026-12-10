@@ -19,12 +19,12 @@ const scope = self as unknown as WorkerScope;
 let ready: Promise<PyodideInterface> | null = null;
 
 async function loadPyodideFromCdn(): Promise<PyodideInterface> {
-  const module = (await import(
+  const pyodideModule = (await import(
     /* @vite-ignore webpackIgnore: true */ PYODIDE_MJS_URL
   )) as {
     loadPyodide: (options: { indexURL: string }) => Promise<PyodideInterface>;
   };
-  return module.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+  return pyodideModule.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
 }
 
 function getPyodide(): Promise<PyodideInterface> {
