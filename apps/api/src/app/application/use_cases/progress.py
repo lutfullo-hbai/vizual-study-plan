@@ -30,6 +30,7 @@ class UpdateLessonProgress:
         *,
         status: str | None,
         add_seconds: int,
+        feynman_text: str | None = None,
     ) -> LessonProgressOut:
         return await self._progress.upsert_lesson_progress(
             user_id,
@@ -38,6 +39,7 @@ class UpdateLessonProgress:
             lesson_slug,
             status=status,
             add_seconds=add_seconds,
+            feynman_text=feynman_text,
         )
 
 

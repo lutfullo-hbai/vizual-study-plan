@@ -27,7 +27,8 @@ lands with the quiz backend in M5-03).
   Indexed by `(user_id, quiz_id, submitted_at DESC)`.
 - `lesson_progress` — composite PK `(user_id, lesson_id)`; `status` is
   `not_started`, `in_progress`, or `completed`; `started_at`,
-  `completed_at`, and accumulated `time_spent_s` seconds.
+  `completed_at`, accumulated `time_spent_s` seconds, and the nullable
+  `feynman_text` reflection (M5-08) saved from the lesson page.
 
 Deleting a lesson cascades to its quiz, questions, options, attempts, and
 progress rows. Deleting a user cascades their attempts and progress.

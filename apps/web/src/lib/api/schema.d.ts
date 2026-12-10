@@ -680,6 +680,8 @@ export interface components {
     LessonProgressOut: {
       /** Completed At */
       completed_at: string | null;
+      /** Feynman Text */
+      feynman_text?: string | null;
       /** Lesson Slug */
       lesson_slug: string;
       /** Module Slug */
@@ -884,6 +886,8 @@ export interface components {
     };
     /** UpdateLessonProgressRequest */
     UpdateLessonProgressRequest: {
+      /** Feynman Text */
+      feynman_text?: string | null;
       /** Status */
       status?: ("not_started" | "in_progress" | "completed") | null;
       /**

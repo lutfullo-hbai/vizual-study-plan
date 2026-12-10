@@ -14,6 +14,7 @@ class LessonProgressOut(BaseModel):
     time_spent_s: int
     started_at: datetime | None
     completed_at: datetime | None
+    feynman_text: str | None = None
 
 
 class UserProgressOut(BaseModel):
@@ -28,6 +29,7 @@ class UserProgressOut(BaseModel):
 class UpdateLessonProgressRequest(BaseModel):
     status: Literal["not_started", "in_progress", "completed"] | None = None
     time_spent_s: int = Field(default=0, ge=0, le=604800)
+    feynman_text: str | None = Field(default=None, max_length=500)
 
 
 class StreakOut(BaseModel):

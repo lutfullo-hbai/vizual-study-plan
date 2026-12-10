@@ -136,6 +136,7 @@ class LessonProgress(TimestampMixin, Base):
     )
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    feynman_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     time_spent_s: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default=text("0")
     )

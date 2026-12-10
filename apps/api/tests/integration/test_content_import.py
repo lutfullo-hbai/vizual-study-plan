@@ -649,6 +649,20 @@ async def test_progress_upsert_and_summary(db_session: AsyncSession, tmp_path: P
     assert summary.percent == 100
     assert summary.lessons[0].status == "completed"
 
+    reflected = await repository.upsert_lesson_progress(
+        user.id,
+        "ai-basics",
+        "intro",
+        "first-lesson",
+        status=None,
+        add_seconds=0,
+        feynman_text="O‘zgaruvchi — qiymat saqlaydigan nomli quti.",
+    )
+    await db_session.commit()
+    assert reflected.feynman_text == "O‘zgaruvchi — qiymat saqlaydigan nomli quti."
+    summary = await repository.get_user_progress(user.id)
+    assert summary.lessons[0].feynman_text == reflected.feynman_text
+
 
 @pytest.mark.asyncio
 async def test_streaks_and_achievements_schema(db_session: AsyncSession) -> None:

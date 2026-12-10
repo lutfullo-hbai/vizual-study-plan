@@ -11,6 +11,7 @@ class LessonProgressOut:
     time_spent_s: int
     started_at: datetime | None = None
     completed_at: datetime | None = None
+    feynman_text: str | None = None
 
 
 @dataclass(frozen=True)

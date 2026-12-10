@@ -21,6 +21,7 @@ class ProgressRepository(Protocol):
         *,
         status: str | None,
         add_seconds: int,
+        feynman_text: str | None = None,
     ) -> LessonProgressOut: ...
 
     async def get_streak(self, user_id: UUID) -> StreakOut: ...
