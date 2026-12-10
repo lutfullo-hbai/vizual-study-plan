@@ -3,6 +3,7 @@
     "eyebrow": "Visual Academy · MVP skeleton",
     "title": "Learn AI Engineering by seeing, doing and trying.",
     "lead": "The platform skeleton is ready. Lessons, visual scenes, quizzes and an AI tutor will follow in later stages.",
+    "phases": "Phases",
     "modules": {
       "phase-0": {
         "title": "Phase 0",
@@ -41,5 +42,15 @@
   "Glossary": {
     "loading": "Loading…",
     "unavailable": "Definition not found"
+  },
+  "Hero": {
+    "sceneTitle": "Mini scene: variable",
+    "boxEmpty": "Empty box",
+    "putValue": "Put in 12",
+    "question": "What is yosh now?",
+    "wrongOption": "Unknown",
+    "success": "Correct! You reached the value by its name.",
+    "tryAgain": "Think once more.",
+    "reset": "Start over"
   }
 }

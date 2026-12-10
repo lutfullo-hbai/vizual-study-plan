@@ -3,6 +3,7 @@
     "eyebrow": "Visual Academy · MVP skeleton",
     "title": "AI Engineeringni ko‘rib, bosib, sinab o‘rganing.",
     "lead": "Platforma skeleti tayyor. Keyingi bosqichlarda darslar, vizual sahnalar, quiz va AI Tutor qo‘shiladi.",
+    "phases": "Bosqichlar",
     "modules": {
       "phase-0": { "title": "Phase 0", "note": "Dasturlashga kirish (Python)" },
       "phase-1": { "title": "Phase 1", "note": "Muhandislik asoslari" },
@@ -38,5 +39,15 @@
   "Glossary": {
     "loading": "Yuklanmoqda…",
     "unavailable": "Ta‘rif topilmadi"
+  },
+  "Hero": {
+    "sceneTitle": "Mini-sahna: o‘zgaruvchi",
+    "boxEmpty": "Bo‘sh quti",
+    "putValue": "12 ni solish",
+    "question": "Endi yosh nechaga teng?",
+    "wrongOption": "Noma’lum",
+    "success": "To‘g‘ri! Nom orqali qiymatga yetdingiz.",
+    "tryAgain": "Yana bir bor o‘ylab ko‘ring.",
+    "reset": "Qayta boshlash"
   }
 }
