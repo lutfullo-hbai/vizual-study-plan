@@ -18,6 +18,7 @@
     "home": "Главная",
     "switchLanguage": "Выбор языка",
     "logout": "Выйти",
+    "skipToContent": "Перейти к содержанию",
     "footer": "© {year} Visual Academy. Все права защищены."
   },
   "Auth": {

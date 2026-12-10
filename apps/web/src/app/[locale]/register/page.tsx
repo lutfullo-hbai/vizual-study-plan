@@ -12,7 +12,7 @@ export default async function RegisterPage({
   const t = await getTranslations("Auth");
 
   return (
-    <main className="page">
+    <main className="page" id="main-content">
       <div className="auth-card">
         <h1>{t("registerTitle")}</h1>
         <p className="lead">{t("registerSubtitle")}</p>

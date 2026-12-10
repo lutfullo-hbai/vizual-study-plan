@@ -15,6 +15,7 @@
     "home": "Bosh sahifa",
     "switchLanguage": "Tilni tanlash",
     "logout": "Chiqish",
+    "skipToContent": "Asosiy mazmunga o‘tish",
     "footer": "© {year} Visual Academy. Barcha huquqlar himoyalangan."
   },
   "Auth": {

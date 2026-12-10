@@ -18,7 +18,7 @@ export default async function Home({
   }));
 
   return (
-    <main className="page">
+    <main className="page" id="main-content">
       <div className="hero">
         <p className="eyebrow">{t("eyebrow")}</p>
         <h1>{t("title")}</h1>
