@@ -14,6 +14,7 @@ export async function SiteHeader() {
         </Link>
         <nav className="main-nav" aria-label={t("main")}>
           <Link href="/">{t("home")}</Link>
+          <Link href="/roadmap">{t("roadmap")}</Link>
           <AuthNav />
         </nav>
         <LocaleSwitcher />

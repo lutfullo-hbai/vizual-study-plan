@@ -14,6 +14,7 @@
   "Nav": {
     "main": "Asosiy navigatsiya",
     "home": "Bosh sahifa",
+    "roadmap": "Xarita",
     "switchLanguage": "Tilni tanlash",
     "logout": "Chiqish",
     "skipToContent": "Asosiy mazmunga o‘tish",
@@ -93,5 +94,12 @@
     "inProgress": "Jarayonda",
     "notStarted": "Boshlanmagan",
     "completeLesson": "Darsni tugatish"
+  },
+  "Roadmap": {
+    "title": "O‘quv xaritasi",
+    "subtitle": "Har bir tugun — bitta dars. Yashil — tugallangan, ko‘k — jarayonda.",
+    "loading": "Xarita yuklanmoqda…",
+    "loadError": "Xaritani yuklab bo‘lmadi.",
+    "prerequisite": "Oldin: {title}"
   }
 }

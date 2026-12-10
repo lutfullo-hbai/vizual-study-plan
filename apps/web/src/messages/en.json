@@ -17,6 +17,7 @@
   "Nav": {
     "main": "Main navigation",
     "home": "Home",
+    "roadmap": "Roadmap",
     "switchLanguage": "Select language",
     "logout": "Sign out",
     "skipToContent": "Skip to content",
@@ -96,5 +97,12 @@
     "inProgress": "In progress",
     "notStarted": "Not started",
     "completeLesson": "Complete lesson"
+  },
+  "Roadmap": {
+    "title": "Learning roadmap",
+    "subtitle": "Every node is a lesson. Green means completed, blue means in progress.",
+    "loading": "Loading roadmap…",
+    "loadError": "Could not load the roadmap.",
+    "prerequisite": "After: {title}"
   }
 }
