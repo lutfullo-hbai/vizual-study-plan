@@ -2,6 +2,8 @@
 
 import {
   Fragment,
+  Suspense,
+  lazy,
   useEffect,
   useReducer,
   useState,
@@ -22,7 +24,14 @@ import { PlotView } from "./plot-view";
 import { CodeView } from "./code-view";
 import { TableView } from "./table-view";
 import { EmbeddingView } from "./embedding-view";
-import { TerminalView } from "./terminal-view";
+
+// xterm is heavy: load the terminal view as its own chunk only when a
+// scene actually contains a terminal actor.
+const TerminalView = lazy(() =>
+  import("./terminal-view").then((module) => ({
+    default: module.TerminalView,
+  })),
+);
 import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
@@ -198,7 +207,11 @@ export function ScenePlayer({
           states={state.actors}
           hideValue={predictPending}
         />
-        <TerminalView scene={scene} states={state.actors} />
+        <Suspense
+          fallback={<div className="scene-terminal" aria-hidden="true" />}
+        >
+          <TerminalView scene={scene} states={state.actors} />
+        </Suspense>
         {nonGraphActors.map((actor, index) => (
           <Fragment key={actor.id}>
             <ActorView
