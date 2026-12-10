@@ -704,3 +704,19 @@ h1 {
   box-shadow: 2px 2px 0 var(--ink);
   overflow: hidden;
 }
+.scene-keyboard-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.scene-text-alt summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.scene-text-alt ol {
+  margin: var(--space-sm) 0 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 4px;
+}

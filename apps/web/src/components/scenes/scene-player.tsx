@@ -1,6 +1,12 @@
 "use client";
 
-import { Fragment, useEffect, useReducer, useState } from "react";
+import {
+  Fragment,
+  useEffect,
+  useReducer,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import type { SceneActor, SceneDocument } from "@/lib/scenes/types";
 import { formatSceneValue, predictPrompt } from "@/lib/scenes/predict";
@@ -21,6 +27,7 @@ import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
   makePlaybackReducer,
+  stepKeyAction,
   type ActorState,
 } from "@/lib/scenes/player";
 import { Button } from "@/components/ui/button";
@@ -120,6 +127,18 @@ export function ScenePlayer({
     onSliderChange?.(control, value);
   }
 
+  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const target = event.target as HTMLElement;
+    if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName)) {
+      return;
+    }
+    const action = stepKeyAction(event.key);
+    if (action) {
+      event.preventDefault();
+      dispatch(action);
+    }
+  }
+
   const visibleActors = scene.actors.filter(
     (actor) => state.actors[actor.id]?.visible,
   );
@@ -144,7 +163,12 @@ export function ScenePlayer({
     visibleActors.every((actor) => actor.type === "tree");
 
   return (
-    <section className="scene-player" aria-label={scene.id}>
+    <section
+      className="scene-player"
+      aria-label={scene.id}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+    >
       <div
         className={`scene-stage${isFlow ? " flow" : ""}${isTreeLayout ? " tree" : ""}`}
       >
@@ -276,6 +300,15 @@ export function ScenePlayer({
           {t("next")}
         </Button>
       </div>
+      <p className="scene-keyboard-hint">{t("keyboardHint")}</p>
+      <details className="scene-text-alt">
+        <summary>{t("textAlternative")}</summary>
+        <ol>
+          {scene.steps.map((sceneStep, index) => (
+            <li key={index}>{sceneStep.caption}</li>
+          ))}
+        </ol>
+      </details>
     </section>
   );
 }

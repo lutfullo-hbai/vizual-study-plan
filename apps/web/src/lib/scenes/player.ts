@@ -140,3 +140,17 @@ export function makePlaybackReducer(scene: SceneDocument) {
   return (state: PlaybackState, action: PlaybackAction) =>
     playbackReducer(scene, state, action);
 }
+
+/** Maps keyboard keys to playback actions (null = not a playback shortcut). */
+export function stepKeyAction(key: string): PlaybackAction | null {
+  switch (key) {
+    case "ArrowRight":
+      return { type: "next" };
+    case "ArrowLeft":
+      return { type: "prev" };
+    case "Home":
+      return { type: "restart" };
+    default:
+      return null;
+  }
+}
