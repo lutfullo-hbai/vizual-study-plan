@@ -830,3 +830,42 @@ h1 {
   font-weight: 700;
   font-size: 18px;
 }
+.progress-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+.progress-section-text {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+}
+.progress-status {
+  margin: 0;
+  font-weight: 700;
+}
+.progress-counts {
+  margin: 0;
+  color: var(--text-muted);
+}
+.progress-ring-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 10;
+}
+.progress-ring-value {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s ease;
+}
+.progress-ring.complete .progress-ring-value {
+  stroke: var(--green);
+}
+.progress-ring-text {
+  fill: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+}

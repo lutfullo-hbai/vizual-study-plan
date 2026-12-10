@@ -88,5 +88,13 @@
     "score": "Result: {score}% ({correct}/{total})",
     "passed": "You passed!",
     "failed": "You did not pass."
+  },
+  "Progress": {
+    "overall": "Overall progress",
+    "loading": "Loading progress…",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "notStarted": "Not started",
+    "completeLesson": "Complete lesson"
   }
 }

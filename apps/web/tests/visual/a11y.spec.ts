@@ -18,6 +18,7 @@ const STORIES = [
   { id: "ui-sceneplayer--terminal", name: "scene-terminal" },
   { id: "ui-lessonbody--default", name: "lesson-body" },
   { id: "ui-quizsection--default", name: "quiz-section" },
+  { id: "ui-progressring--states", name: "progress-ring" },
 ] as const;
 
 for (const story of STORIES) {
