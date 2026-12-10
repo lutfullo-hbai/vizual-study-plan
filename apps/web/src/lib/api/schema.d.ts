@@ -413,6 +413,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/users/me/reviews/due": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Due Reviews */
+    get: operations["list_due_reviews_api_v1_users_me_reviews_due_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/users/me/reviews/{question_id}/grade": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Grade Review */
+    post: operations["grade_review_api_v1_users_me_reviews__question_id__grade_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/users/me/streak": {
     parameters: {
       query?: never;
@@ -585,6 +619,11 @@ export interface components {
       slug: string;
       /** Term */
       term: string;
+    };
+    /** GradeReviewRequest */
+    GradeReviewRequest: {
+      /** Quality */
+      quality: number;
     };
     /** HTTPValidationError */
     HTTPValidationError: {
@@ -764,6 +803,27 @@ export interface components {
       email: string;
       /** Password */
       password: string;
+    };
+    /** ReviewCardOut */
+    ReviewCardOut: {
+      /** Correct Option Texts */
+      correct_option_texts: string[];
+      /** Due At */
+      due_at: string | null;
+      /** Ease */
+      ease: number;
+      /** Explanation */
+      explanation: string;
+      /** Id */
+      id: string;
+      /** Interval Days */
+      interval_days: number;
+      /** Prompt */
+      prompt: string;
+      /** Question Id */
+      question_id: string;
+      /** Repetitions */
+      repetitions: number;
     };
     /** RoadmapEdgeOut */
     RoadmapEdgeOut: {
@@ -1669,6 +1729,61 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["UserProgressOut"];
+        };
+      };
+    };
+  };
+  list_due_reviews_api_v1_users_me_reviews_due_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReviewCardOut"][];
+        };
+      };
+    };
+  };
+  grade_review_api_v1_users_me_reviews__question_id__grade_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        question_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["GradeReviewRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReviewCardOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };

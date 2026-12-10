@@ -32,6 +32,7 @@ from app.infrastructure.db.learning_models import (
     QuestionOption,
     Quiz,
     QuizAttempt,
+    ReviewCard,
     Streak,
     UserAchievement,
 )
@@ -56,6 +57,7 @@ __all__ = [
     "QuizChoice",
     "QuizQuestion",
     "RefreshToken",
+    "ReviewCard",
     "Scene",
     "Streak",
     "Track",
