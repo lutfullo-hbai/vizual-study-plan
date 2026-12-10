@@ -22,7 +22,8 @@ content/
 ```
 
 Har dars `Savol → Ko'r → Qil → Esla` formatiga amal qiladi.
-`practice.py` boshlang'ich kod va tekshiruvlarni, `glossary.yaml` esa dars terminlarini saqlaydi.
+`practice.py` boshlang'ich kodni, ixtiyoriy `practice.yaml` esa tekshiruv
+testlarini (Pyodide assertlari), `glossary.yaml` esa dars terminlarini saqlaydi.
 `track.yaml` va `module.yaml` katalog nomlari, tartib, sarlavha va nashr holatini belgilaydi.
 `lesson.mdx` frontmatter maydonlari va JSON/YAML fayllari uchun umumiy shartnomalar
 `packages/content-schema/schemas/` ichida.

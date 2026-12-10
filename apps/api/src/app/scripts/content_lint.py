@@ -23,6 +23,7 @@ SCHEMA_FILES = {
     "lesson.mdx": "lesson-frontmatter.schema.json",
     "scene.json": "scene.schema.json",
     "quiz.yaml": "quiz.schema.json",
+    "practice.yaml": "practice-tests.schema.json",
     "glossary.yaml": "glossary.schema.json",
 }
 SCHEMA_NAMES = tuple(sorted({*SCHEMA_FILES.values(), TRANSLATION_SCHEMA}))
@@ -270,6 +271,29 @@ def _lint_lesson(
         lesson_dir / "glossary.yaml", SCHEMA_FILES["glossary.yaml"], validators, issues
     )
     _lint_practice(lesson_dir / "practice.py", issues)
+    practice_tests_path = lesson_dir / "practice.yaml"
+    if practice_tests_path.exists() or practice_tests_path.is_symlink():
+        practice_tests = _validated_file(
+            practice_tests_path, SCHEMA_FILES["practice.yaml"], validators, issues
+        )
+        tests_mapping = _mapping(practice_tests)
+        tests_value = tests_mapping.get("tests") if tests_mapping is not None else None
+        if isinstance(tests_value, list):
+            for item in tests_value:
+                if not isinstance(item, dict):
+                    continue
+                code = item.get("code")
+                if not isinstance(code, str):
+                    continue
+                try:
+                    ast.parse(code, filename=str(practice_tests_path))
+                except SyntaxError as error:
+                    issues.append(
+                        LintIssue(
+                            practice_tests_path,
+                            f"practice test code has invalid Python syntax: {error}",
+                        )
+                    )
     if metadata is not None and glossary is not None:
         _lint_glossary_references(lesson_file, body, glossary, issues)
     _lint_lesson_translations(lesson_dir, glossary, validators, issues)

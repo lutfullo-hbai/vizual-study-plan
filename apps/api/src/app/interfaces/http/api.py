@@ -6,6 +6,7 @@ from app.interfaces.http.routers import (
     catalog,
     glossary,
     health,
+    practice,
     progress,
     quiz,
     reviews,
@@ -20,6 +21,7 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(admin.router)
     app.include_router(catalog.router)
     app.include_router(glossary.router)
+    app.include_router(practice.router)
     app.include_router(progress.router)
     app.include_router(quiz.router)
     app.include_router(reviews.router)

@@ -13,6 +13,8 @@ Sxemalar JSON Schema Draft 2020-12 formatida.
   kamida bitta `predict` boshqaruvi.
 - `schemas/quiz.schema.json` — `quiz.yaml`; aynan 3 ta savol. `short_text`
   savolida `answer` (va ixtiyoriy `accepted` variantlar) talab qilinadi.
+- `schemas/practice-tests.schema.json` — ixtiyoriy `practice.yaml` testlari
+  (`name` + `code` assertlari, Pyodide'da boshlang'ich koddan keyin ishlaydi).
 - `schemas/glossary.schema.json` — `glossary.yaml`; `uz`, `ru`, yoki `en`
   terminlari va bolalarcha hamda rasmiy ta'riflar.
 

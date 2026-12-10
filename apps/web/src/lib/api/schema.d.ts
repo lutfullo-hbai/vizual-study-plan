@@ -191,6 +191,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/practice-tasks/{task_id}/check": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Check Practice */
+    post: operations["check_practice_api_v1_practice_tasks__task_id__check_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/quizzes/{quiz_id}/attempts": {
     parameters: {
       query?: never;
@@ -319,6 +336,23 @@ export interface paths {
     };
     /** Get Lesson */
     get: operations["get_lesson_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/tracks/{track_slug}/modules/{module_slug}/lessons/{lesson_slug}/practice": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Practice */
+    get: operations["get_practice_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__practice_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -717,6 +751,51 @@ export interface components {
       title: string;
       /** Track Slug */
       track_slug: string;
+    };
+    /** PracticeCheckItemOut */
+    PracticeCheckItemOut: {
+      /** Name */
+      name: string;
+      /** Passed */
+      passed: boolean;
+    };
+    /** PracticeCheckOut */
+    PracticeCheckOut: {
+      /** Passed */
+      passed: boolean;
+      /** Results */
+      results: components["schemas"]["PracticeCheckItemOut"][];
+      /** Task Id */
+      task_id: string;
+    };
+    /** PracticeCheckRequest */
+    PracticeCheckRequest: {
+      /** Code */
+      code: string;
+      /** Results */
+      results: {
+        [key: string]: boolean;
+      };
+    };
+    /** PracticeTaskOut */
+    PracticeTaskOut: {
+      /** Id */
+      id: string;
+      /** Kind */
+      kind: string;
+      /** Lesson Slug */
+      lesson_slug: string;
+      /** Starter Code */
+      starter_code: string;
+      /** Tests */
+      tests: components["schemas"]["PracticeTestOut"][];
+    };
+    /** PracticeTestOut */
+    PracticeTestOut: {
+      /** Code */
+      code: string;
+      /** Name */
+      name: string;
     };
     /** QuizAttemptOut */
     QuizAttemptOut: {
@@ -1302,6 +1381,41 @@ export interface operations {
       };
     };
   };
+  check_practice_api_v1_practice_tasks__task_id__check_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        task_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PracticeCheckRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PracticeCheckOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   submit_quiz_attempt_api_v1_quizzes__quiz_id__attempts_post: {
     parameters: {
       query?: never;
@@ -1561,6 +1675,39 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["LessonDetailOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_practice_api_v1_tracks__track_slug__modules__module_slug__lessons__lesson_slug__practice_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        track_slug: string;
+        module_slug: string;
+        lesson_slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PracticeTaskOut"];
         };
       };
       /** @description Validation Error */

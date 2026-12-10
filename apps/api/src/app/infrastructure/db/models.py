@@ -28,6 +28,7 @@ from app.infrastructure.db.content_import_model import ContentImport
 from app.infrastructure.db.learning_models import (
     Achievement,
     LessonProgress,
+    PracticeTask,
     Question,
     QuestionOption,
     Quiz,
@@ -49,6 +50,7 @@ __all__ = [
     "LessonTranslation",
     "Module",
     "ModuleTranslation",
+    "PracticeTask",
     "ProgressEvent",
     "Question",
     "QuestionOption",

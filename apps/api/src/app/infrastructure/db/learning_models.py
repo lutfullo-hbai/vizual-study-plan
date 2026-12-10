@@ -232,3 +232,24 @@ class ReviewCard(TimestampMixin, Base):
         CheckConstraint("repetitions >= 0", name="ck_review_cards_repetitions_non_negative"),
         Index("ix_review_cards_user_due", "user_id", "due_at"),
     )
+
+
+class PracticeTask(TimestampMixin, Base):
+    __tablename__ = "practice_tasks"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid_pk)
+    lesson_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("lessons.id", ondelete="CASCADE"), nullable=False
+    )
+    kind: Mapped[str] = mapped_column(String(32), nullable=False, default="pyodide")
+    starter_code: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    tests: Mapped[list[dict[str, object]]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
+
+    __table_args__ = (
+        UniqueConstraint("lesson_id", name="uq_practice_tasks_lesson_id"),
+        CheckConstraint("kind in ('pyodide')", name="ck_practice_tasks_kind"),
+        CheckConstraint("length(starter_code) > 0", name="ck_practice_tasks_starter_not_empty"),
+        Index("ix_practice_tasks_lesson_id", "lesson_id"),
+    )

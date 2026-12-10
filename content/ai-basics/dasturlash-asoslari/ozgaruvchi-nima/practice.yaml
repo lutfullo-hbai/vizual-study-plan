@@ -1,0 +1,3 @@
+tests:
+  - name: yosh 12 ga teng
+    code: assert yosh == 12
