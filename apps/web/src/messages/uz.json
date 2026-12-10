@@ -1,0 +1,13 @@
+{
+  "Home": {
+    "eyebrow": "Visual Academy · MVP skeleton",
+    "title": "AI Engineeringni ko‘rib, bosib, sinab o‘rganing.",
+    "lead": "Platforma skeleti tayyor. Keyingi bosqichlarda darslar, vizual sahnalar, quiz va AI Tutor qo‘shiladi.",
+    "modules": {
+      "phase-0": { "title": "Phase 0", "note": "Dasturlashga kirish (Python)" },
+      "phase-1": { "title": "Phase 1", "note": "Muhandislik asoslari" },
+      "phase-2": { "title": "Phase 2", "note": "Asosiy tizimlar" },
+      "phase-3": { "title": "Phase 3", "note": "Mutaxassislik" }
+    }
+  }
+}

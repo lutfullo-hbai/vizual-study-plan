@@ -1,0 +1,16 @@
+{
+  "Home": {
+    "eyebrow": "Visual Academy · MVP skeleton",
+    "title": "Изучайте AI Engineering наглядно, на практике и через эксперименты.",
+    "lead": "Каркас платформы готов. На следующих этапах появятся уроки, визуальные сцены, тесты и AI-тьютор.",
+    "modules": {
+      "phase-0": {
+        "title": "Phase 0",
+        "note": "Введение в программирование (Python)"
+      },
+      "phase-1": { "title": "Phase 1", "note": "Основы инженерии" },
+      "phase-2": { "title": "Phase 2", "note": "Ключевые системы" },
+      "phase-3": { "title": "Phase 3", "note": "Специализация" }
+    }
+  }
+}
