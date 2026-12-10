@@ -39,6 +39,7 @@ from app.infrastructure.db.repositories.glossary_repository import SqlAlchemyGlo
 from app.infrastructure.db.repositories.import_history_repository import (
     SqlAlchemyImportHistoryRepository,
 )
+from app.infrastructure.db.repositories.practice_repository import SqlAlchemyPracticeRepository
 from app.infrastructure.db.repositories.progress_repository import SqlAlchemyProgressRepository
 from app.infrastructure.db.repositories.quiz_repository import SqlAlchemyQuizRepository
 from app.infrastructure.db.repositories.review_repository import SqlAlchemyReviewRepository
@@ -450,6 +451,17 @@ async def test_sample_phase0_content_is_importable_and_readable(
         "Butun dastur",
     ]
     assert not hasattr(quiz.questions[0].options[0], "is_correct")
+
+    practice_repository = SqlAlchemyPracticeRepository(db_session)
+    practice = await practice_repository.get_practice_for_lesson(
+        "ai-basics", "dasturlash-asoslari", "ozgaruvchi-nima"
+    )
+    assert "yosh = 12" in practice.starter_code
+    assert [item.name for item in practice.tests] == ["yosh 12 ga teng"]
+
+    checked = await practice_repository.check_practice(UUID(practice.id), {"yosh 12 ga teng": True})
+    assert checked.passed is True
+    assert checked.results[0].passed is True
 
     roadmap = await SqlAlchemyRoadmapRepository(db_session).get_graph("en")
     assert next(node.title for node in roadmap.nodes if node.type == "lesson") == (

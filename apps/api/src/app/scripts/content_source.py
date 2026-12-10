@@ -16,6 +16,7 @@ from app.application.dto.content_import import (
     LessonMetadata,
     LessonTranslationMetadata,
     ModuleMetadata,
+    PracticeTestMetadata,
     QuizOptionMetadata,
     QuizQuestionMetadata,
     TrackMetadata,
@@ -147,6 +148,15 @@ class QuizFile(_ContentModel):
     questions: list[QuizQuestionSource] = Field(min_length=3, max_length=3)
 
 
+class PracticeTestSource(_ContentModel):
+    name: str = Field(min_length=1)
+    code: str = Field(min_length=1)
+
+
+class PracticeTestsFile(_ContentModel):
+    tests: list[PracticeTestSource] = Field(min_length=1)
+
+
 @dataclass(frozen=True)
 class ParsedLesson:
     frontmatter: LessonMetadata
@@ -157,6 +167,8 @@ class ParsedLesson:
     translations: list[LessonTranslationMetadata]
     scene_config: dict[str, object]
     quiz: list[QuizQuestionMetadata]
+    starter_code: str
+    practice_tests: list[PracticeTestMetadata]
 
 
 def _mapping(value: object, source: Path) -> dict[str, object]:
@@ -244,6 +256,14 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         raise ContentImportError(f"{files[1]}: scene id must be a string")
     glossary = _validate(GlossaryFile, _load_yaml(files[4]), files[4])
     quiz_file = _validate(QuizFile, _load_yaml(files[2]), files[2])
+    starter_code = _read_text(files[3])
+    practice_tests: list[PracticeTestMetadata] = []
+    practice_tests_file = lesson_dir / "practice.yaml"
+    if practice_tests_file.is_file():
+        parsed_tests = _validate(
+            PracticeTestsFile, _load_yaml(practice_tests_file), practice_tests_file
+        )
+        practice_tests = [PracticeTestMetadata(item.name, item.code) for item in parsed_tests.tests]
     frontmatter = LessonMetadata(
         slug=parsed.slug,
         title=parsed.title,
@@ -289,6 +309,8 @@ def _read_lesson(lesson_dir: Path) -> ParsedLesson:
         translations,
         scene,
         quiz,
+        starter_code,
+        practice_tests,
     )
 
 
@@ -316,6 +338,8 @@ def _lesson_bundle(
         translations=parsed.translations,
         scene=parsed.scene_config,
         quiz=parsed.quiz,
+        starter_code=parsed.starter_code,
+        practice_tests=parsed.practice_tests,
     )
 
 

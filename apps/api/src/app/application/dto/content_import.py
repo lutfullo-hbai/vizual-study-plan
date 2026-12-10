@@ -75,6 +75,12 @@ class QuizQuestionMetadata:
 
 
 @dataclass(frozen=True)
+class PracticeTestMetadata:
+    name: str
+    code: str
+
+
+@dataclass(frozen=True)
 class LessonBundle:
     track: TrackMetadata
     module: ModuleMetadata
@@ -87,3 +93,5 @@ class LessonBundle:
     translations: list[LessonTranslationMetadata] = field(default_factory=list)
     scene: dict[str, object] = field(default_factory=dict)
     quiz: list[QuizQuestionMetadata] = field(default_factory=list)
+    starter_code: str = ""
+    practice_tests: list[PracticeTestMetadata] = field(default_factory=list)

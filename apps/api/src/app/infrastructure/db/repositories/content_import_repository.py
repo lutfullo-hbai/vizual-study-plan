@@ -17,6 +17,7 @@ from app.infrastructure.db.models import (
     LessonTranslation,
     Module,
     ModuleTranslation,
+    PracticeTask,
     Question,
     QuestionOption,
     Quiz,
@@ -54,6 +55,7 @@ class SqlAlchemyContentImportRepository:
                 await self._lesson_translation(lesson, bundle)
                 await self._scene(lesson, bundle)
                 await self._quiz(lesson, bundle, recreate=False)
+                await self._practice(lesson, bundle, recreate=False)
                 stats["unchanged"] += 1
                 continue
             await self._store_lesson(lesson, bundle)
@@ -200,6 +202,7 @@ class SqlAlchemyContentImportRepository:
         await self._lesson_translation(lesson, bundle)
         await self._scene(lesson, bundle)
         await self._quiz(lesson, bundle, recreate=True)
+        await self._practice(lesson, bundle, recreate=True)
 
     async def _quiz(self, lesson: Lesson, bundle: LessonBundle, *, recreate: bool) -> None:
         quiz = await self._session.scalar(select(Quiz).where(Quiz.lesson_id == lesson.id))
@@ -290,3 +293,24 @@ class SqlAlchemyContentImportRepository:
             self._session.add(
                 LessonPrerequisite(lesson_id=lesson.id, requires_lesson_id=required.id)
             )
+
+    async def _practice(self, lesson: Lesson, bundle: LessonBundle, *, recreate: bool) -> None:
+        task = await self._session.scalar(
+            select(PracticeTask).where(PracticeTask.lesson_id == lesson.id)
+        )
+        if task is None:
+            task = PracticeTask(
+                lesson_id=lesson.id,
+                kind="pyodide",
+                starter_code=bundle.starter_code,
+                tests=[{"name": item.name, "code": item.code} for item in bundle.practice_tests],
+            )
+            self._session.add(task)
+            await self._session.flush()
+            return
+        elif not recreate:
+            return
+        task.kind = "pyodide"
+        task.starter_code = bundle.starter_code
+        task.tests = [{"name": item.name, "code": item.code} for item in bundle.practice_tests]
+        await self._session.flush()
