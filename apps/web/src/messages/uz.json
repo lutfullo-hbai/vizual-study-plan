@@ -9,5 +9,11 @@
       "phase-2": { "title": "Phase 2", "note": "Asosiy tizimlar" },
       "phase-3": { "title": "Phase 3", "note": "Mutaxassislik" }
     }
+  },
+  "Nav": {
+    "main": "Asosiy navigatsiya",
+    "home": "Bosh sahifa",
+    "switchLanguage": "Tilni tanlash",
+    "footer": "© {year} Visual Academy. Barcha huquqlar himoyalangan."
   }
 }
