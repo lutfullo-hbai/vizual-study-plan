@@ -246,3 +246,58 @@ const plotScene: SceneDocument = {
 export const Plot: Story = {
   args: { scene: plotScene },
 };
+
+const memoryCodeScene: SceneDocument = {
+  id: "memory-code-scene",
+  actors: [
+    {
+      id: "kod",
+      type: "code",
+      label: "x = 2\ny = 3\nz = x + y\nprint(z)",
+    },
+    { id: "x", type: "memory", label: "x" },
+    { id: "z", type: "memory", label: "z" },
+  ],
+  steps: [
+    {
+      caption: "Kod ekranda paydo bo‘ladi.",
+      do: [{ type: "show", actor: "kod" }],
+    },
+    {
+      caption: "Birinchi qator bajariladi: x ga 2 beriladi.",
+      do: [{ type: "set", actor: "kod", value: 0 }],
+    },
+    {
+      caption: "Xotirada x katagi chiqadi.",
+      do: [{ type: "show", actor: "x" }],
+    },
+    {
+      caption: "x ga 2 yoziladi.",
+      do: [{ type: "set", actor: "x", value: 2 }],
+    },
+    {
+      caption: "Uchinchi qator hisoblanadi.",
+      do: [{ type: "set", actor: "kod", value: 2 }],
+    },
+    {
+      caption: "Xotirada z katagi chiqadi.",
+      do: [{ type: "show", actor: "z" }],
+    },
+    {
+      caption: "z ga natija yoziladi.",
+      do: [{ type: "set", actor: "z", value: 5 }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "z ning qiymati qanday?",
+      options: ["5", "2"],
+      answer: "5",
+    },
+  ],
+};
+
+export const MemoryCode: Story = {
+  args: { scene: memoryCodeScene },
+};

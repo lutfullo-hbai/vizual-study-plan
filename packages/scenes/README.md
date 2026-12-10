@@ -32,6 +32,8 @@ Qoidalar:
   havolalaridan chiqariladi. `graph` actorlar qatlamlar ustunlari bo'yicha joylashadi.
   `plot` actorlari parabolada nuqta chizadi: egri chiziq birinchi slider
   qiymatiga (minimum) siljiydi, nuqta joyi actorning `set` qiymati.
+  `memory` actorlari xotira kataklari (nom + qiymat), `code` actorlari
+  ko'p qatorli kod: `set` qiymati ajratilgan qator indeksini beradi.
 - `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
   caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
 - `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`

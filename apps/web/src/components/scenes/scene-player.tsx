@@ -13,6 +13,7 @@ import {
 import { SliderControlView } from "./slider-control";
 import { GraphView } from "./graph-view";
 import { PlotView } from "./plot-view";
+import { CodeView } from "./code-view";
 import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
@@ -39,16 +40,19 @@ function ActorView({
   const value = hideValue ? null : formatSceneValue(state.value);
   const isFlow = actor.type === "flow";
   const isTree = actor.type === "tree";
+  const isMemory = actor.type === "memory";
   return (
     <div
-      className={`scene-actor${isFlow ? " flow-node" : ""}${isTree ? " tree-node" : ""}`}
+      className={`scene-actor${isFlow ? " flow-node" : ""}${isTree ? " tree-node" : ""}${isMemory ? " memory-cell" : ""}`}
       data-actor-type={actor.type}
       style={isTree && treeDepth ? { marginLeft: treeDepth * 28 } : undefined}
     >
       {isFlow && flowIndex !== undefined ? (
         <span className="flow-step">{flowIndex + 1}</span>
       ) : null}
-      <span className="scene-actor-label">{actor.label}</span>
+      <span className={`scene-actor-label${isMemory ? " memory-name" : ""}`}>
+        {actor.label}
+      </span>
       {value !== null ? (
         <span className="scene-actor-value">{value}</span>
       ) : null}
@@ -124,7 +128,8 @@ export function ScenePlayer({
   const isFlow = flowIndexById.size > 0;
   const depths = treeDepths(scene.actors);
   const nonGraphActors = visibleActors.filter(
-    (actor) => actor.type !== "graph" && actor.type !== "plot",
+    (actor) =>
+      actor.type !== "graph" && actor.type !== "plot" && actor.type !== "code",
   );
   const isTreeLayout =
     visibleActors.length > 0 &&
@@ -144,6 +149,11 @@ export function ScenePlayer({
           scene={scene}
           states={state.actors}
           sliderValues={sliderValues}
+          hideValue={predictPending}
+        />
+        <CodeView
+          scene={scene}
+          states={state.actors}
           hideValue={predictPending}
         />
         {nonGraphActors.map((actor, index) => (
