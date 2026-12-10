@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { useQueryClient } from "@tanstack/react-query";
 import { ApiError, login, register } from "@/lib/api/client";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const t = useTranslations("Auth");
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -29,6 +31,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           display_name: String(data.get("displayName") ?? ""),
         });
       }
+      await queryClient.invalidateQueries({ queryKey: ["current-user"] });
       router.replace("/");
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.detail : t("genericError"));
