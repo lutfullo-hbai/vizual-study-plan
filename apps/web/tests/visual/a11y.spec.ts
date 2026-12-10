@@ -19,6 +19,7 @@ const STORIES = [
   { id: "ui-lessonbody--default", name: "lesson-body" },
   { id: "ui-quizsection--default", name: "quiz-section" },
   { id: "ui-progressring--states", name: "progress-ring" },
+  { id: "ui-roadmapmap--default", name: "roadmap-map" },
 ] as const;
 
 for (const story of STORIES) {
