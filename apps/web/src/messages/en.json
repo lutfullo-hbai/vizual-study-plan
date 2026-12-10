@@ -52,5 +52,13 @@
     "success": "Correct! You reached the value by its name.",
     "tryAgain": "Think once more.",
     "reset": "Start over"
+  },
+  "Scene": {
+    "prev": "Back",
+    "next": "Next",
+    "restart": "Restart",
+    "play": "Auto",
+    "pause": "Pause",
+    "step": "{current} / {total}"
   }
 }

@@ -49,5 +49,13 @@
     "success": "To‘g‘ri! Nom orqali qiymatga yetdingiz.",
     "tryAgain": "Yana bir bor o‘ylab ko‘ring.",
     "reset": "Qayta boshlash"
+  },
+  "Scene": {
+    "prev": "Orqaga",
+    "next": "Keyingi",
+    "restart": "Qayta",
+    "play": "Avto",
+    "pause": "Pauza",
+    "step": "{current} / {total}"
   }
 }
