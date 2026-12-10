@@ -3,6 +3,7 @@ import { serialize } from "next-mdx-remote/serialize";
 import { fetchLessonDetail } from "@/lib/api/lesson";
 import { LessonBody } from "@/components/lesson/lesson-body";
 import { QuizSection } from "@/components/quiz/quiz-section";
+import { LessonProgressSection } from "@/components/progress/lesson-progress-section";
 
 export default async function LessonPage({
   params,
@@ -57,6 +58,11 @@ export default async function LessonPage({
         </p>
         <LessonBody serialized={serialized} scene={lesson.scene ?? null} />
         <QuizSection
+          trackSlug={trackSlug}
+          moduleSlug={moduleSlug}
+          lessonSlug={lessonSlug}
+        />
+        <LessonProgressSection
           trackSlug={trackSlug}
           moduleSlug={moduleSlug}
           lessonSlug={lessonSlug}

@@ -88,5 +88,13 @@
     "score": "Результат: {score}% ({correct}/{total})",
     "passed": "Вы прошли!",
     "failed": "Вы не прошли."
+  },
+  "Progress": {
+    "overall": "Общий прогресс",
+    "loading": "Загрузка прогресса…",
+    "completed": "Завершено",
+    "inProgress": "В процессе",
+    "notStarted": "Не начато",
+    "completeLesson": "Завершить урок"
   }
 }

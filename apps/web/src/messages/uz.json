@@ -85,5 +85,13 @@
     "score": "Natija: {score}% ({correct}/{total})",
     "passed": "O‘tdingiz!",
     "failed": "O‘tmadingiz."
+  },
+  "Progress": {
+    "overall": "Umumiy progress",
+    "loading": "Progress yuklanmoqda…",
+    "completed": "Tugallangan",
+    "inProgress": "Jarayonda",
+    "notStarted": "Boshlanmagan",
+    "completeLesson": "Darsni tugatish"
   }
 }
