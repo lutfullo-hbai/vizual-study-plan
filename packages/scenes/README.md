@@ -50,3 +50,10 @@ Qoidalar:
 
 Renderer (M4-02) shu v1 hujjatni o'qiydi; yangi sahna turlari (M4-05+) actor
 `type` lug'atini kengaytiradi, sxema major versiyasi sifatida o'sadi.
+
+## Ishlash
+
+- Terminal ko'rinishi (xterm) alohida lazy chunk sifatida yuklanadi — terminali
+  bo'lmagan sahnalar xterm'ni tortmaydi.
+- Tezlik benchmarki: `SCENE_BENCH=1 pnpm vitest run src/lib/scenes/benchmark.test.ts`
+  (parse/step-fold/layout iteratsiyalari; CI'da ham byudjet assert bilan ishlaydi).
