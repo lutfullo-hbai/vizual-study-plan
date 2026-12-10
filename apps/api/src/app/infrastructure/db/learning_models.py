@@ -1,9 +1,10 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     Index,
@@ -145,4 +146,63 @@ class LessonProgress(TimestampMixin, Base):
         ),
         CheckConstraint("time_spent_s >= 0", name="ck_lesson_progress_time_non_negative"),
         Index("ix_lesson_progress_user_status", "user_id", "status"),
+    )
+
+
+class Achievement(TimestampMixin, Base):
+    __tablename__ = "achievements"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid_pk)
+    code: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    condition: Mapped[dict[str, object]] = mapped_column(
+        JSONB, nullable=False, default=dict, server_default=text("'{}'::jsonb")
+    )
+
+    __table_args__ = (
+        UniqueConstraint("code", name="uq_achievements_code"),
+        CheckConstraint("length(code) > 0", name="ck_achievements_code_not_empty"),
+    )
+
+
+class UserAchievement(TimestampMixin, Base):
+    __tablename__ = "user_achievements"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid_pk)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    achievement_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("achievements.id", ondelete="CASCADE"), nullable=False
+    )
+    earned_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "achievement_id", name="uq_user_achievements_user_achievement"),
+        Index("ix_user_achievements_user_id", "user_id"),
+    )
+
+
+class Streak(TimestampMixin, Base):
+    __tablename__ = "streaks"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    current: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=text("0")
+    )
+    longest: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=text("0")
+    )
+    last_active_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+
+    __table_args__ = (
+        CheckConstraint("current >= 0", name="ck_streaks_current_non_negative"),
+        CheckConstraint("longest >= 0", name="ck_streaks_longest_non_negative"),
+        CheckConstraint("longest >= current", name="ck_streaks_longest_not_less_than_current"),
     )

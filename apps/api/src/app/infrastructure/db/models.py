@@ -26,15 +26,19 @@ from app.infrastructure.db.catalog_relations import (
 )
 from app.infrastructure.db.content_import_model import ContentImport
 from app.infrastructure.db.learning_models import (
+    Achievement,
     LessonProgress,
     Question,
     QuestionOption,
     Quiz,
     QuizAttempt,
+    Streak,
+    UserAchievement,
 )
 from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
 
 __all__ = [
+    "Achievement",
     "ContentImport",
     "Enrollment",
     "GlossaryTerm",
@@ -53,9 +57,11 @@ __all__ = [
     "QuizQuestion",
     "RefreshToken",
     "Scene",
+    "Streak",
     "Track",
     "TrackTranslation",
     "User",
+    "UserAchievement",
     "uuid_pk",
 ]
 
