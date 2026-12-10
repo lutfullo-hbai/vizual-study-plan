@@ -93,7 +93,10 @@
     "completed": "Tugallangan",
     "inProgress": "Jarayonda",
     "notStarted": "Boshlanmagan",
-    "completeLesson": "Darsni tugatish"
+    "completeLesson": "Darsni tugatish",
+    "streakDays": "{count} kun",
+    "achievements": "Yutuqlar",
+    "earned": "Olingan"
   },
   "Roadmap": {
     "title": "O‘quv xaritasi",

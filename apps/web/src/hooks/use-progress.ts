@@ -35,6 +35,8 @@ export function useUpdateLessonProgress() {
       ),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["user-progress"] });
+      void queryClient.invalidateQueries({ queryKey: ["user-streak"] });
+      void queryClient.invalidateQueries({ queryKey: ["achievements"] });
     },
   });
 }

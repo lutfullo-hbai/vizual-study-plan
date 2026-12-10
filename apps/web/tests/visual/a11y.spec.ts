@@ -20,6 +20,7 @@ const STORIES = [
   { id: "ui-quizsection--default", name: "quiz-section" },
   { id: "ui-progressring--states", name: "progress-ring" },
   { id: "ui-roadmapmap--default", name: "roadmap-map" },
+  { id: "ui-streakchip--default", name: "streak-chip" },
 ] as const;
 
 for (const story of STORIES) {

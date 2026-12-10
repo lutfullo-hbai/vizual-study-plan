@@ -96,7 +96,10 @@
     "completed": "Завершено",
     "inProgress": "В процессе",
     "notStarted": "Не начато",
-    "completeLesson": "Завершить урок"
+    "completeLesson": "Завершить урок",
+    "streakDays": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "achievements": "Достижения",
+    "earned": "Получено"
   },
   "Roadmap": {
     "title": "Карта обучения",
