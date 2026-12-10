@@ -36,7 +36,9 @@ Qoidalar:
   ko'p qatorli kod: `set` qiymati ajratilgan qator indeksini beradi.
   `table` actorlari labelda pipe-format jadval saqlaydi (`set` = ajratilgan
   qator indeksi). `embedding` actorlarining `set` qiymati `"x,y"` koordinata
-  bo'lib, nuqta 2D fazoda chiziladi.
+  bo'lib, nuqta 2D fazoda chiziladi. `terminal` actorlari labelda virtual
+  fayl tizimini deklaratsiya qiladi (`path/` papka, `path = matn` fayl);
+  shell buyruqlari (`pwd/ls/cd/cat/echo/clear/help`) faqat xotirada ishlaydi.
 - `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
   caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
 - `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`
