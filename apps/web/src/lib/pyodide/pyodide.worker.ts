@@ -1,7 +1,8 @@
-import { loadPyodide, type PyodideInterface } from "pyodide";
+import type { PyodideInterface } from "pyodide";
 
 const PYODIDE_VERSION = "314.0.8";
 const PYODIDE_INDEX_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const PYODIDE_MJS_URL = `${PYODIDE_INDEX_URL}pyodide.mjs`;
 
 interface RunRequest {
   id: number;
@@ -17,8 +18,17 @@ const scope = self as unknown as WorkerScope;
 
 let ready: Promise<PyodideInterface> | null = null;
 
+async function loadPyodideFromCdn(): Promise<PyodideInterface> {
+  const module = (await import(
+    /* @vite-ignore webpackIgnore: true */ PYODIDE_MJS_URL
+  )) as {
+    loadPyodide: (options: { indexURL: string }) => Promise<PyodideInterface>;
+  };
+  return module.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+}
+
 function getPyodide(): Promise<PyodideInterface> {
-  ready ??= loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+  ready ??= loadPyodideFromCdn();
   return ready;
 }
 

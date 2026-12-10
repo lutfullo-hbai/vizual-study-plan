@@ -117,6 +117,13 @@
     "easy": "Oson",
     "allDone": "Hammasi tugadi! Bugun takrorlash yo‘q."
   },
+  "Practice": {
+    "codeLabel": "Kod",
+    "run": "Ishga tushirish",
+    "running": "Ishlamoqda…",
+    "output": "Natija:",
+    "timeoutError": "Kod uzoq ishladi va to‘xtatildi (timeout)."
+  },
   "Roadmap": {
     "title": "O‘quv xaritasi",
     "subtitle": "Har bir tugun — bitta dars. Yashil — tugallangan, ko‘k — jarayonda.",

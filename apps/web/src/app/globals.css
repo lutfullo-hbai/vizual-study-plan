@@ -1007,6 +1007,41 @@ h1 {
   gap: var(--space-md);
   flex-wrap: wrap;
 }
+.practice-runner {
+  display: grid;
+  gap: var(--space-sm);
+}
+.practice-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+}
+.practice-actions {
+  display: flex;
+}
+.practice-output-label {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+.practice-output {
+  margin: 0;
+  padding: var(--space-md);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.practice-error {
+  border-color: var(--ink);
+  background: var(--orange);
+}
 .feynman-form {
   display: grid;
   gap: var(--space-sm);
