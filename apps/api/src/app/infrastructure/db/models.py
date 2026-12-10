@@ -25,6 +25,7 @@ from app.infrastructure.db.catalog_relations import (
     TrackTranslation,
 )
 from app.infrastructure.db.content_import_model import ContentImport
+from app.infrastructure.db.labs_models import Lab, LabStep, LabSubmission
 from app.infrastructure.db.learning_models import (
     Achievement,
     LessonProgress,
@@ -44,6 +45,9 @@ __all__ = [
     "ContentImport",
     "Enrollment",
     "GlossaryTerm",
+    "Lab",
+    "LabStep",
+    "LabSubmission",
     "Lesson",
     "LessonProgress",
     "LessonPrerequisite",
