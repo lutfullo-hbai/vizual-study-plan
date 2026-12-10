@@ -61,6 +61,7 @@
     "pause": "Pause",
     "step": "{current} / {total}",
     "correct": "Correct!",
-    "incorrect": "Not quite. The answer is {answer}."
+    "incorrect": "Not quite. The answer is {answer}.",
+    "terminalWelcome": "Welcome to the terminal! Commands: help, ls, cat."
   }
 }

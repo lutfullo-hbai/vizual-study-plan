@@ -16,6 +16,7 @@ import { PlotView } from "./plot-view";
 import { CodeView } from "./code-view";
 import { TableView } from "./table-view";
 import { EmbeddingView } from "./embedding-view";
+import { TerminalView } from "./terminal-view";
 import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
@@ -135,7 +136,8 @@ export function ScenePlayer({
       actor.type !== "plot" &&
       actor.type !== "code" &&
       actor.type !== "table" &&
-      actor.type !== "embedding",
+      actor.type !== "embedding" &&
+      actor.type !== "terminal",
   );
   const isTreeLayout =
     visibleActors.length > 0 &&
@@ -172,6 +174,7 @@ export function ScenePlayer({
           states={state.actors}
           hideValue={predictPending}
         />
+        <TerminalView scene={scene} states={state.actors} />
         {nonGraphActors.map((actor, index) => (
           <Fragment key={actor.id}>
             <ActorView
