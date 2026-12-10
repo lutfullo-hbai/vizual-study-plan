@@ -18,6 +18,7 @@
     "main": "Main navigation",
     "home": "Home",
     "roadmap": "Roadmap",
+    "reviews": "Reviews",
     "switchLanguage": "Select language",
     "logout": "Sign out",
     "skipToContent": "Skip to content",
@@ -100,6 +101,19 @@
     "streakDays": "{count, plural, one {# day} other {# days}}",
     "achievements": "Achievements",
     "earned": "Earned"
+  },
+  "Reviews": {
+    "title": "Today's reviews",
+    "subtitle": "Answer the question first, then grade yourself.",
+    "loading": "Loading cards…",
+    "loadError": "Could not load the cards.",
+    "showAnswer": "Show answer",
+    "answer": "Correct answer:",
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "allDone": "All done! No reviews due today."
   },
   "Roadmap": {
     "title": "Learning roadmap",

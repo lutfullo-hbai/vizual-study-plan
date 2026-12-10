@@ -16,6 +16,7 @@ export async function SiteHeader() {
         <nav className="main-nav" aria-label={t("main")}>
           <Link href="/">{t("home")}</Link>
           <Link href="/roadmap">{t("roadmap")}</Link>
+          <Link href="/reviews">{t("reviews")}</Link>
           <AuthNav />
         </nav>
         <StreakChip />

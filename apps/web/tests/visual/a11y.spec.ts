@@ -21,6 +21,7 @@ const STORIES = [
   { id: "ui-progressring--states", name: "progress-ring" },
   { id: "ui-roadmapmap--default", name: "roadmap-map" },
   { id: "ui-streakchip--default", name: "streak-chip" },
+  { id: "ui-reviewsession--default", name: "review-session" },
 ] as const;
 
 for (const story of STORIES) {

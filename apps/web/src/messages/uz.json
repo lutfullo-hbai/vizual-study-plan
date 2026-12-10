@@ -15,6 +15,7 @@
     "main": "Asosiy navigatsiya",
     "home": "Bosh sahifa",
     "roadmap": "Xarita",
+    "reviews": "Takrorlash",
     "switchLanguage": "Tilni tanlash",
     "logout": "Chiqish",
     "skipToContent": "Asosiy mazmunga o‘tish",
@@ -97,6 +98,19 @@
     "streakDays": "{count} kun",
     "achievements": "Yutuqlar",
     "earned": "Olingan"
+  },
+  "Reviews": {
+    "title": "Bugungi takrorlash",
+    "subtitle": "Avval savolga javob bering, keyin baholang.",
+    "loading": "Kartalar yuklanmoqda…",
+    "loadError": "Kartalarni yuklab bo‘lmadi.",
+    "showAnswer": "Javobni ko‘rish",
+    "answer": "To‘g‘ri javob:",
+    "again": "Yana",
+    "hard": "Qiyin",
+    "good": "Yaxshi",
+    "easy": "Oson",
+    "allDone": "Hammasi tugadi! Bugun takrorlash yo‘q."
   },
   "Roadmap": {
     "title": "O‘quv xaritasi",
