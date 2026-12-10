@@ -575,3 +575,31 @@ h1 {
   fill: var(--text-muted);
   font-size: 12px;
 }
+.scene-plot {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  flex: 1 0 100%;
+}
+.plot-axis {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+.plot-curve {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.plot-point {
+  fill: var(--orange);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.plot-label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.plot-tick {
+  fill: var(--text-muted);
+  font-size: 12px;
+}

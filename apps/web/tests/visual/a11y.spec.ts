@@ -11,6 +11,7 @@ const STORIES = [
   { id: "ui-sceneplayer--flow", name: "scene-flow" },
   { id: "ui-sceneplayer--tree", name: "scene-tree" },
   { id: "ui-sceneplayer--graph", name: "scene-graph" },
+  { id: "ui-sceneplayer--plot", name: "scene-plot" },
 ] as const;
 
 for (const story of STORIES) {

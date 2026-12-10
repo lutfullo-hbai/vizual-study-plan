@@ -199,3 +199,50 @@ const graphScene: SceneDocument = {
 export const Graph: Story = {
   args: { scene: graphScene },
 };
+
+const plotScene: SceneDocument = {
+  id: "plot-scene",
+  actors: [{ id: "nuqta", type: "plot", label: "Hozirgi x" }],
+  steps: [
+    {
+      caption: "Nuqta parabolada chiqadi.",
+      do: [{ type: "show", actor: "nuqta" }],
+    },
+    {
+      caption: "Nuqta chapdan boshlaydi.",
+      do: [{ type: "set", actor: "nuqta", value: -4 }],
+    },
+    {
+      caption: "Bir qadam minimum tomon.",
+      do: [{ type: "set", actor: "nuqta", value: -1.5 }],
+    },
+    {
+      caption: "Yana bir qadam.",
+      do: [{ type: "set", actor: "nuqta", value: 0.5 }],
+    },
+    {
+      caption: "Nuqta minimumga yetdi.",
+      do: [{ type: "set", actor: "nuqta", value: 1 }],
+    },
+  ],
+  controls: [
+    {
+      type: "predict",
+      question: "Nuqta qayerda to‘xtaydi?",
+      options: ["1", "-4"],
+      answer: "1",
+    },
+    {
+      type: "slider",
+      label: "Minimum (a)",
+      min: -3,
+      max: 3,
+      step: 0.5,
+      default: 1,
+    },
+  ],
+};
+
+export const Plot: Story = {
+  args: { scene: plotScene },
+};
