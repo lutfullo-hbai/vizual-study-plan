@@ -59,6 +59,8 @@
     "restart": "Restart",
     "play": "Auto",
     "pause": "Pause",
-    "step": "{current} / {total}"
+    "step": "{current} / {total}",
+    "correct": "Correct!",
+    "incorrect": "Not quite. The answer is {answer}."
   }
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { SceneActor, SceneDocument, SceneValue } from "@/lib/scenes/types";
+import type { SceneActor, SceneDocument } from "@/lib/scenes/types";
+import { formatSceneValue, predictPrompt } from "@/lib/scenes/predict";
 import {
   createPlaybackState,
   makePlaybackReducer,
@@ -12,18 +13,16 @@ import { Button } from "@/components/ui/button";
 
 const DEFAULT_AUTO_ADVANCE_MS = 1800;
 
-function formatValue(value: SceneValue | undefined): string | null {
-  if (value === undefined) {
-    return null;
-  }
-  if (value === null) {
-    return "∅";
-  }
-  return String(value);
-}
-
-function ActorView({ actor, state }: { actor: SceneActor; state: ActorState }) {
-  const value = formatValue(state.value);
+function ActorView({
+  actor,
+  state,
+  hideValue = false,
+}: {
+  actor: SceneActor;
+  state: ActorState;
+  hideValue?: boolean;
+}) {
+  const value = hideValue ? null : formatSceneValue(state.value);
   return (
     <div className="scene-actor" data-actor-type={actor.type}>
       <span className="scene-actor-label">{actor.label}</span>
@@ -48,6 +47,15 @@ export function ScenePlayer({
     createPlaybackState,
   );
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [prediction, setPrediction] = useState<string | null>(null);
+
+  const isLastStep = state.stepIndex === scene.steps.length - 1;
+
+  useEffect(() => {
+    if (!isLastStep) {
+      setPrediction(null);
+    }
+  }, [isLastStep]);
 
   useEffect(() => {
     setReduceMotion(
@@ -65,6 +73,11 @@ export function ScenePlayer({
 
   const step = scene.steps[state.stepIndex];
   const playing = state.status === "playing";
+  const predictControl = scene.controls.find(
+    (control) => control.type === "predict",
+  );
+  const prompt = predictControl ? predictPrompt(scene, predictControl) : null;
+  const predictPending = Boolean(prompt && isLastStep && prediction === null);
 
   return (
     <section className="scene-player" aria-label={scene.id}>
@@ -76,6 +89,7 @@ export function ScenePlayer({
               key={actor.id}
               actor={actor}
               state={state.actors[actor.id]}
+              hideValue={predictPending}
             />
           ))}
       </div>
@@ -85,6 +99,34 @@ export function ScenePlayer({
       <p className="scene-progress">
         {t("step", { current: state.stepIndex + 1, total: scene.steps.length })}
       </p>
+      {prompt && isLastStep ? (
+        <div
+          className="scene-predict"
+          role="group"
+          aria-label={prompt.question}
+        >
+          <p className="scene-predict-question">{prompt.question}</p>
+          {prediction === null ? (
+            <div className="scene-options">
+              {prompt.options.map((option) => (
+                <Button
+                  key={option}
+                  variant="secondary"
+                  onClick={() => setPrediction(option)}
+                >
+                  {option}
+                </Button>
+              ))}
+            </div>
+          ) : (
+            <p className="scene-feedback" aria-live="polite">
+              {prediction === prompt.answer
+                ? t("correct")
+                : t("incorrect", { answer: prompt.answer })}
+            </p>
+          )}
+        </div>
+      ) : null}
       <div className="scene-controls">
         <Button
           variant="secondary"

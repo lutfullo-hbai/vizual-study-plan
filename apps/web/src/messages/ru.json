@@ -59,6 +59,8 @@
     "restart": "Сначала",
     "play": "Авто",
     "pause": "Пауза",
-    "step": "{current} / {total}"
+    "step": "{current} / {total}",
+    "correct": "Верно!",
+    "incorrect": "Неверно. Правильный ответ: {answer}."
   }
 }

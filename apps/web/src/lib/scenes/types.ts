@@ -21,7 +21,7 @@ export interface SceneStep {
 }
 
 export type SceneControl =
-  | { type: "predict"; question: string }
+  | { type: "predict"; question: string; options?: string[]; answer?: string }
   | {
       type: "slider";
       label: string;

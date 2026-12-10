@@ -18,7 +18,14 @@ const scene: SceneDocument = {
       do: [{ type: "keep", actor: "quti" }],
     },
   ],
-  controls: [{ type: "predict", question: "Qutida qanday qiymat qoladi?" }],
+  controls: [
+    {
+      type: "predict",
+      question: "Qutida qanday qiymat qoladi?",
+      options: ["5", "42"],
+      answer: "5",
+    },
+  ],
 };
 
 const meta: Meta<typeof ScenePlayer> = {

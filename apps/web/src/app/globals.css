@@ -479,3 +479,15 @@ h1 {
   gap: var(--space-sm);
   justify-content: center;
 }
+.scene-predict {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: center;
+  border-top: 1.5px dashed var(--border);
+  padding-top: var(--space-md);
+}
+.scene-predict-question {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
