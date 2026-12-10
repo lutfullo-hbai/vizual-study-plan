@@ -56,3 +56,13 @@ Async practice checks run on an arq worker (`app/worker.py`, Redis queue,
   result.
 - `GET /practice-checks/{job_id}` (auth, owner-only) polls job status and
   returns passed/results/error once complete.
+
+## RAG content index (M7-03a)
+
+Migration `20261206_0013` enables pgvector and adds `content_embeddings`:
+one row per chunk of a lesson translation (`lesson_id`, `locale`,
+`chunk_index` unique), the chunk `content` text, and a 1536-dimension
+`embedding` column with an HNSW cosine index. Chunking is
+paragraph-aware (`application/use_cases/chunking.py`); embeddings come
+through the `EmbeddingPort` (deterministic hashed fake locally, provider
+adapter in M7-03b). Deleting a lesson cascades its chunks.

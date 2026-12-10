@@ -3,7 +3,7 @@ from pathlib import Path
 from uuid import UUID
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from testcontainers.community.postgres import PostgresContainer
@@ -96,7 +96,7 @@ async def test_import_history_repository_paginates_by_uuidv7(
 
 @pytest.fixture(scope="session")
 def postgres_url() -> Iterator[str]:
-    with PostgresContainer("postgres:16-alpine") as postgres:
+    with PostgresContainer("pgvector/pgvector:pg16") as postgres:
         yield postgres.get_connection_url(driver="asyncpg")
 
 
@@ -104,6 +104,7 @@ def postgres_url() -> Iterator[str]:
 async def db_session(postgres_url: str) -> AsyncIterator[AsyncSession]:
     engine = create_async_engine(postgres_url)
     async with engine.begin() as connection:
+        await connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await connection.run_sync(Base.metadata.create_all)
     factory = async_sessionmaker(engine, expire_on_commit=False)
     try:
@@ -1017,3 +1018,72 @@ async def test_import_labs_is_idempotent_and_preserves_steps(
     assert reloaded.steps[0].id == detail.steps[0].id
     assert reloaded.steps[0].instruction == "yoshni 12 qiling"
     assert await db_session.scalar(select(LabSubmission)) is not None
+
+
+@pytest.mark.asyncio
+async def test_rag_index_and_search(db_session: AsyncSession) -> None:
+    from app.application.use_cases.indexing import IndexLessonContent, SearchContent
+    from app.infrastructure.db.repositories.content_index_repository import (
+        SqlAlchemyContentIndexRepository,
+    )
+    from app.infrastructure.embeddings import FakeEmbeddings
+
+    track = Track(slug="rag-track", title="RAG", order_no=0, status="published", is_published=True)
+    db_session.add(track)
+    await db_session.flush()
+    module = Module(
+        track_id=track.id,
+        slug="intro",
+        title="Kirish",
+        order_no=0,
+        status="published",
+        is_published=True,
+    )
+    db_session.add(module)
+    await db_session.flush()
+    variable_lesson = Lesson(
+        module_id=module.id,
+        slug="variables",
+        order_no=0,
+        estimated_minutes=8,
+        status="published",
+        is_published=True,
+    )
+    cooking_lesson = Lesson(
+        module_id=module.id,
+        slug="cooking",
+        order_no=1,
+        estimated_minutes=8,
+        status="published",
+        is_published=True,
+    )
+    db_session.add_all([variable_lesson, cooking_lesson])
+    await db_session.flush()
+
+    embeddings = FakeEmbeddings()
+    index_repository = SqlAlchemyContentIndexRepository(db_session)
+    indexer = IndexLessonContent(index_repository, embeddings)
+    variable_id, cooking_id = variable_lesson.id, cooking_lesson.id
+    assert (
+        await indexer.execute(
+            variable_id,
+            "uz",
+            "O'zgaruvchi",
+            "O'zgaruvchi qiymat saqlaydigan nomli quti. Qiymat nom orqali o'qiladi.",
+        )
+        >= 1
+    )
+    await indexer.execute(
+        cooking_id,
+        "uz",
+        "Pishiriq",
+        "Non pishirish uchun un, suv va tuz aralashtiriladi. Xamir oshiriladi.",
+    )
+    await db_session.commit()
+
+    results = await SearchContent(index_repository, embeddings).execute(
+        "o'zgaruvchi qiymat saqlaydi", locale="uz", limit=2
+    )
+    assert results
+    assert results[0].lesson_id == str(variable_id)
+    assert "O'zgaruvchi" in results[0].content

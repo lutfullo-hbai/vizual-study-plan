@@ -17,7 +17,7 @@ jobs:
         working-directory: apps/api
     services:
       postgres:
-        image: postgres:16-alpine
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_DB: visual_academy
           POSTGRES_USER: visual_academy
@@ -60,7 +60,7 @@ jobs:
         working-directory: apps/web
     services:
       postgres:
-        image: postgres:16-alpine
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_DB: visual_academy
           POSTGRES_USER: visual_academy
