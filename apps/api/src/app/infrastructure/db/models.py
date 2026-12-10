@@ -39,9 +39,11 @@ from app.infrastructure.db.learning_models import (
     UserAchievement,
 )
 from app.infrastructure.db.model_utils import TimestampMixin, uuid_pk
+from app.infrastructure.db.rag_models import ContentEmbedding
 
 __all__ = [
     "Achievement",
+    "ContentEmbedding",
     "ContentImport",
     "Enrollment",
     "GlossaryTerm",
