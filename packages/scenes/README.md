@@ -2,3 +2,35 @@
 
 Deklarativ scene JSON ni render qiluvchi Scene Engine shu paketda bo'ladi.
 MVP bosqichida skelet.
+
+## Scene formati v1
+
+Manba: `packages/content-schema/schemas/scene.schema.json` (JSON Schema).
+TypeScript tiplari va runtime validator: `apps/web/src/lib/scenes/`
+(`types.ts`, `validate.ts`; keyinchalik workspace paketga ko'chadi).
+
+```json
+{
+  "id": "variable-scene",
+  "actors": [{ "id": "quti", "type": "box", "label": "Quti" }],
+  "steps": [
+    { "caption": "Bo‘sh quti turadi.", "do": [{ "type": "show", "actor": "quti" }] },
+    { "caption": "Qutiga 5 tushadi.", "do": [{ "type": "set", "actor": "quti", "value": 5 }] },
+    { "caption": "Quti eslab qoladi.", "do": [{ "type": "keep", "actor": "quti" }] }
+  ],
+  "controls": [{ "type": "predict", "question": "Qutida qanday qiymat qoladi?" }]
+}
+```
+
+Qoidalar:
+
+- `actors` — kamida bitta; `id`/`type` slug, `label` bo'sh emas, id'lar takrorlanmaydi.
+- `steps` — 1..7 ta; har qadam bitta action (`show`/`hide`/`set`/`keep`) bajaradi va
+  caption bilan birga keladi. Action mavjud actorni ko'rsatishi kerak.
+- `controls` — kamida bitta `predict` (savoli bilan) majburiy; ixtiyoriy `slider`
+  (`label`, `min < max`, ixtiyoriy `step`/`default`/`unit`).
+- Qo'shimcha maydonlar qabul qilinmaydi. Sxema qoidalarini content-lint,
+  id takrorlari va actor havolalarini TS validator (`parseScene`) tekshiradi.
+
+Renderer (M4-02) shu v1 hujjatni o'qiydi; yangi sahna turlari (M4-05+) actor
+`type` lug'atini kengaytiradi, sxema major versiyasi sifatida o'sadi.

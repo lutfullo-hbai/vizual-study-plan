@@ -37,7 +37,7 @@
       "required": ["id", "type", "label"],
       "properties": {
         "id": { "$ref": "#/$defs/slug" },
-        "type": { "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/slug" },
         "label": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
@@ -57,26 +57,78 @@
       "additionalProperties": false
     },
     "action": {
+      "anyOf": [
+        { "$ref": "#/$defs/showAction" },
+        { "$ref": "#/$defs/hideAction" },
+        { "$ref": "#/$defs/setAction" },
+        { "$ref": "#/$defs/keepAction" }
+      ]
+    },
+    "showAction": {
       "type": "object",
-      "minProperties": 1
+      "required": ["type", "actor"],
+      "properties": {
+        "type": { "const": "show" },
+        "actor": { "$ref": "#/$defs/slug" }
+      },
+      "additionalProperties": false
+    },
+    "hideAction": {
+      "type": "object",
+      "required": ["type", "actor"],
+      "properties": {
+        "type": { "const": "hide" },
+        "actor": { "$ref": "#/$defs/slug" }
+      },
+      "additionalProperties": false
+    },
+    "setAction": {
+      "type": "object",
+      "required": ["type", "actor", "value"],
+      "properties": {
+        "type": { "const": "set" },
+        "actor": { "$ref": "#/$defs/slug" },
+        "value": { "type": ["string", "number", "boolean", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "keepAction": {
+      "type": "object",
+      "required": ["type", "actor"],
+      "properties": {
+        "type": { "const": "keep" },
+        "actor": { "$ref": "#/$defs/slug" }
+      },
+      "additionalProperties": false
     },
     "control": {
+      "anyOf": [
+        { "$ref": "#/$defs/predictControl" },
+        { "$ref": "#/$defs/sliderControl" }
+      ]
+    },
+    "predictControl": {
       "type": "object",
-      "required": ["type"],
+      "required": ["type", "question"],
       "properties": {
-        "type": { "enum": ["predict", "slider"] },
+        "type": { "const": "predict" },
         "question": { "type": "string", "minLength": 1 }
       },
-      "allOf": [
-        {
-          "if": {
-            "properties": { "type": { "const": "predict" } },
-            "required": ["type"]
-          },
-          "then": { "required": ["question"] }
-        }
-      ],
-      "additionalProperties": true
+      "additionalProperties": false
+    },
+    "sliderControl": {
+      "type": "object",
+      "required": ["type", "label", "min", "max"],
+      "properties": {
+        "type": { "const": "slider" },
+        "label": { "type": "string", "minLength": 1 },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number", "exclusiveMinimum": 0 },
+        "default": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

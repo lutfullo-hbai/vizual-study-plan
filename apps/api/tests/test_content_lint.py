@@ -53,7 +53,7 @@ def _write_content(root: Path, body: str = LESSON_BODY) -> Path:
             {
                 "id": "intro-scene",
                 "actors": [{"id": "box", "type": "node", "label": "Quti"}],
-                "steps": [{"caption": "Quti tayyor.", "do": [{"add": "box"}]}],
+                "steps": [{"caption": "Quti tayyor.", "do": [{"type": "show", "actor": "box"}]}],
                 "controls": [{"type": "predict", "question": "Nima bo‘ladi?"}],
             }
         ),
@@ -115,7 +115,7 @@ def test_lint_reports_schema_and_authoring_violations(tmp_path: Path) -> None:
     )
     scene_path = lesson_dir / "scene.json"
     scene = json.loads(scene_path.read_text(encoding="utf-8"))
-    scene["steps"] = [{"caption": "Quti tayyor.", "do": [{"add": "box"}]}] * 8
+    scene["steps"] = [{"caption": "Quti tayyor.", "do": [{"type": "show", "actor": "box"}]}] * 8
     scene_path.write_text(json.dumps(scene), encoding="utf-8")
     (lesson_dir / "quiz.yaml").write_text("questions: []\n", encoding="utf-8")
 
