@@ -62,5 +62,13 @@
     "terminalWelcome": "Terminalga xush kelibsiz! Buyruqlar: help, ls, cat.",
     "keyboardHint": "Klaviatura: ← oldingi, → keyingi qadam, Home — boshidan.",
     "textAlternative": "Sahna matn ko‘rinishida"
+  },
+  "Lesson": {
+    "loadError": "Darsni yuklab bo‘lmadi. Keyinroq urinib ko‘ring.",
+    "minutes": "{count} daqiqa",
+    "practice": "Amaliyot",
+    "practiceSoon": "Amaliyot tez orada qo‘shiladi.",
+    "recall": "Esla",
+    "sceneUnavailable": "Sahna topilmadi."
   }
 }

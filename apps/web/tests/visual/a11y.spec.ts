@@ -16,6 +16,7 @@ const STORIES = [
   { id: "ui-sceneplayer--table", name: "scene-table" },
   { id: "ui-sceneplayer--embedding", name: "scene-embedding" },
   { id: "ui-sceneplayer--terminal", name: "scene-terminal" },
+  { id: "ui-lessonbody--default", name: "lesson-body" },
 ] as const;
 
 for (const story of STORIES) {

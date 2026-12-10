@@ -720,3 +720,56 @@ h1 {
   display: grid;
   gap: 4px;
 }
+.lesson-page {
+  place-items: start center;
+}
+.lesson-inner {
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  gap: var(--space-md);
+}
+.lesson-meta {
+  margin: 0;
+  color: var(--text-muted);
+}
+.lesson-body {
+  display: grid;
+  gap: var(--space-md);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.lesson-body p {
+  margin: 0;
+}
+.lesson-body pre {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+}
+.lesson-block {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  background: var(--surface);
+  display: grid;
+  gap: var(--space-sm);
+}
+.lesson-block h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.lesson-hook {
+  background: var(--orange);
+  border-color: var(--ink);
+  font-size: 19px;
+}
+.lesson-recall {
+  background: var(--green);
+  border-color: var(--ink);
+}
+.scene-missing {
+  color: var(--text-muted);
+}
