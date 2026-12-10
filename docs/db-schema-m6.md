@@ -66,3 +66,8 @@ one row per chunk of a lesson translation (`lesson_id`, `locale`,
 paragraph-aware (`application/use_cases/chunking.py`); embeddings come
 through the `EmbeddingPort` (deterministic hashed fake locally, provider
 adapter in M7-03b). Deleting a lesson cascades its chunks.
+
+Indexing (M7-03b): `make index-content` (re)embeds every published lesson
+translation. Provider embeddings use `LLM_EMBEDDING_MODEL`
+(text-embedding-3-small, 1536 dims); without an API key the deterministic
+hashed fake adapter is used for local development.
