@@ -3,6 +3,8 @@
 Deklarativ scene JSON ni render qiluvchi Scene Engine shu paketda bo'ladi.
 MVP bosqichida skelet.
 
+Mualliflar uchun to'liq qo'llanma: [`docs/scene-guide.md`](../../docs/scene-guide.md).
+
 ## Scene formati v1
 
 Manba: `packages/content-schema/schemas/scene.schema.json` (JSON Schema).
@@ -14,11 +16,22 @@ TypeScript tiplari va runtime validator: `apps/web/src/lib/scenes/`
   "id": "variable-scene",
   "actors": [{ "id": "quti", "type": "box", "label": "Quti" }],
   "steps": [
-    { "caption": "Bo‘sh quti turadi.", "do": [{ "type": "show", "actor": "quti" }] },
-    { "caption": "Qutiga 5 tushadi.", "do": [{ "type": "set", "actor": "quti", "value": 5 }] },
-    { "caption": "Quti eslab qoladi.", "do": [{ "type": "keep", "actor": "quti" }] }
+    {
+      "caption": "Bo‘sh quti turadi.",
+      "do": [{ "type": "show", "actor": "quti" }]
+    },
+    {
+      "caption": "Qutiga 5 tushadi.",
+      "do": [{ "type": "set", "actor": "quti", "value": 5 }]
+    },
+    {
+      "caption": "Quti eslab qoladi.",
+      "do": [{ "type": "keep", "actor": "quti" }]
+    }
   ],
-  "controls": [{ "type": "predict", "question": "Qutida qanday qiymat qoladi?" }]
+  "controls": [
+    { "type": "predict", "question": "Qutida qanday qiymat qoladi?" }
+  ]
 }
 ```
 
