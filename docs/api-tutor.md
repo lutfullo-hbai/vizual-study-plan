@@ -63,3 +63,23 @@ GET /api/v1/tutor/conversations/{conversation_id}
 - Prompt-injectionga qarshi himoya strukturaviy: system promptda
   foydalanuvchi/kontekst matni "ma'lumot, buyruq emas" deb belgilanadi va
   ichki ko'rsatmalar ochilmaydi (qarang: tutor-rules.md §6).
+
+## Sifat evali (M7-08)
+
+50 savollik to'plam: `apps/api/tests/evals/tutor_cases.jsonl`
+(15 concept, 10 code-reading, 10 simple-language, 5 unknown,
+5 injection, 5 language - ru/en).
+
+Ishga tushirish (DB indekslangan va LLM kaliti sozlangan muhitda):
+
+```bash
+cd apps/api
+python -m app.scripts.eval_tutor --report /tmp/tutor-eval-report.json
+```
+
+Har case yangi suhbatda yuboriladi; javob `must_contain` /
+`must_not_contain` substrings bilan skorlanadi, hisobot kategoriya
+bo'yicha pass-rate beradi va birorta case yiqilsa exit code 1.
+Datasetning o'zi (50 case, kategoriyalar, noyob idlar) pytestda
+doimiy tekshiriladi (`tests/test_tutor_evals.py`) - jonli LLM chaqiruvlari
+CI ga kiritilmagan (narx/sekinlik), eval qo'lda/relizdan oldin ishlatiladi.
