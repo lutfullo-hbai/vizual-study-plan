@@ -32,6 +32,7 @@ coverage/
 # generated
 packages/api-client/openapi.json
 storybook-static/
+test-results/
 *.swp
 
 # docker/local

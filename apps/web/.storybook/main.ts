@@ -10,6 +10,10 @@ const config: StorybookConfig = {
   docs: {
     autodocs: "tag",
   },
+  viteFinal: async (config) => {
+    config.esbuild = { ...config.esbuild, jsx: "automatic" };
+    return config;
+  },
 };
 
 export default config;
