@@ -1,4 +1,4 @@
-"""Import laboratory definitions from content/labs/*/lab.yaml into the DB.
+"""Import laboratory definitions from labs/*/lab.yaml into the DB.
 
 Each lab directory holds one lab.yaml:
 
@@ -174,7 +174,7 @@ async def import_labs(labs: list[LabImport], session: AsyncSession) -> dict[str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Import lab definitions into PostgreSQL.")
-    parser.add_argument("--labs-dir", type=Path, default=Path("/content/labs"))
+    parser.add_argument("--labs-dir", type=Path, default=Path("/labs"))
     args = parser.parse_args()
     labs = load_labs(args.labs_dir)
 

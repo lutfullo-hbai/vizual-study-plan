@@ -40,6 +40,7 @@ services:
     volumes:
       - ./apps/api:/app
       - ./content:/content:ro
+      - ./labs:/labs:ro
       - ./packages/content-schema/schemas:/content-schemas:ro
     depends_on:
       postgres:
