@@ -36,5 +36,9 @@
     "noAccount": "No account yet?",
     "hasAccount": "Already have an account?",
     "genericError": "Something went wrong. Please try again."
+  },
+  "Glossary": {
+    "loading": "Loading…",
+    "unavailable": "Definition not found"
   }
 }
