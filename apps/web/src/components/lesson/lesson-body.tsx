@@ -5,6 +5,8 @@ import { MDXRemote, type MDXRemoteSerializeResult } from "next-mdx-remote";
 import { useTranslations } from "next-intl";
 import { ScenePlayer } from "@/components/scenes/scene-player";
 import { GlossaryTip } from "@/components/glossary/glossary-tip";
+import { PracticeRunner } from "@/components/practice/practice-runner";
+import type { PracticeTaskDetail } from "@/lib/api/practice";
 import { parseScene } from "@/lib/scenes/validate";
 import type { SceneDocument } from "@/lib/scenes/types";
 
@@ -21,9 +23,11 @@ function Block({
 export function LessonBody({
   serialized,
   scene,
+  practice = null,
 }: {
   serialized: MDXRemoteSerializeResult;
   scene: unknown;
+  practice?: PracticeTaskDetail | null;
 }) {
   const t = useTranslations("Lesson");
 
@@ -48,7 +52,15 @@ export function LessonBody({
     Practice: ({ children }: { children?: ReactNode }) => (
       <Block className="lesson-practice">
         <h2>{t("practice")}</h2>
-        {children ?? <p>{t("practiceSoon")}</p>}
+        {practice ? (
+          <PracticeRunner
+            starterCode={practice.starter_code}
+            taskId={practice.id}
+            tests={practice.tests}
+          />
+        ) : (
+          (children ?? <p>{t("practiceSoon")}</p>)
+        )}
       </Block>
     ),
     Recall: ({ children }: { children?: ReactNode }) => (

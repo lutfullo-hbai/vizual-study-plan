@@ -125,7 +125,11 @@
     "run": "Run",
     "running": "Running…",
     "output": "Output:",
-    "timeoutError": "The code ran too long and was stopped (timeout)."
+    "timeoutError": "The code ran too long and was stopped (timeout).",
+    "check": "Check",
+    "passed": "All tests passed!",
+    "failed": "Some tests failed.",
+    "genericError": "Something went wrong. Please try again."
   },
   "Roadmap": {
     "title": "Learning roadmap",

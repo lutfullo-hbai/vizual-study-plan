@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { serialize } from "next-mdx-remote/serialize";
-import { fetchLessonDetail } from "@/lib/api/lesson";
+import { fetchLessonDetail, fetchPracticeTask } from "@/lib/api/lesson";
 import { LessonBody } from "@/components/lesson/lesson-body";
 import { QuizSection } from "@/components/quiz/quiz-section";
 import { LessonProgressSection } from "@/components/progress/lesson-progress-section";
@@ -26,6 +26,9 @@ export default async function LessonPage({
     lessonSlug,
     locale,
   );
+  const practice = lesson
+    ? await fetchPracticeTask(trackSlug, moduleSlug, lessonSlug)
+    : null;
   if (!lesson) {
     return (
       <main className="page" id="main-content">
@@ -57,7 +60,11 @@ export default async function LessonPage({
         <p className="lesson-meta">
           {t("minutes", { count: lesson.estimated_minutes })}
         </p>
-        <LessonBody serialized={serialized} scene={lesson.scene ?? null} />
+        <LessonBody
+          serialized={serialized}
+          scene={lesson.scene ?? null}
+          practice={practice}
+        />
         <QuizSection
           trackSlug={trackSlug}
           moduleSlug={moduleSlug}

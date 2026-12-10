@@ -1038,6 +1038,24 @@ h1 {
   border-color: var(--ink);
   background: var(--orange);
 }
+.practice-tests ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.practice-tests li.passed {
+  color: var(--accent);
+  font-weight: 700;
+}
+.practice-tests li.failed {
+  color: var(--ink);
+  font-weight: 700;
+}
+.practice-check-summary {
+  font-weight: 700;
+}
 .feynman-form {
   display: grid;
   gap: var(--space-sm);

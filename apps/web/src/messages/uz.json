@@ -122,7 +122,11 @@
     "run": "Ishga tushirish",
     "running": "Ishlamoqda…",
     "output": "Natija:",
-    "timeoutError": "Kod uzoq ishladi va to‘xtatildi (timeout)."
+    "timeoutError": "Kod uzoq ishladi va to‘xtatildi (timeout).",
+    "check": "Tekshirish",
+    "passed": "Barcha testlar o‘tdi!",
+    "failed": "Ba’zi testlar o‘tmadi.",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
   },
   "Roadmap": {
     "title": "O‘quv xaritasi",
