@@ -20,3 +20,9 @@ creates the structures and constraints.
 
 Deleting a module cascades to its labs; deleting a lab cascades to its
 steps and submissions.
+
+## API (M6-04b)
+
+- `GET /tracks/{track}/modules/{module}/labs` — lab summaries with step counts.
+- `GET /tracks/{track}/modules/{module}/labs/{lab}` — lab detail with ordered steps and checker payloads.
+- `POST /labs/{lab_id}/steps/{step_id}/check` (auth) — records a submission from client-computed test results (stage-1 Pyodide execution, same contract as practice checks): unknown test names are rejected, `passed` requires every checker test to pass.
