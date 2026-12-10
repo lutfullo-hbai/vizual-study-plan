@@ -12,6 +12,7 @@ import {
 } from "@/lib/scenes/controls";
 import { SliderControlView } from "./slider-control";
 import { GraphView } from "./graph-view";
+import { PlotView } from "./plot-view";
 import { treeDepths } from "@/lib/scenes/tree";
 import {
   createPlaybackState,
@@ -123,7 +124,7 @@ export function ScenePlayer({
   const isFlow = flowIndexById.size > 0;
   const depths = treeDepths(scene.actors);
   const nonGraphActors = visibleActors.filter(
-    (actor) => actor.type !== "graph",
+    (actor) => actor.type !== "graph" && actor.type !== "plot",
   );
   const isTreeLayout =
     visibleActors.length > 0 &&
@@ -137,6 +138,12 @@ export function ScenePlayer({
         <GraphView
           scene={scene}
           states={state.actors}
+          hideValue={predictPending}
+        />
+        <PlotView
+          scene={scene}
+          states={state.actors}
+          sliderValues={sliderValues}
           hideValue={predictPending}
         />
         {nonGraphActors.map((actor, index) => (
