@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {
@@ -12,6 +13,15 @@ const config: StorybookConfig = {
   },
   viteFinal: async (config) => {
     config.esbuild = { ...config.esbuild, jsx: "automatic" };
+    const srcDir = fileURLToPath(new URL("../src", import.meta.url));
+    if (Array.isArray(config.resolve?.alias)) {
+      config.resolve.alias.push({ find: "@", replacement: srcDir });
+    } else {
+      config.resolve = {
+        ...config.resolve,
+        alias: { ...(config.resolve?.alias ?? {}), "@": srcDir },
+      };
+    }
     return config;
   },
 };

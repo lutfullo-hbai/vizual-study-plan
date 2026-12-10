@@ -289,3 +289,36 @@ h1 {
 .auth-switch a {
   color: var(--text);
 }
+.glossary-tip {
+  position: relative;
+  display: inline-block;
+}
+.glossary-tip-trigger {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline dotted var(--accent) 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.glossary-tip-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(260px, 70vw);
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}

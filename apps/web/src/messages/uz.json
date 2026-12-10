@@ -33,5 +33,9 @@
     "noAccount": "Hisobingiz yo‘qmi?",
     "hasAccount": "Hisobingiz bormi?",
     "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+  },
+  "Glossary": {
+    "loading": "Yuklanmoqda…",
+    "unavailable": "Ta‘rif topilmadi"
   }
 }
