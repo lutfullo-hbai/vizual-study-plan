@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.application.ports.llm import LlmPort
 from app.application.use_cases.auth import (
     LoginUser,
     LogoutUser,
@@ -25,6 +26,7 @@ from app.infrastructure.db.repositories.import_history_repository import (
 )
 from app.infrastructure.db.session import get_db_session
 from app.infrastructure.db.uow import UnitOfWork
+from app.infrastructure.llm import build_llm_port
 from app.infrastructure.security import provide_security
 
 
@@ -88,3 +90,7 @@ def get_content_import_use_cases(
         ),
         list_imports=ListContentImports(history),
     )
+
+
+def get_llm_port() -> LlmPort:
+    return build_llm_port(settings)

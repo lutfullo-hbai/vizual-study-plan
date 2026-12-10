@@ -20,15 +20,20 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = Field(min_length=32)
     access_token_minutes: int = 15
     refresh_token_days: int = 14
+    llm_api_key: SecretStr | None = None
+    llm_base_url: str = "https://api.openai.com/v1"
+    llm_model: str = "gpt-4o-mini"
+    llm_timeout_seconds: float = Field(default=30.0, gt=0)
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
 
     @model_validator(mode="after")
     def validate_jwt_secret(self) -> "Settings":
         if self.app_env in {"production", "prod"}:
             secret = self.jwt_secret.get_secret_value()
             if secret == _DEVELOPMENT_JWT_SECRET:
-                raise ValueError(
-                    "JWT_SECRET must be unique in production"
-                )
+                raise ValueError("JWT_SECRET must be unique in production")
+            if self.llm_api_key is None or not self.llm_api_key.get_secret_value():
+                raise ValueError("LLM_API_KEY must be configured in production")
         return self
 
     @property
