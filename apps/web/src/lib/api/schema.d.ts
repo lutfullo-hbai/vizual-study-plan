@@ -174,6 +174,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/labs/{lab_id}/steps/{step_id}/check": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Submit Lab Step Check */
+    post: operations["submit_lab_step_check_api_v1_labs__lab_id__steps__step_id__check_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/modules/{module_slug}/lessons": {
     parameters: {
       query?: never;
@@ -302,6 +319,40 @@ export interface paths {
     };
     /** Get Module */
     get: operations["get_module_api_v1_tracks__track_slug__modules__module_slug__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/tracks/{track_slug}/modules/{module_slug}/labs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Labs */
+    get: operations["list_labs_api_v1_tracks__track_slug__modules__module_slug__labs_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/tracks/{track_slug}/modules/{module_slug}/labs/{lab_slug}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Lab */
+    get: operations["get_lab_api_v1_tracks__track_slug__modules__module_slug__labs__lab_slug__get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -671,6 +722,75 @@ export interface components {
        * @enum {string}
        */
       status: "ok" | "ready" | "not_ready";
+    };
+    /** LabDetailOut */
+    LabDetailOut: {
+      /** Difficulty */
+      difficulty: string;
+      /** Id */
+      id: string;
+      /** Runner Kind */
+      runner_kind: string;
+      /** Slug */
+      slug: string;
+      /** Steps */
+      steps: components["schemas"]["LabStepOut"][];
+      /** Title */
+      title: string;
+    };
+    /** LabStepCheckRequest */
+    LabStepCheckRequest: {
+      /** Code */
+      code?: string | null;
+      /** Duration Ms */
+      duration_ms?: number | null;
+      /** Results */
+      results?: {
+        [key: string]: boolean;
+      };
+    };
+    /** LabStepOut */
+    LabStepOut: {
+      /** Checker */
+      checker: {
+        [key: string]: unknown;
+      };
+      /** Id */
+      id: string;
+      /** Instruction */
+      instruction: string;
+      /** Order No */
+      order_no: number;
+    };
+    /** LabSubmissionOut */
+    LabSubmissionOut: {
+      /** Duration Ms */
+      duration_ms?: number | null;
+      /** Id */
+      id: string;
+      /** Lab Id */
+      lab_id: string;
+      /** Passed */
+      passed: boolean;
+      /** Status */
+      status: string;
+      /** Step Id */
+      step_id: string;
+    };
+    /** LabSummaryOut */
+    LabSummaryOut: {
+      /** Difficulty */
+      difficulty: string;
+      /** Id */
+      id: string;
+      /** Runner Kind */
+      runner_kind: string;
+      /** Slug */
+      slug: string;
+      /** Step Count */
+      step_count: number;
+      /** Title */
+      title: string;
     };
     /** LessonDetailOut */
     LessonDetailOut: {
@@ -1346,6 +1466,42 @@ export interface operations {
       };
     };
   };
+  submit_lab_step_check_api_v1_labs__lab_id__steps__step_id__check_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        lab_id: string;
+        step_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["LabStepCheckRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LabSubmissionOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   list_lessons_api_v1_modules__module_slug__lessons_get: {
     parameters: {
       query?: {
@@ -1604,6 +1760,71 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ModuleOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_labs_api_v1_tracks__track_slug__modules__module_slug__labs_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        track_slug: string;
+        module_slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LabSummaryOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_lab_api_v1_tracks__track_slug__modules__module_slug__labs__lab_slug__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        track_slug: string;
+        module_slug: string;
+        lab_slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LabDetailOut"];
         };
       };
       /** @description Validation Error */

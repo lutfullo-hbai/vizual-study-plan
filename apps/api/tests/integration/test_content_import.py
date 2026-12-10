@@ -42,6 +42,7 @@ from app.infrastructure.db.repositories.glossary_repository import SqlAlchemyGlo
 from app.infrastructure.db.repositories.import_history_repository import (
     SqlAlchemyImportHistoryRepository,
 )
+from app.infrastructure.db.repositories.lab_repository import SqlAlchemyLabRepository
 from app.infrastructure.db.repositories.practice_repository import SqlAlchemyPracticeRepository
 from app.infrastructure.db.repositories.progress_repository import SqlAlchemyProgressRepository
 from app.infrastructure.db.repositories.quiz_repository import SqlAlchemyQuizRepository
@@ -889,3 +890,64 @@ async def test_labs_schema_constraints_and_cascades(db_session: AsyncSession) ->
     await db_session.flush()
     assert await db_session.scalar(select(LabStep)) is None
     assert await db_session.scalar(select(LabSubmission)) is None
+
+
+@pytest.mark.asyncio
+async def test_labs_repository_flow(db_session: AsyncSession) -> None:
+    from app.domain.exceptions.catalog import CatalogNotFoundError
+
+    user = User(email="lab-flow@example.com", display_name="Lab Flow", role="learner")
+    track = Track(
+        slug="labs-api", title="Labs API", order_no=0, status="published", is_published=True
+    )
+    db_session.add_all([user, track])
+    await db_session.flush()
+    module = Module(
+        track_id=track.id,
+        slug="intro",
+        title="Kirish",
+        order_no=0,
+        status="published",
+        is_published=True,
+    )
+    db_session.add(module)
+    await db_session.flush()
+    lab = Lab(
+        module_id=module.id,
+        slug="py-basics",
+        title="Python asoslari",
+        difficulty="beginner",
+        runner_kind="pyodide",
+    )
+    db_session.add(lab)
+    await db_session.flush()
+    step = LabStep(
+        lab_id=lab.id,
+        order_no=0,
+        instruction="yosh ni 12 qiling",
+        checker={"tests": [{"name": "yosh", "code": "assert yosh == 12"}]},
+    )
+    db_session.add(step)
+    await db_session.commit()
+    user_id, lab_id, step_id = user.id, lab.id, step.id
+
+    repository = SqlAlchemyLabRepository(db_session)
+    summaries = await repository.list_labs("labs-api", "intro")
+    assert [(item.slug, item.step_count) for item in summaries] == [("py-basics", 1)]
+
+    detail = await repository.get_lab("labs-api", "intro", "py-basics")
+    assert detail.steps[0].instruction == "yosh ni 12 qiling"
+    assert detail.steps[0].checker["tests"][0]["name"] == "yosh"
+
+    passed = await repository.submit_step_check(user_id, lab_id, step_id, {"yosh": True}, 800)
+    await db_session.commit()
+    assert passed.passed is True
+    assert passed.status == "passed"
+
+    failed = await repository.submit_step_check(user_id, lab_id, step_id, {"yosh": False}, None)
+    await db_session.commit()
+    assert failed.passed is False
+    assert failed.status == "failed"
+
+    with pytest.raises(CatalogNotFoundError):
+        await repository.submit_step_check(user_id, lab_id, step_id, {"unknown": True}, None)
