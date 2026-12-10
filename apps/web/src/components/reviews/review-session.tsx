@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useDueReviews, useGradeReview } from "@/hooks/use-reviews";
 import type { ReviewCard } from "@/lib/api/reviews";
 import { Button } from "@/components/ui/button";
+import { Mascot } from "@/components/mascot/mascot";
 
 const GRADES = [
   { quality: 0, labelKey: "again", variant: "ghost" },
@@ -72,7 +73,12 @@ export function ReviewSession() {
     return <p role="alert">{t("loadError")}</p>;
   }
   if (!cards || cards.length === 0) {
-    return <p className="review-done">{t("allDone")}</p>;
+    return (
+      <div className="review-empty">
+        <Mascot mood="happy" size={84} />
+        <p className="review-done">{t("allDone")}</p>
+      </div>
+    );
   }
 
   return (
