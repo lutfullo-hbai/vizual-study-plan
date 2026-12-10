@@ -39,6 +39,30 @@ if (typeof window !== "undefined") {
   const originalFetch = window.fetch.bind(window);
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input.toString();
+    if (url.includes("/labs/git-basics")) {
+      return new Response(
+        JSON.stringify({
+          id: "lab-2",
+          slug: "git-basics",
+          title: "Git asoslari",
+          difficulty: "beginner",
+          runner_kind: "terminal",
+          steps: [
+            {
+              id: "gstep-1",
+              order_no: 0,
+              instruction: "Git repo oching va holatni ko‘ring",
+              checker: {
+                files: "readme.txt = Boshlang",
+                expected_commands: ["git init", "git status"],
+                hints: ["Birinchi buyruq: git init"],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }
     if (url.includes("/labs/py-basics")) {
       return new Response(JSON.stringify(LAB), {
         status: 200,
@@ -88,3 +112,7 @@ export default meta;
 type Story = StoryObj<typeof LabView>;
 
 export const Default: Story = {};
+
+export const TerminalGit: Story = {
+  args: { labSlug: "git-basics" },
+};

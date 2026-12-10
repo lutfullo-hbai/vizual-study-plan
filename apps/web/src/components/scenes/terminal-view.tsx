@@ -14,8 +14,16 @@ import {
 } from "@/lib/scenes/terminal";
 import type { ActorStates } from "@/lib/scenes/player";
 
-function TerminalSession({ actor }: { actor: SceneActor }) {
+function TerminalSession({
+  actor,
+  onCommand,
+}: {
+  actor: SceneActor;
+  onCommand?: (line: string) => void;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const onCommandRef = useRef(onCommand);
+  onCommandRef.current = onCommand;
   const t = useTranslations("Scene");
 
   useEffect(() => {
@@ -48,6 +56,7 @@ function TerminalSession({ actor }: { actor: SceneActor }) {
     const disposable = terminal.onData((data) => {
       if (data === "\r") {
         terminal.write("\r\n");
+        onCommandRef.current?.(line.trim());
         const result = runShellCommand(fs, line);
         fs = result.fs;
         line = "";
@@ -102,9 +111,11 @@ function TerminalSession({ actor }: { actor: SceneActor }) {
 export function TerminalView({
   scene,
   states,
+  onCommand,
 }: {
   scene: SceneDocument;
   states: ActorStates;
+  onCommand?: (line: string) => void;
 }) {
   const visibleTerminalActors = scene.actors.filter(
     (actor) => actor.type === "terminal" && states[actor.id]?.visible,
@@ -116,7 +127,7 @@ export function TerminalView({
   return (
     <>
       {visibleTerminalActors.map((actor) => (
-        <TerminalSession key={actor.id} actor={actor} />
+        <TerminalSession key={actor.id} actor={actor} onCommand={onCommand} />
       ))}
     </>
   );
