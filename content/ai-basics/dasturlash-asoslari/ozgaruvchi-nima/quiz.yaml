@@ -14,3 +14,4 @@ questions:
   - type: short_text
     prompt: Qiymat saqlaydigan nomli narsa nima?
     explanation: U o'zgaruvchi deb ataladi.
+    answer: O'zgaruvchi

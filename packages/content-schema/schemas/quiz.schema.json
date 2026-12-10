@@ -23,6 +23,11 @@
           "type": "array",
           "minItems": 2,
           "items": { "$ref": "#/$defs/option" }
+        },
+        "answer": { "type": "string", "minLength": 1 },
+        "accepted": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
         }
       },
       "allOf": [
@@ -34,6 +39,13 @@
             "required": ["type"]
           },
           "then": { "required": ["options"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "short_text" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["answer"] }
         },
         {
           "if": {
