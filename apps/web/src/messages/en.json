@@ -159,6 +159,7 @@
     "giveExample": "Give an example",
     "giveExamplePrompt": "Give a small example of this.",
     "typing": "Tutor is typing…",
+    "hintLevel": "Help level: {level}",
     "signInRequired": "Sign in to ask a question.",
     "signIn": "Sign in",
     "genericError": "Something went wrong. Please try again."

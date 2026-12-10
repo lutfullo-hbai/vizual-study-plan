@@ -76,6 +76,9 @@ export function TutorPanel({
   }
 
   const messages = detail?.messages ?? [];
+  const userMessageCount = messages.filter(
+    (message) => message.role === "user",
+  ).length;
 
   return (
     <section className="lesson-block tutor-panel" aria-label={t("title")}>
@@ -84,6 +87,11 @@ export function TutorPanel({
         <div>
           <h2>{t("title")}</h2>
           <p className="tutor-welcome">{t("welcome")}</p>
+          {userMessageCount > 0 ? (
+            <p className="tutor-level">
+              {t("hintLevel", { level: Math.min(3, userMessageCount + 1) })}
+            </p>
+          ) : null}
         </div>
       </div>
 

@@ -7,7 +7,11 @@ from app.application.dto.tutor import (
 )
 from app.application.ports.llm import LlmMessage, LlmPort
 from app.application.ports.tutor_repository import TutorRepository
-from app.application.prompts import TUTOR_PROMPT_VERSION, build_tutor_messages
+from app.application.prompts import (
+    TUTOR_PROMPT_VERSION,
+    build_tutor_messages,
+    help_level_for_attempts,
+)
 from app.application.use_cases.indexing import SearchContent
 
 
@@ -64,6 +68,9 @@ class SendTutorMessage:
             context_chunks=chunks,
             completed_lessons=completed,
             locale=locale,
+            help_level=help_level_for_attempts(
+                sum(1 for message in detail.messages if message.role == "user") + 1
+            ),
         )
 
         completion = await self._llm.complete(messages)

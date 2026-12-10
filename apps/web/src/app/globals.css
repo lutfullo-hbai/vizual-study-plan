@@ -1088,6 +1088,12 @@ h1 {
   margin: 0;
   color: var(--text-muted);
 }
+.tutor-level {
+  margin: 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
 .tutor-messages {
   display: grid;
   gap: var(--space-xs);

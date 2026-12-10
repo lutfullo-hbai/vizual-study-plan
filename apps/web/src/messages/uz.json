@@ -156,6 +156,7 @@
     "giveExample": "Misol keltir",
     "giveExamplePrompt": "Shunga kichik misol keltir.",
     "typing": "Tutor yozmoqda…",
+    "hintLevel": "Yordam darajasi: {level}",
     "signInRequired": "Savol berish uchun kiring.",
     "signIn": "Kirish",
     "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
