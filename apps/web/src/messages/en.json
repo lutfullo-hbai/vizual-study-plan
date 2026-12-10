@@ -1,0 +1,16 @@
+{
+  "Home": {
+    "eyebrow": "Visual Academy · MVP skeleton",
+    "title": "Learn AI Engineering by seeing, doing and trying.",
+    "lead": "The platform skeleton is ready. Lessons, visual scenes, quizzes and an AI tutor will follow in later stages.",
+    "modules": {
+      "phase-0": {
+        "title": "Phase 0",
+        "note": "Introduction to programming (Python)"
+      },
+      "phase-1": { "title": "Phase 1", "note": "Engineering fundamentals" },
+      "phase-2": { "title": "Phase 2", "note": "Core systems" },
+      "phase-3": { "title": "Phase 3", "note": "Specialization" }
+    }
+  }
+}
