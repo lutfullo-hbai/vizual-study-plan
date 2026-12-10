@@ -63,7 +63,7 @@ def _write_content(root: Path, body: str = LESSON_BODY) -> Path:
             "options: [{text: Ha, correct: true}, {text: Yo‘q}]}\n"
             "  - {type: true_false, prompt: Savol, explanation: Izoh, "
             "options: [{text: Ha, correct: true}, {text: Yo‘q, correct: false}]}\n"
-            "  - {type: short_text, prompt: Savol, explanation: Izoh}\n"
+            "  - {type: short_text, prompt: Savol, explanation: Izoh, answer: Javob}\n"
         ),
         lesson_dir / "practice.py": 'raise RuntimeError("content lint must not execute this")\n',
         lesson_dir / "glossary.yaml": (

@@ -148,6 +148,7 @@ def _write_content(
             "  - type: short_text\n"
             "    prompt: Qiymat saqlaydigan nomli narsa nima?\n"
             "    explanation: O'zgaruvchi.\n"
+            "    answer: O'zgaruvchi\n"
         ),
         "practice.py": "answer = 1\n",
         "glossary.yaml": (
@@ -529,3 +530,52 @@ async def test_learning_schema_quiz_progress_and_cascades(db_session: AsyncSessi
     await db_session.flush()
     assert await db_session.scalar(select(Question)) is None
     assert await db_session.scalar(select(QuizAttempt)) is None
+
+
+@pytest.mark.asyncio
+async def test_quiz_attempt_scoring_and_persistence(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    _write_content(tmp_path)
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(load_content(tmp_path))
+    user = User(email="quizzer@example.com", display_name="Quizzer", role="learner")
+    db_session.add(user)
+    await db_session.commit()
+
+    repository = SqlAlchemyQuizRepository(db_session)
+    quiz = await repository.get_quiz_for_lesson("ai-basics", "intro", "first-lesson")
+    questions = list(
+        (
+            await db_session.scalars(
+                select(Question)
+                .where(Question.quiz_id == UUID(quiz.id))
+                .order_by(Question.order_no)
+            )
+        ).all()
+    )
+    correct_ids: dict[str, str] = {}
+    for question in questions[:2]:
+        option = await db_session.scalar(
+            select(QuestionOption).where(
+                QuestionOption.question_id == question.id,
+                QuestionOption.is_correct.is_(True),
+            )
+        )
+        assert option is not None
+        correct_ids[str(question.id)] = str(option.id)
+
+    result = await repository.submit_attempt(
+        user.id,
+        UUID(quiz.id),
+        {**correct_ids, str(questions[2].id): "o'zgaruvchi"},
+    )
+    await db_session.commit()
+
+    assert result.score == 100
+    assert result.passed is True
+    assert result.correct_count == 3
+    assert all(item.explanation for item in result.results)
+
+    stored = await db_session.scalar(select(QuizAttempt).where(QuizAttempt.user_id == user.id))
+    assert stored is not None
+    assert stored.score == 100

@@ -1,7 +1,16 @@
+from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.application.dto.quiz import QuizDetail, QuizOptionOut, QuizQuestionOut
+from app.application.dto.quiz import (
+    QuizAttemptOut,
+    QuizAttemptResultItem,
+    QuizDetail,
+    QuizOptionOut,
+    QuizQuestionOut,
+)
+from app.application.use_cases.quiz_scoring import AnswerKey, score_answers
 from app.domain.exceptions.catalog import CatalogNotFoundError
 from app.infrastructure.db.models import (
     Lesson,
@@ -9,6 +18,7 @@ from app.infrastructure.db.models import (
     Question,
     QuestionOption,
     Quiz,
+    QuizAttempt,
     Track,
 )
 
@@ -70,4 +80,82 @@ class SqlAlchemyQuizRepository:
             lesson_slug=lesson_slug,
             pass_score=quiz.pass_score,
             questions=question_outs,
+        )
+
+    async def submit_attempt(
+        self,
+        user_id: UUID,
+        quiz_id: UUID,
+        answers: dict[str, str | list[str]],
+    ) -> QuizAttemptOut:
+        quiz = await self._session.get(Quiz, quiz_id)
+        if quiz is None:
+            raise CatalogNotFoundError("quiz", str(quiz_id))
+
+        questions = list(
+            await self._session.scalars(
+                select(Question)
+                .where(Question.quiz_id == quiz.id)
+                .order_by(Question.order_no, Question.id)
+            )
+        )
+        keys: list[AnswerKey] = []
+        explanations: dict[str, str] = {}
+        for question in questions:
+            options = await self._session.scalars(
+                select(QuestionOption)
+                .where(QuestionOption.question_id == question.id)
+                .order_by(QuestionOption.order_no, QuestionOption.id)
+            )
+            correct_ids = tuple(str(option.id) for option in options if option.is_correct)
+            acceptable: tuple[str, ...] = ()
+            if question.type == "short_text":
+                raw_answer = question.payload.get("answer")
+                raw_accepted = question.payload.get("accepted")
+                collected: list[str] = []
+                if isinstance(raw_answer, str):
+                    collected.append(raw_answer)
+                if isinstance(raw_accepted, list):
+                    collected.extend(item for item in raw_accepted if isinstance(item, str))
+                acceptable = tuple(collected)
+            keys.append(
+                AnswerKey(
+                    question_id=str(question.id),
+                    type=question.type,
+                    correct_option_ids=correct_ids,
+                    acceptable_answers=acceptable,
+                )
+            )
+            explanations[str(question.id)] = question.explanation
+
+        correct_count, scored = score_answers(keys, dict(answers))
+        total_count = len(keys)
+        score = round(correct_count * 100 / total_count) if total_count else 0
+
+        attempt = QuizAttempt(
+            user_id=user_id,
+            quiz_id=quiz.id,
+            score=score,
+            answers=dict(answers),
+        )
+        self._session.add(attempt)
+        await self._session.flush()
+
+        return QuizAttemptOut(
+            id=str(attempt.id),
+            quiz_id=str(quiz.id),
+            user_id=str(user_id),
+            score=score,
+            correct_count=correct_count,
+            total_count=total_count,
+            passed=score >= quiz.pass_score,
+            results=[
+                QuizAttemptResultItem(
+                    question_id=item.question_id,
+                    correct=item.correct,
+                    correct_option_ids=list(item.correct_option_ids),
+                    explanation=explanations[item.question_id],
+                )
+                for item in scored
+            ],
         )
