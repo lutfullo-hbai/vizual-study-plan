@@ -22,6 +22,7 @@ const STORIES = [
   { id: "ui-roadmapmap--default", name: "roadmap-map" },
   { id: "ui-streakchip--default", name: "streak-chip" },
   { id: "ui-reviewsession--default", name: "review-session" },
+  { id: "ui-feynmanstep--default", name: "feynman-step" },
 ] as const;
 
 for (const story of STORIES) {

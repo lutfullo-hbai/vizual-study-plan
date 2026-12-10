@@ -61,7 +61,11 @@ describe("progress api", () => {
     );
     expect(init.method).toBe("PUT");
     expect(init.body).toBe(
-      JSON.stringify({ status: "completed", time_spent_s: 60 }),
+      JSON.stringify({
+        status: "completed",
+        time_spent_s: 60,
+        feynman_text: null,
+      }),
     );
   });
 });
