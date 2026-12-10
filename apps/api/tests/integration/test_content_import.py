@@ -951,3 +951,69 @@ async def test_labs_repository_flow(db_session: AsyncSession) -> None:
 
     with pytest.raises(CatalogNotFoundError):
         await repository.submit_step_check(user_id, lab_id, step_id, {"unknown": True}, None)
+
+
+@pytest.mark.asyncio
+async def test_import_labs_is_idempotent_and_preserves_steps(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    from app.scripts.import_labs import import_labs, load_labs
+
+    _write_content(tmp_path)
+    await SqlAlchemyContentImportRepository(db_session).import_lessons(load_content(tmp_path))
+    lab_dir = tmp_path / "labs" / "py-lab"
+    lab_dir.mkdir(parents=True)
+    (lab_dir / "lab.yaml").write_text(
+        "slug: py-lab\n"
+        "title: Python lab\n"
+        "module: {track: ai-basics, module: intro}\n"
+        "difficulty: beginner\n"
+        "runner_kind: pyodide\n"
+        "steps:\n"
+        "  - instruction: yosh yozing\n"
+        "    checker:\n"
+        "      starter_code: '# yosh = '\n"
+        "      tests: [{name: yosh, code: 'assert yosh == 12'}]\n",
+        encoding="utf-8",
+    )
+
+    labs_root = tmp_path / "labs"
+    assert await import_labs(load_labs(labs_root), db_session) == {"created": 1, "updated": 0}
+    await db_session.commit()
+
+    repository = SqlAlchemyLabRepository(db_session)
+    detail = await repository.get_lab("ai-basics", "intro", "py-lab")
+    assert detail.steps[0].instruction == "yosh yozing"
+    step_id = UUID(detail.steps[0].id)
+    lab_id = UUID(detail.id)
+
+    user = User(email="lab-import@example.com", display_name="Lab", role="learner")
+    db_session.add(user)
+    await db_session.flush()
+    db_session.add(
+        LabSubmission(
+            user_id=user.id,
+            lab_id=lab_id,
+            step_id=step_id,
+            status="passed",
+            result={},
+        )
+    )
+    await db_session.commit()
+
+    (lab_dir / "lab.yaml").write_text(
+        (lab_dir / "lab.yaml")
+        .read_text(encoding="utf-8")
+        .replace("yosh yozing", "yoshni 12 qiling"),
+        encoding="utf-8",
+    )
+    assert await import_labs(load_labs(labs_root), db_session) == {
+        "created": 0,
+        "updated": 1,
+    }
+    await db_session.commit()
+
+    reloaded = await repository.get_lab("ai-basics", "intro", "py-lab")
+    assert reloaded.steps[0].id == detail.steps[0].id
+    assert reloaded.steps[0].instruction == "yoshni 12 qiling"
+    assert await db_session.scalar(select(LabSubmission)) is not None

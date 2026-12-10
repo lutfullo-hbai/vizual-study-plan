@@ -1,4 +1,4 @@
-.PHONY: up down logs build migrate revision seed import-content content-lint openapi worker test lint format shell-api
+.PHONY: up down logs build migrate revision seed import-content import-labs content-lint openapi worker test lint format shell-api
 
 COMPOSE=docker compose
 
@@ -36,6 +36,9 @@ openapi:
 
 worker:
 	$(COMPOSE) up worker
+
+import-labs:
+	$(COMPOSE) run --rm api python -m app.scripts.import_labs --labs-dir /content/labs
 
 test:
 	$(COMPOSE) run --rm api pytest
