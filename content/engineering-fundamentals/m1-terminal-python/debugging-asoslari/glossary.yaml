@@ -1,0 +1,16 @@
+terms:
+  - slug: traceback
+    locale: uz
+    term: Traceback
+    kid_definition: Xatoga olib kelgan qadamlar ro'yxati.
+    formal_definition: Python interpreteri ko'rsatadigan chaqiruv stek izi; xato qayerda va qanday yuzaga kelganini ko'rsatadi.
+  - slug: breakpoint
+    locale: uz
+    term: Breakpoint
+    kid_definition: Kod to'xtaydigan nuqta.
+    formal_definition: Debugger dastur bajarilishini to'xtatib, o'zgaruvchilarni tekshirish imkonini beradigan belgi.
+  - slug: edge-case
+    locale: uz
+    term: Edge-case
+    kid_definition: "G'ayritabiiy chegara holati."
+    formal_definition: Oddiy testlarda e'tibordan chetda qoladigan chegaraviy yoki kutilmagan kirish qiymati.

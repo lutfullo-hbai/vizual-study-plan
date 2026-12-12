@@ -1,0 +1,19 @@
+{
+  "id": "debug-scene",
+  "actors": [
+    { "id": "xatolar", "type": "table", "label": "Xato turlari" },
+    { "id": "traceback", "type": "code", "label": "Traceback" }
+  ],
+  "steps": [
+    { "caption": "Dastur noto'g'ri o'rtacha qiymat chiqaradi.", "do": [{ "type": "show", "actor": "xatolar" }] },
+    { "caption": "Syntax: ishga tushmaydi. Runtime: yiqiladi. Logic: jim xato.", "do": [{ "type": "set", "actor": "xatolar", "value": "types" }] },
+    { "caption": "Traceback pastdan yuqoriga o'qiladi.", "do": [{ "type": "show", "actor": "traceback" }] },
+    { "caption": "Oxirgi qator xato turini ko'rsatadi.", "do": [{ "type": "set", "actor": "traceback", "value": "last-line" }] },
+    { "caption": "Breakpoint qo'yilib, qadam-baqadam o'tiladi.", "do": [{ "type": "set", "actor": "xatolar", "value": "breakpoint" }] },
+    { "caption": "Edge-case: bo'sh ro'yxat ZeroDivisionError chiqaradi.", "do": [{ "type": "set", "actor": "traceback", "value": "zerodiv" }] },
+    { "caption": "Reproduce, isolate, inspect, fix, verify — debugging jarayoni.", "do": [{ "type": "keep", "actor": "xatolar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "average([]) chaqirilsa qaysi xato chiqadi?" }
+  ]
+}

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Joriy papkani qaysi buyruq ko'rsatadi?
+    explanation: pwd (print working directory) joriy yo'lni chiqaradi.
+    options:
+      - { text: pwd, correct: true }
+      - { text: ls }
+      - { text: cd }
+  - type: true_false
+    prompt: rm bilan o'chirilgan fayl savatchaga tushadi.
+    explanation: rm faylni to'g'ridan-to'g'ri o'chiradi, savatcha yo'q.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Bir papka yuqoriga chiqish buyrug'i?
+    explanation: cd .. yuqoridagi papkaga o'tadi.
+    answer: "cd .."

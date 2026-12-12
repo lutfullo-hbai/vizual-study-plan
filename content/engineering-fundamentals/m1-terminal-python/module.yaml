@@ -1,0 +1,14 @@
+slug: m1-terminal-python
+title: Terminal, Python va algoritmlar
+summary: Shell buyruqlari, Python muhiti, Git, debugging va algoritmik fikrlash asoslari.
+order: 0
+estimatedMinutes: 120
+level: beginner
+status: published
+translations:
+  - locale: ru
+    title: Терминал, Python и алгоритмы
+    summary: Команды оболочки, среда Python, Git, отладка и основы алгоритмического мышления.
+  - locale: en
+    title: Terminal, Python, and Algorithms
+    summary: Shell commands, Python environment, Git, debugging, and algorithmic thinking basics.

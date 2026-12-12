@@ -1,0 +1,7 @@
+tests:
+  - name: bitta paket
+    code: assert parse_requirements("numpy==1.26.0\n")["numpy"] == "1.26.0"
+  - name: ikki paket
+    code: assert parse_requirements("numpy==1.26.0\npandas==2.2.0\n")["pandas"] == "2.2.0"
+  - name: bo'sh matn
+    code: assert parse_requirements("") == {}

@@ -1,0 +1,20 @@
+{
+  "id": "git-scene",
+  "actors": [
+    { "id": "working", "type": "box", "label": "Working tree" },
+    { "id": "staging", "type": "box", "label": "Staging area" },
+    { "id": "commits", "type": "graph", "label": "Commit grafik" }
+  ],
+  "steps": [
+    { "caption": "Uch zona: working tree, staging, commit.", "do": [{ "type": "show", "actor": "working" }] },
+    { "caption": "git add fayl staging'ga o'tkazadi.", "do": [{ "type": "show", "actor": "staging" }] },
+    { "caption": "git commit — grafda yangi tugun paydo bo'ladi.", "do": [{ "type": "show", "actor": "commits" }] },
+    { "caption": "git branch feature — graf ikkiga ajraladi.", "do": [{ "type": "set", "actor": "commits", "value": "branched" }] },
+    { "caption": "Merge qilinganda conflict belgilari chiqishi mumkin.", "do": [{ "type": "set", "actor": "commits", "value": "conflict" }] },
+    { "caption": "git push — GitHub'ga yuboriladi.", "do": [{ "type": "set", "actor": "commits", "value": "pushed" }] },
+    { "caption": "PR → review → merge: jamoaviy ish jarayoni.", "do": [{ "type": "keep", "actor": "commits" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Ikki shoxda bir qator o'zgarsa merge nima ko'rsatadi?" }
+  ]
+}
