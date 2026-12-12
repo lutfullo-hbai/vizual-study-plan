@@ -1,0 +1,7 @@
+tests:
+  - name: ikkita cd
+    code: assert path_after("/home/ali", ["cd projects", "cd .."]) == "/home/ali"
+  - name: ichki papka
+    code: assert path_after("/", ["cd a", "cd b"]) == "/a/b"
+  - name: boshlang'ich joy
+    code: assert path_after("/home", []) == "/home"

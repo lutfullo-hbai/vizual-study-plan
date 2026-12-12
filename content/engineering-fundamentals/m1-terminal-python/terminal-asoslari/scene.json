@@ -1,0 +1,19 @@
+{
+  "id": "terminal-scene",
+  "actors": [
+    { "id": "daraxt", "type": "tree", "label": "Fayl daraxti" },
+    { "id": "kursor", "type": "pointer", "label": "pwd" }
+  ],
+  "steps": [
+    { "caption": "Papkalar daraxti ko'rsatiladi.", "do": [{ "type": "show", "actor": "daraxt" }] },
+    { "caption": "pwd joriy papkani yoritadi.", "do": [{ "type": "show", "actor": "kursor" }] },
+    { "caption": "cd projects ko'rsatkichni pastga siljitadi.", "do": [{ "type": "set", "actor": "kursor", "value": "projects" }] },
+    { "caption": "cd .. yuqoridagi papkaga qaytaradi.", "do": [{ "type": "set", "actor": "kursor", "value": ".." }] },
+    { "caption": "ls bolalar tugunlarini ko'rsatadi.", "do": [{ "type": "keep", "actor": "daraxt" }] },
+    { "caption": "mkdir yangi papka daraxtga qo'shadi.", "do": [{ "type": "show", "actor": "daraxt" }] },
+    { "caption": "rm faylni o'chiradi — u qaytmaydi.", "do": [{ "type": "hide", "actor": "daraxt" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "ls buyrug'i nima chiqaradi?" }
+  ]
+}

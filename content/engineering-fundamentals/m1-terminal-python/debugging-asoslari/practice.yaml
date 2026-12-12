@@ -1,0 +1,7 @@
+tests:
+  - name: oddiy holat
+    code: assert average([2, 4]) == 3.0
+  - name: bo'sh ro'yxat
+    code: assert average([]) == 0
+  - name: bitta element
+    code: assert average([5]) == 5.0

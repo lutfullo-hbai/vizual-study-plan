@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Qaysi xato dasturni yiqitmaydi, lekin javob noto'g'ri chiqadi?"
+    explanation: Logic xato dastur ishga tushsa ham noto'g'ri natija beradi, buni topish qiyinroq.
+    options:
+      - { text: Logic, correct: true }
+      - { text: Syntax }
+      - { text: Runtime }
+  - type: true_false
+    prompt: "Traceback'ning oxirgi qatori xato turini ko'rsatadi."
+    explanation: Traceback'ning oxirgi qatori xato turini va xabarini ko'rsatadi, birinchi qator emas.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Kodni bir joyda to'xtatuvchi belgi nima deyiladi?
+    explanation: breakpoint() funksiyasi yoki debugger belgisi kodni shu joyda to'xtatadi.
+    answer: breakpoint
