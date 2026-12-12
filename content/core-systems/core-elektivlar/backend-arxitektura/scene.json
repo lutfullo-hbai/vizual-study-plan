@@ -1,0 +1,19 @@
+{
+  "id": "backend-scene",
+  "actors": [
+    { "id": "arxitektura", "type": "diagram", "label": "Tizim diagrammasi" },
+    { "id": "muammo", "type": "table", "label": "Muammo/yechim" }
+  ],
+  "steps": [
+    { "caption": "1 000 → 1 mln so'rov: DB to'yib qoldi.", "do": [{ "type": "show", "actor": "arxitektura" }] },
+    { "caption": "Cache (Redis): bir xil so'rovga DB'ga bormay javob.", "do": [{ "type": "show", "actor": "muammo" }] },
+    { "caption": "Rasm upload: sinxron 10s emas, asinxron navbatga.", "do": [{ "type": "set", "actor": "muammo", "value": "queue" }] },
+    { "caption": "CDN: statik fayllar foydalanuvchiga yaqindan.", "do": [{ "type": "set", "actor": "arxitektura", "value": "cdn" }] },
+    { "caption": "Rate limit: abuse'dan himoya, server saqlanadi.", "do": [{ "type": "set", "actor": "muammo", "value": "rate" }] },
+    { "caption": "Load balancer: yukni bir necha server bo'ladi.", "do": [{ "type": "set", "actor": "arxitektura", "value": "lb" }] },
+    { "caption": "Muammo kelganda echim tanlash mantiqiy bo'lishi kerak.", "do": [{ "type": "keep", "actor": "arxitektura" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "DB bottleneck'da birinchi nima qilish kerak?" }
+  ]
+}

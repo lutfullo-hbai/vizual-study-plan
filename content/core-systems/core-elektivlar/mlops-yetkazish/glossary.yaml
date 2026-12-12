@@ -1,0 +1,21 @@
+terms:
+  - slug: data-drift
+    locale: uz
+    term: Data drift
+    kid_definition: Production ma'lumotining trening ma'lumotidan uzoqlashishi.
+    formal_definition: Vaqt o'tishi bilan kiruvchi ma'lumot taqsimotining trening paytidagi taqsimotdan statistik jihatdan uzoqlashishi — model sifatini pasaytiradi.
+  - slug: model-registry
+    locale: uz
+    term: Model registry
+    kid_definition: Model versiyalarini boshqarish va saqlash tizimi.
+    formal_definition: ML modellarini versiyalash, metadata saqlash, artifact boshqarish va deployment tranzisiyasini boshqaradigan markaziy katalog.
+  - slug: shadow-mode
+    locale: uz
+    term: Shadow mode
+    kid_definition: Yangi model yashirin ishlaydi, lekin natijasi ko'rsatilmaydi.
+    formal_definition: Yangi modelning production trafikini mirror qilib hisoblashi lekin chiqishini foydalanuvchiga yubormasligi — xavfsiz solishtiruv uchun.
+  - slug: monitoring
+    locale: uz
+    term: Monitoring
+    kid_definition: Model sifatini doimiy kuzatib borish.
+    formal_definition: Production'da model accuracy, latency va data drift metrikalarini doimiy o'lchab, anomaliyalarda ogohlantirish yuborish.
