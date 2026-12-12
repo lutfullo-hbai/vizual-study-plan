@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Ikki kategorik o'zgaruvchi bog'liqligini qaysi test tekshiradi?
+    explanation: Chi-square independence testi ikki kategorik o'zgaruvchi o'rtasidagi bog'liqlikni tekshiradi.
+    options:
+      - { text: Chi-square independence, correct: true }
+      - { text: ANOVA }
+      - { text: Paired t-test }
+  - type: true_false
+    prompt: ANOVA 3 va undan ortiq guruh o'rtachalarini solishtiradi.
+    explanation: ANOVA (dispersiya tahlili) 3+ guruh o'rtachasini bir testda solishtirish imkonini beradi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: ANOVA statistikasi qaysi harf bilan belgilanadi?
+    explanation: ANOVA F-statistikasidan foydalanadi (Fisher tomonidan kiritilgan).
+    answer: F

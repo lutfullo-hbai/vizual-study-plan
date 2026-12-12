@@ -1,0 +1,19 @@
+{
+  "id": "advstat-scene",
+  "actors": [
+    { "id": "dist", "type": "graph", "label": "Taqsimotlar" },
+    { "id": "table", "type": "table", "label": "Test tanlash" }
+  ],
+  "steps": [
+    { "caption": "A va B sinf baholarining taqsimoti ko'rsatiladi.", "do": [{ "type": "show", "actor": "dist" }] },
+    { "caption": "Ikki taqsimot ustma-ust; farq oralig'i ko'rinadi.", "do": [{ "type": "set", "actor": "dist", "value": "overlap" }] },
+    { "caption": "Paired data: bir odam oldin va keyin o'lchanadi.", "do": [{ "type": "set", "actor": "dist", "value": "paired" }] },
+    { "caption": "Chi-square: kutilgan va kuzatilgan sonlar jadvali.", "do": [{ "type": "show", "actor": "table" }] },
+    { "caption": "3 ta guruhni t-test bilan solishtirsak xato ehtimoli oshadi.", "do": [{ "type": "set", "actor": "table", "value": "multiple-t" }] },
+    { "caption": "ANOVA F = guruhlararo / guruh ichidagi dispersiya.", "do": [{ "type": "set", "actor": "dist", "value": "anova" }] },
+    { "caption": "Masala turi → test tanlash jadvali ko'rsatiladi.", "do": [{ "type": "keep", "actor": "table" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "3 ta guruhni bir nechta t-test bilan solishtirsak nima muammo?" }
+  ]
+}

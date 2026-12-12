@@ -1,0 +1,16 @@
+terms:
+  - slug: facet
+    locale: uz
+    term: Facet
+    kid_definition: Bir xil grafikni turli guruhlar uchun kichik panellar sifatida ko'rsatish.
+    formal_definition: Ma'lumotni kichik guruh grafiklari (small multiples) ko'rinishida ko'rsatadigan vizualizatsiya yondashuvi.
+  - slug: hue
+    locale: uz
+    term: Hue
+    kid_definition: Rang bilan guruhlash parametri.
+    formal_definition: Seaborn'da kategorik o'zgaruvchi qiymatlarini rang bilan ajratib ko'rsatadigan parametr.
+  - slug: interaktiv-grafik
+    locale: uz
+    term: Interaktiv grafik
+    kid_definition: Foydalanuvchi bosib, surib yoki kattalashtira oladigan grafik.
+    formal_definition: Foydalanuvchi bilan real-time interaksiyani (hover, zoom, pan, filter) qo'llab-quvvatlaydigan grafik.

@@ -1,0 +1,19 @@
+{
+  "id": "seaborn-scene",
+  "actors": [
+    { "id": "static", "type": "diagram", "label": "Seaborn statik" },
+    { "id": "interactive", "type": "diagram", "label": "Plotly interaktiv" }
+  ],
+  "steps": [
+    { "caption": "Seaborn: bitta qator bilan statistik grafik.", "do": [{ "type": "show", "actor": "static" }] },
+    { "caption": "hue parametri guruhlarni rang bilan ajratadi.", "do": [{ "type": "set", "actor": "static", "value": "hue" }] },
+    { "caption": "Facet grid: guruhlar kichik grafiklarga bo'linadi.", "do": [{ "type": "set", "actor": "static", "value": "facet" }] },
+    { "caption": "Plotly: hover tooltip va zoom imkoni.", "do": [{ "type": "show", "actor": "interactive" }] },
+    { "caption": "50 kategoriyali pie chart o'qib bo'lmaydi — bar chart ishlatish kerak.", "do": [{ "type": "set", "actor": "interactive", "value": "pie-problem" }] },
+    { "caption": "Statik: hisobot uchun; interaktiv: tadqiqot uchun.", "do": [{ "type": "set", "actor": "static", "value": "comparison" }] },
+    { "caption": "Grafik tanlovini bir jumla bilan tushuntirish zarur.", "do": [{ "type": "keep", "actor": "interactive" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "50 kategoriyali pie chart nima muammo chiqaradi?" }
+  ]
+}

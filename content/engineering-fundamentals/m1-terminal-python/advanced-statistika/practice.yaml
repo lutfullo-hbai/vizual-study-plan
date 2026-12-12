@@ -1,0 +1,7 @@
+tests:
+  - name: mutlaq moslik
+    code: assert chi_square([10, 10], [10, 10]) == 0.0
+  - name: farq bor
+    code: assert chi_square([20, 0], [10, 10]) > 0
+  - name: simmetrik
+    code: assert chi_square([15, 5], [10, 10]) == chi_square([5, 15], [10, 10])
