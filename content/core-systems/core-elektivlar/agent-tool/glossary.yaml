@@ -1,0 +1,24 @@
+terms:
+- slug: tool-call
+  locale: uz
+  term: Tool call
+  kid_definition: LLM'ning tashqi funksiyani chaqirishi.
+  formal_definition: LLM'ning aniq parametrlar bilan tashqi funksiya yoki API'ni chaqirishni so'rovchi
+    strukturaviy javob.
+- slug: schema
+  locale: uz
+  term: Schema
+  kid_definition: Tool nomi, tavsifi va qabul qiladigan argumentlarini ta'riflash.
+  formal_definition: LLM'ga tool mavjudligi, maqsadi va parametrlarini bildiruvchi JSON/YAML ta'rifi.
+- slug: planning
+  locale: uz
+  term: Planning
+  kid_definition: Maqsadga erishish uchun qadamlarni rejalashtirish.
+  formal_definition: Agent'ning murakkab muammoni kichik qadamlarga bo'lib, bajarish tartibini belgilash
+    jarayoni.
+- slug: hallucination
+  locale: uz
+  term: Hallucination
+  kid_definition: Model ishonch bilan aytgan noto'g'ri narsa.
+  formal_definition: LLM faktik jihatdan noto'g'ri yoki asossiz ma'lumotni ishonchli tarzda generatsiya
+    qilishi.

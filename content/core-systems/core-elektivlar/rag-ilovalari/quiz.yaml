@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: RAG'da hujjat qidiruvi qanday o'lchovga asoslanadi?
+    explanation: Embedding vektorlari orasidagi kosinuslik o'xshashlik eng mos hujjat bo'laklarini topish uchun ishlatiladi.
+    options:
+      - { text: Kosinuslik yaqinlik, correct: true }
+      - { text: Alfavit tartibi }
+      - { text: Fayl hajmi }
+  - type: true_false
+    prompt: LLM RAG'da hamma ma'lumotni o'z og'irliklaridan oladi.
+    explanation: RAG'da LLM qidirib topilgan tashqi hujjat bo'laklaridan ma'lumot oladi, o'z og'irliklaridagi eskirgan ma'lumot emas.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Matnni bo'laklarga bo'lish jarayoni nomi?
+    explanation: Chunking matnni belgilangan o'lchamli bo'laklarga bo'lish jarayoni.
+    answer: chunking

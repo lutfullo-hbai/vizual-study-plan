@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Tool schemasi nimadan iborat?
+    explanation: Tool schema nomi, tavsifi va parametrlarini o'z ichiga oladi — LLM bu ma'lumotga asoslanib to'g'ri tool chaqiruvi qiladi.
+    options:
+      - { text: "Nom, tavsif, parametrlar", correct: true }
+      - { text: Faqat nom }
+      - { text: Python kodi }
+  - type: true_false
+    prompt: Agent bir tool'ni bir marta chaqirishi mumkin.
+    explanation: Agent maqsadga yetguncha bir xil tool'ni bir necha marta turli argumentlar bilan chaqirishi mumkin.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: LLM noto'g'ri ma'lumot to'qishi nima deyiladi?
+    explanation: Hallucination LLM'ning yo'q ma'lumotni bor kabi ko'rsatishi — RAG va tool use bilan kamaytirish mumkin.
+    answer: hallucination
