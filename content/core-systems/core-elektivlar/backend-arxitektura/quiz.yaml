@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Tez-tez bir xil natija qaytaradigan so'rovlar uchun nima?
+    explanation: Cache (masalan Redis) ko'p marta bir xil hisoblash o'rniga natijani xotirada saqlaydi va darhol qaytaradi.
+    options:
+      - { text: Cache, correct: true }
+      - { text: Queue }
+      - { text: CDN }
+  - type: true_false
+    prompt: Rasm qayta ishlash to'g'ridan-to'g'ri HTTP so'rovda bajarilishi yaxshi.
+    explanation: Og'ir hisoblash vazifalar asinxron navbatga uzatilishi kerak — foydalanuvchi kutmasligi uchun.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Statik fayllarni globaal taqsimlash tarmog'i?
+    explanation: CDN (Content Delivery Network) statik resurslarni dunyo bo'ylab joylashtirib, yuklash tezligini oshiradi.
+    answer: CDN

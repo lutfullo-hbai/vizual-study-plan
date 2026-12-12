@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Model versiyalarini boshqarish vositasi?
+    explanation: Model registry modellarning versiyalarini, metadatasini va artifact'larini saqlaydi va boshqaradi.
+    options:
+      - { text: Model registry, correct: true }
+      - { text: Git }
+      - { text: Docker Hub }
+  - type: true_false
+    prompt: Data drift modelni yomonlashtirishi mumkin.
+    explanation: Agar production ma'lumotlari trening ma'lumotidan farq qilsa (data drift), model accuracy pasayishi mumkin.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Yangi model parallel ishlasa-da chiqishi eski bo'lganda?
+    explanation: Shadow mode yangi model hisoblaydi lekin foydalanuvchiga eski model natijasi ko'rsatiladi — xavfsiz test.
+    answer: shadow
