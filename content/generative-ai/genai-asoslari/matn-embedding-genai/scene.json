@@ -1,0 +1,19 @@
+{
+  "id": "genai-emb-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "Encode → Generate" },
+    { "id": "latent", "type": "graph", "label": "Latent makon" }
+  ],
+  "steps": [
+    { "caption": "Encoder: matn → yashirin vektor.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "Latent makonda o'xshash matnlar yaqin.", "do": [{ "type": "show", "actor": "latent" }] },
+    { "caption": "Decoder: vektor → yangi token ketma-ketligi.", "do": [{ "type": "set", "actor": "oqim", "value": "decode" }] },
+    { "caption": "Context window: LLM bir vaqtda nechta token ko'rishi.", "do": [{ "type": "set", "actor": "oqim", "value": "context" }] },
+    { "caption": "GPT-4 128k token; Claude 200k+ token.", "do": [{ "type": "set", "actor": "oqim", "value": "examples" }] },
+    { "caption": "Token limit: uzun matn bo'laklanadi (chunking).", "do": [{ "type": "set", "actor": "latent", "value": "limit" }] },
+    { "caption": "NLP → GenAI: o'qish → o'qish + yaratish.", "do": [{ "type": "keep", "actor": "oqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "LLM 128k context window'ga sig'maydigan hujjatni qanday qayta ishlaydi?" }
+  ]
+}

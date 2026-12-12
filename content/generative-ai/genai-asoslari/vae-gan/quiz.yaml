@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: GAN'da Generator maqsadi nima?
+    explanation: Generator Discriminatorni aldab, haqiqiy deb qabul qilinuvchi soxta namunalar yaratishga harakat qiladi.
+    options:
+      - { text: Discriminatorni aldash, correct: true }
+      - { text: Haqiqiy rasmlarni saqlash }
+      - { text: Discriminatorni trening qilish }
+  - type: true_false
+    prompt: VAE latent space'da to'liq qiymatli vektor saqlaydi.
+    explanation: VAE latent space'da taqsimot parametrlari (μ va σ) saqlaydi — z qayta namunalash orqali olinadi, bu generatsiyaga imkon beradi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: GAN Generator faqat bir xil namuna chiqaradigan muammo?
+    explanation: Mode collapse GAN'da Generator Discriminatorni aldashning faqat bitta usulini o'rganib qolishi — xilma-xillik yo'qoladi.
+    answer: mode collapse

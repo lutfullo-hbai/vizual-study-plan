@@ -1,0 +1,25 @@
+terms:
+- slug: causal
+  locale: uz
+  term: Causal attention
+  kid_definition: Faqat oldingi tokenlarga attention beruvchi mexanizm.
+  formal_definition: Autoregressive generatsiyada token faqat o'zidan oldingi tokenlarni ko'radigan bir
+    yo'nalishli attention — kelajak tokenlar yashiriladi (causal mask).
+- slug: kv-cache
+  locale: uz
+  term: KV cache
+  kid_definition: Avvalgi tokenlar key va value matritsalarini kesh qilish.
+  formal_definition: Autoregressive generatsiyada oldingi tokenlar uchun hisoblangan key va value matritsalarini
+    saqlash — har yangi tokenga qayta hisoblashni oldini oladi.
+- slug: temperature
+  locale: uz
+  term: Temperature
+  kid_definition: Modelning qanchalik tasodifiy javob berishini belgilovchi parametr.
+  formal_definition: Softmax chiqishini keskinlashtiradigan yoki tekislaydigan parametr; past qiymat deterministik,
+    yuqori qiymat xilma-xil natijalar beradi.
+- slug: sampling
+  locale: uz
+  term: Sampling
+  kid_definition: Keyingi tokenni ehtimollik taqsimotidan tanlash.
+  formal_definition: LLM chiqargan ehtimollik taqsimotidan keyingi tokenni tanlash — greedy, top-k, top-p
+    yoki temperature sampling usullari qo'llaniladi.
