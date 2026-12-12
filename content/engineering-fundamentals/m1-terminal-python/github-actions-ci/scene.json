@@ -1,0 +1,19 @@
+{
+  "id": "ci-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "Push → CI" },
+    { "id": "status", "type": "box", "label": "PR holati" }
+  ],
+  "steps": [
+    { "caption": "Git push GitHub'ga yuboriladi.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "GitHub runner ishga tushadi.", "do": [{ "type": "set", "actor": "oqim", "value": "runner-start" }] },
+    { "caption": "Workflow YAML: on → jobs → steps ketma-ketligi.", "do": [{ "type": "set", "actor": "oqim", "value": "yaml" }] },
+    { "caption": "Test yiqilsa PR'da qizil belgisi ko'rinadi.", "do": [{ "type": "show", "actor": "status" }] },
+    { "caption": "Tuzatish push qilinadi, testlar qayta ishga tushadi.", "do": [{ "type": "set", "actor": "status", "value": "retry" }] },
+    { "caption": "Testlar o'tsa PR'da yashil belgisi ko'rinadi.", "do": [{ "type": "set", "actor": "status", "value": "green" }] },
+    { "caption": "Branch protection: qizil PR merge qilinmaydi.", "do": [{ "type": "keep", "actor": "status" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Test yiqilsa PR'da nima ko'rinadi?" }
+  ]
+}

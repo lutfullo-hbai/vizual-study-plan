@@ -1,0 +1,16 @@
+terms:
+  - slug: murakkablik
+    locale: uz
+    term: Murakkablik
+    kid_definition: Kirish kattalashsa, qadamlar qancha ko'payishi.
+    formal_definition: Algoritm bajarilish vaqti yoki xotirasi kirish o'lchamiga bog'liqligining matematik tavsifi.
+  - slug: big-o
+    locale: uz
+    term: Big-O
+    kid_definition: Algoritm tezligini ifodalovchi maxsus yozuv.
+    formal_definition: Kirish o'lchami o'sishi bilan algoritmning eng yomon holat murakkabligini ifodalovchi asimptotik yozuv.
+  - slug: binary-search
+    locale: uz
+    term: Binary search
+    kid_definition: Saralangan ro'yxatda yarimlab qidiruv.
+    formal_definition: Saralangan massivda har qadamda qidiruv oraliqni ikki barobarga qisqartirib topish algoritmi — O(log n).

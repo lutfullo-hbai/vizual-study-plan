@@ -1,0 +1,16 @@
+terms:
+  - slug: ci
+    locale: uz
+    term: CI
+    kid_definition: Har yangi kod qo'shilganda testlarni o'zi ishlatadigan tizim.
+    formal_definition: Uzluksiz integratsiya — har commit yoki PR da avtomatik build va test jarayoni.
+  - slug: runner
+    locale: uz
+    term: Runner
+    kid_definition: CI ish topshiriqlarini bajaradigan virtual mashina.
+    formal_definition: GitHub Actions workflow job'larini bajaradigan alohida server yoki virtual muhit.
+  - slug: workflow
+    locale: uz
+    term: Workflow
+    kid_definition: Avtomatik qadamlar tavsifi.
+    formal_definition: GitHub Actions'da YAML formatida yozilgan avtomatlashtirish jarayoni tavsifi.

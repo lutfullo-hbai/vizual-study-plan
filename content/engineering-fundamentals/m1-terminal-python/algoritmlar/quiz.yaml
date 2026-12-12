@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Saralangan ro'yxatda eng tez qidiruv qaysi?
+    explanation: Binary search har qadamda oraliqni yarimga kamaytiradi, bu O(log n) murakkablik beradi.
+    options:
+      - { text: Binary search, correct: true }
+      - { text: Chiziqli qidiruv }
+      - { text: Tasodifiy tanlash }
+  - type: true_false
+    prompt: set ichida tekshirish o'rtacha O(1) vaqt oladi.
+    explanation: Python set hash jadvalida asoslangan, shuning uchun tekshirish o'rtacha doimiy vaqt oladi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: 1024 element uchun binary search nechta qadam?
+    explanation: "2^10 = 1024, shuning uchun log2(1024) = 10 qadam."
+    answer: "10"

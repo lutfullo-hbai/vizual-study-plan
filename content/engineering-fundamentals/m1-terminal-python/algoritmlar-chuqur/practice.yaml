@@ -1,0 +1,9 @@
+tests:
+  - name: juftlik bor
+    code: assert has_pair([1, 4, 6], 10) is True
+  - name: juftlik yo'q
+    code: assert has_pair([1, 2], 10) is False
+  - name: bo'sh ro'yxat
+    code: assert has_pair([], 5) is False
+  - name: bitta element
+    code: assert has_pair([5], 10) is False
