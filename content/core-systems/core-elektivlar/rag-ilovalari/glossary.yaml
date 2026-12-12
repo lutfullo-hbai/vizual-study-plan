@@ -1,0 +1,24 @@
+terms:
+- slug: vector-store
+  locale: uz
+  term: Vector store
+  kid_definition: Embedding vektorlarini saqlash va qidirish bazasi.
+  formal_definition: Embedding vektorlarini saqlash va ular orasida yaqinlik asosida tezkor qidiruv amalga
+    oshiruvchi ixtisoslashgan ma'lumotlar bazasi (Qdrant, Pinecone va b.).
+- slug: retrieval
+  locale: uz
+  term: Retrieval
+  kid_definition: Mazmuniy o'xshashlik asosida matn qidirish.
+  formal_definition: So'rov vektori bilan hujjat vektorlari orasidagi o'xshashlikni o'lchaydigan va eng
+    mos natijalarni topib beruvchi qidiruv jarayoni.
+- slug: chunking
+  locale: uz
+  term: Chunking
+  kid_definition: Katta matnni kichik bo'laklarga bo'lish.
+  formal_definition: Uzun hujjatni belgilangan o'lcham va overlap bilan kichik bo'laklarga bo'lish — retrieval'ning
+    samaradorligini oshirish uchun.
+- slug: embedding
+  locale: uz
+  term: Embedding
+  kid_definition: So'z yoki gap ma'nosini ifodalovchi raqamlar ro'yxati.
+  formal_definition: Matn tokenini past o'lchamli vektorlik fazoga joylashtiradigan son vektori.

@@ -1,0 +1,19 @@
+{
+  "id": "agent-tool-scene",
+  "actors": [
+    { "id": "tsikl", "type": "arrow", "label": "Agent tsikli" },
+    { "id": "tool", "type": "diagram", "label": "Tool schema" }
+  ],
+  "steps": [
+    { "caption": "Muammo → LLM plan chiqaradi.", "do": [{ "type": "show", "actor": "tsikl" }] },
+    { "caption": "LLM tool_call JSON: qaysi tool, qaysi argument.", "do": [{ "type": "show", "actor": "tool" }] },
+    { "caption": "Runtime tool'ni bajaradi va natijani qaytaradi.", "do": [{ "type": "set", "actor": "tsikl", "value": "run" }] },
+    { "caption": "LLM natijani o'qib, keyingi qadamni belgilaydi.", "do": [{ "type": "set", "actor": "tsikl", "value": "observe" }] },
+    { "caption": "Sikl maqsadga yetguncha davom etadi.", "do": [{ "type": "set", "actor": "tsikl", "value": "loop" }] },
+    { "caption": "Schema: name, description, parameters — LLM buni o'qiydi.", "do": [{ "type": "set", "actor": "tool", "value": "schema" }] },
+    { "caption": "Noto'g'ri tool → error → LLM o'zini to'g'rilaydi.", "do": [{ "type": "keep", "actor": "tsikl" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "LLM noto'g'ri argument bilan tool chaqirsa nima bo'ladi?" }
+  ]
+}

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: LoRA nimani saqlaydi?
+    explanation: LoRA faqat kichik adapter matritsalarini trening qiladi — asosiy model og'irliklari o'zgarmaydi, xotira tejiladi.
+    options:
+      - { text: "Asosiy og'irliklar o'zgarmasdan qoladi", correct: true }
+      - { text: Butun model qayta trening qilinadi }
+      - { text: Faqat bias yangilanadi }
+  - type: true_false
+    prompt: Quantization model aniqligini oshiradi.
+    explanation: Quantization model hajmini kamaytiradi lekin aniqlik biroz pasayishi mumkin — savdo-sotiq (trade-off) mavjud.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Katta modeldan kichik model olish usuli?
+    explanation: Distillation katta "o'qituvchi" modeldan bilimni kichik "talaba" modelga o'tkazish jarayoni.
+    answer: distillation

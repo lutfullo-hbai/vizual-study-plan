@@ -1,0 +1,26 @@
+terms:
+- slug: lora
+  locale: uz
+  term: LoRA
+  kid_definition: Model og'irliklarini kam xotira bilan moslash usuli.
+  formal_definition: Low-Rank Adaptation — asosiy modelga kichik, past-rangli adapter
+    matritsalar qo'shib, faqat ularni trening qiladigan parametr-samarali fine-tuning
+    usuli.
+- slug: quantization
+  locale: uz
+  term: Quantization
+  kid_definition: Model og'irliklarini kichikroq son formatiga o'girish.
+  formal_definition: Model og'irliklarini float32 dan int8 yoki int4 ga aylantirish
+    orqali xotira va tezlikni yaxshilash — biroz aniqlik yo'qotiladi.
+- slug: prompt-engineering
+  locale: uz
+  term: Prompt engineering
+  kid_definition: LLM dan yaxshiroq natija olish uchun so'rovni optimallashtirish.
+  formal_definition: LLM chiqishini yaxshilash uchun so'rov tuzilishini, misollarini
+    va ko'rsatmalarini sistematik ravishda optimallashtirish amaliyoti.
+- slug: fine-tuning
+  locale: uz
+  term: Fine-tuning
+  kid_definition: Tayyor modelni o'z vazifangizga moslashtirish.
+  formal_definition: Avval katta ma'lumotda o'rgatilgan pretrained modelni yangi, maxsus
+    vazifa ma'lumotlarida qayta o'qitish.

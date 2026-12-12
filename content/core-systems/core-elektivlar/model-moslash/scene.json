@@ -1,0 +1,19 @@
+{
+  "id": "model-moslash-scene",
+  "actors": [
+    { "id": "strategiya", "type": "tree", "label": "Tanlov daraxti" },
+    { "id": "xotira", "type": "table", "label": "Xotira taqqoslash" }
+  ],
+  "steps": [
+    { "caption": "Strategiyalar: prompt → RAG → fine-tuning → yangi model.", "do": [{ "type": "show", "actor": "strategiya" }] },
+    { "caption": "Prompt engineering: hech qanday trening xarajatsiz.", "do": [{ "type": "set", "actor": "strategiya", "value": "prompt" }] },
+    { "caption": "LoRA: faqat kichik adapter og'irliklari trening qilinadi.", "do": [{ "type": "show", "actor": "xotira" }] },
+    { "caption": "Quantization: float32 → int8 — 4x kichikroq model.", "do": [{ "type": "set", "actor": "xotira", "value": "quant" }] },
+    { "caption": "Distillation: katta modeldan kichik, tez model yaratish.", "do": [{ "type": "set", "actor": "strategiya", "value": "distil" }] },
+    { "caption": "Tanlov: vaqt, xotira, kerakli sifat.", "do": [{ "type": "set", "actor": "strategiya", "value": "choose" }] },
+    { "caption": "Evalyatsiya: BLEU, ROUGE, task-specific metrika.", "do": [{ "type": "keep", "actor": "strategiya" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Cheklangan GPU xotirada fine-tuning uchun qaysi usul?" }
+  ]
+}

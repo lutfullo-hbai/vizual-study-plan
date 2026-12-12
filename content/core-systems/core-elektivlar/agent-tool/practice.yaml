@@ -1,0 +1,10 @@
+tests:
+  - name: asosiy schema
+    code: |
+      s = build_schema("search", "Web search", {"q": {"type": "string"}})
+      assert s["name"] == "search"
+      assert s["description"] == "Web search"
+  - name: parametrlar saqlanadi
+    code: |
+      s = build_schema("calc", "Calculate", {"expr": {"type": "string"}})
+      assert "expr" in s["parameters"]

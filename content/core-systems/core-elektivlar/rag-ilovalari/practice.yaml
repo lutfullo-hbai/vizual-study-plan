@@ -1,0 +1,7 @@
+tests:
+  - name: bir xil vektorlar
+    code: assert abs(cosine_similarity([1,0], [1,0]) - 1.0) < 1e-9
+  - name: tik burchak
+    code: assert abs(cosine_similarity([1,0], [0,1])) < 1e-9
+  - name: qarama-qarshi
+    code: assert abs(cosine_similarity([1,0], [-1,0]) - (-1.0)) < 1e-9
