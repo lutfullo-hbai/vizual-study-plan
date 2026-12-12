@@ -1,0 +1,90 @@
+{
+  "id": "baholash-scene",
+  "actors": [
+    {
+      "id": "klas-metr",
+      "type": "table",
+      "label": "Klassifikatsiya metrikalari"
+    },
+    {
+      "id": "reg-metr",
+      "type": "table",
+      "label": "Regression metrikalari"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Spam misolida class imbalance: accuracy aldamchi.",
+      "do": [
+        {
+          "type": "show",
+          "actor": "klas-metr"
+        }
+      ]
+    },
+    {
+      "caption": "F1, ROC-AUC, precision-recall: imbalance uchun yaxshi.",
+      "do": [
+        {
+          "type": "set",
+          "actor": "klas-metr",
+          "value": "balanced"
+        }
+      ]
+    },
+    {
+      "caption": "ROC-AUC 0.5 = tasodifiy, 1.0 = mukammal.",
+      "do": [
+        {
+          "type": "set",
+          "actor": "klas-metr",
+          "value": "roc"
+        }
+      ]
+    },
+    {
+      "caption": "MAE: mutlaq xatolar o'rtachasi — outlier chidamli.",
+      "do": [
+        {
+          "type": "show",
+          "actor": "reg-metr"
+        }
+      ]
+    },
+    {
+      "caption": "RMSE: katta xatolarni kuchaytirib o'lchaydi.",
+      "do": [
+        {
+          "type": "set",
+          "actor": "reg-metr",
+          "value": "rmse"
+        }
+      ]
+    },
+    {
+      "caption": "R²: modelning dispersiyani qancha tushuntirishi.",
+      "do": [
+        {
+          "type": "set",
+          "actor": "reg-metr",
+          "value": "r2"
+        }
+      ]
+    },
+    {
+      "caption": "Biznes maqsadiga moslik: metrika tanlashda muhim.",
+      "do": [
+        {
+          "type": "keep",
+          "actor": "klas-metr"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "type": "predict",
+      "question": "Saraton kasalligini aniqlashda F1 yoki recall muhimroq?"
+    }
+  ]
+}

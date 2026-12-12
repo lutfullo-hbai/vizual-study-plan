@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: ROC-AUC 0.5 nimani bildiradi?
+    explanation: ROC-AUC 0.5 model tasodifiy taxminlash bilan teng — hech qanday foydali ma'lumotni o'rganmagan.
+    options:
+      - { text: Tasodifiy taxmin bilan teng, correct: true }
+      - { text: 50% accuracy }
+      - { text: Mukammal model }
+  - type: true_false
+    prompt: RMSE MAE dan outlier'larga ko'proq sezgir.
+    explanation: RMSE xatolarni kvadratga oshirib o'lchaydi — katta xatolar (outlier) lar kichiklarga nisbatan kuchli ta'sir qiladi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Model dispersiyani qancha tushuntirishi ko'rsatkichi?
+    explanation: R² (R-squared) model belgilangan o'zgaruvchining dispersiyasini qancha foizini tushuntirishi — 1 mukammal, 0 foydasi yo'q.
+    answer: R²

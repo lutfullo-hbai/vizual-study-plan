@@ -1,0 +1,16 @@
+tests:
+  - name: simmetrik
+    code: |
+      import statistics
+      vals = [1.0]*100
+      lo, hi = confidence_interval_95(vals)
+      assert lo <= 1.0 <= hi
+  - name: oraliq kengayadi
+    code: |
+      import random
+      random.seed(42)
+      small = [random.gauss(0,1) for _ in range(10)]
+      large = [random.gauss(0,1) for _ in range(1000)]
+      lo_s, hi_s = confidence_interval_95(small)
+      lo_l, hi_l = confidence_interval_95(large)
+      assert (hi_s - lo_s) > (hi_l - lo_l)
