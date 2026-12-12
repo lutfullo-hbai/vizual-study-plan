@@ -38,3 +38,4 @@ test-results/
 # docker/local
 *.log
 tmp/
+.serena/
