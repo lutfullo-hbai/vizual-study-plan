@@ -1,0 +1,19 @@
+{
+  "id": "matn-scene",
+  "actors": [
+    { "id": "token", "type": "box", "label": "Tokenizatsiya" },
+    { "id": "vektor", "type": "diagram", "label": "Vektorlashtirish" }
+  ],
+  "steps": [
+    { "caption": "Matn → tokenlar: 'muhabbat sevgi' → ['muhabbat', 'sevgi'].", "do": [{ "type": "show", "actor": "token" }] },
+    { "caption": "Bag-of-words: so'z soni matrisasi.", "do": [{ "type": "show", "actor": "vektor" }] },
+    { "caption": "One-hot: har so'z bitta vektorida 1, qolganlarida 0.", "do": [{ "type": "set", "actor": "vektor", "value": "one-hot" }] },
+    { "caption": "One-hot muammosi: 50 000 so'z → 50 000 o'lchamli vektor.", "do": [{ "type": "set", "actor": "vektor", "value": "size" }] },
+    { "caption": "TF-IDF: ko'p hujjatda bo'lgan so'zlar kam muhim.", "do": [{ "type": "set", "actor": "vektor", "value": "tfidf" }] },
+    { "caption": "'muhabbat' va 'sevgi' one-hot'da umuman o'xshamaydi.", "do": [{ "type": "set", "actor": "vektor", "value": "problem" }] },
+    { "caption": "Embedding muammoni hal qiladi — keyingi dars.", "do": [{ "type": "keep", "actor": "vektor" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "One-hot 'mushuk' va 'kuchuk' orasidagi o'xshashlikni biladi mi?" }
+  ]
+}

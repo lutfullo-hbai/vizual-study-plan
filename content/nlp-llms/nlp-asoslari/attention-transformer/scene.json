@@ -1,0 +1,19 @@
+{
+  "id": "attention-scene",
+  "actors": [
+    { "id": "matris", "type": "diagram", "label": "Attention matrisasi" },
+    { "id": "transformer", "type": "diagram", "label": "Transformer bloki" }
+  ],
+  "steps": [
+    { "caption": "Har so'z boshqa so'zlarga qancha e'tibor qaratadi.", "do": [{ "type": "show", "actor": "matris" }] },
+    { "caption": "'u' → 'Ali' ga yuqori attention — anafora hal bo'ladi.", "do": [{ "type": "set", "actor": "matris", "value": "pronoun" }] },
+    { "caption": "Q (query), K (key), V (value) — attention hisoblash.", "do": [{ "type": "set", "actor": "matris", "value": "qkv" }] },
+    { "caption": "Multi-head: bir necha parallel attention oqimi.", "do": [{ "type": "show", "actor": "transformer" }] },
+    { "caption": "Positional encoding: tartib ma'lumoti vektorga qo'shiladi.", "do": [{ "type": "set", "actor": "transformer", "value": "pos" }] },
+    { "caption": "RNN'ga nisbatan: parallel hisoblash, uzoq kontekst.", "do": [{ "type": "set", "actor": "transformer", "value": "advantage" }] },
+    { "caption": "GPT, BERT, T5 — hammasi Transformer asosida.", "do": [{ "type": "keep", "actor": "transformer" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Nima uchun RNN uzoq gapdagi kontekstni unutadi?" }
+  ]
+}

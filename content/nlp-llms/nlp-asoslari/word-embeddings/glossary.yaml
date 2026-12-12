@@ -1,0 +1,25 @@
+terms:
+- slug: embedding
+  locale: uz
+  term: Embedding
+  kid_definition: So'z ma'nosini ifodalovchi zichlik vektori.
+  formal_definition: So'z yoki matn ma'nosini raqamli vektorga aylantirish — yaqin
+    ma'noli so'zlar vektorda yaqin joylashadi.
+- slug: semantic-similarity
+  locale: uz
+  term: Semantic similarity
+  kid_definition: Ikki matnning mazmuniy yaqinligi.
+  formal_definition: Ikki so'z, jumla yoki hujjatning ma'naviy ma'no jihatidan o'xshashlik
+    darajasi — embedding vektori orqali o'lchanadi.
+- slug: word2vec
+  locale: uz
+  term: Word2Vec
+  kid_definition: Qo'shni so'zlar asosida so'z vektorlarini o'rganadigan model.
+  formal_definition: Google'ning 2013 yilgi modeli — qo'shni so'zlar konteksti asosida
+    so'z vektorlarini o'rganadigan ikki qatlamli neyron tarmoq.
+- slug: cosine
+  locale: uz
+  term: Cosine similarity
+  kid_definition: Ikki vektor orasidagi burchak asosidagi o'xshashlik.
+  formal_definition: Ikki vektorning yo'nalishidagi o'xshashlikni -1 dan 1 gacha o'lchaydigan
+    metrika — ularning dot product'ini ko'paytmalar normalariga bo'linadi.

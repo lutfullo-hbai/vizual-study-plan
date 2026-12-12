@@ -1,0 +1,19 @@
+{
+  "id": "embedding-scene",
+  "actors": [
+    { "id": "makon", "type": "graph", "label": "Embedding makon" },
+    { "id": "arifmetik", "type": "code", "label": "Vektor arifmetikasi" }
+  ],
+  "steps": [
+    { "caption": "So'zlar 300 o'lchamli vektorda joylashadi.", "do": [{ "type": "show", "actor": "makon" }] },
+    { "caption": "Yaqin so'zlar vektorda yaqin: mushuk ↔ kuchuk.", "do": [{ "type": "set", "actor": "makon", "value": "yaqin" }] },
+    { "caption": "v(shoh) - v(erkak) + v(ayol) ≈ v(malika).", "do": [{ "type": "show", "actor": "arifmetik" }] },
+    { "caption": "Kosinuslik yaqinlik: 1 = bir xil, 0 = bog'liq emas.", "do": [{ "type": "set", "actor": "arifmetik", "value": "cosine" }] },
+    { "caption": "Word2Vec: qo'shni so'zlar asosida o'rganadi.", "do": [{ "type": "set", "actor": "makon", "value": "w2v" }] },
+    { "caption": "Muammo: polisemiya — 'bank' daryomi moliyaviynimi?", "do": [{ "type": "set", "actor": "makon", "value": "poly" }] },
+    { "caption": "Kontekstualizatsiya: BERT har gapda turlicha vektor.", "do": [{ "type": "keep", "actor": "makon" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "v(qirol) - v(erkak) + v(ayol) qaysi so'zga yaqin?" }
+  ]
+}

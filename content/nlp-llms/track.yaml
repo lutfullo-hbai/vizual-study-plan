@@ -1,0 +1,13 @@
+slug: nlp-llms
+title: NLP va katta til modellari
+summary: Matnni ifodalashdan transformergacha — NLP va LLM muhandisligini chuqur oʻrganing.
+order: 4
+icon: message-circle
+status: published
+translations:
+  - locale: ru
+    title: NLP и большие языковые модели
+    summary: От представления текста до трансформеров — глубокое изучение NLP и LLM-инженерии.
+  - locale: en
+    title: NLP and Large Language Models
+    summary: From text representation to transformers — deep study of NLP and LLM engineering.

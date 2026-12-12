@@ -1,0 +1,14 @@
+slug: nlp-asoslari
+title: NLP va LLM asoslari
+summary: Matnni vakillik qilishdan transformer va fine-tuninggacha — NLP muhandisining yo'li.
+order: 0
+estimatedMinutes: 140
+level: advanced
+status: published
+translations:
+  - locale: ru
+    title: Основы NLP и LLM
+    summary: От представления текста до трансформеров и дообучения — путь NLP-инженера.
+  - locale: en
+    title: NLP and LLM Foundations
+    summary: From text representation to transformers and fine-tuning — the NLP engineer's path.
