@@ -1,0 +1,21 @@
+terms:
+  - slug: spa
+    locale: uz
+    term: SPA
+    kid_definition: Sahifa qayta yuklanmasdan ishlaydigan ilova.
+    formal_definition: Single Page Application — brauzerda bir marta yuklanib, keyin dinamik content yangilash orqali ishlaydi; JavaScript render qiladi.
+  - slug: ssr
+    locale: uz
+    term: SSR
+    kid_definition: Server sahifani to'liq HTML qilib jo'natishi.
+    formal_definition: Server-Side Rendering — server so'rov kelganda HTML yaratib jo'natadi — SEO, dastlabki yuklash tezligi uchun foydali.
+  - slug: api-contract
+    locale: uz
+    term: API contract
+    kid_definition: Backend va frontend o'rtasidagi shartnoma hujjati.
+    formal_definition: Backend endpoint'larining kirish va chiqish formatini, xatolarini va xulq-atvorini ta'riflovchi rasmiy shartnoma.
+  - slug: cors
+    locale: uz
+    term: CORS
+    kid_definition: Brauzer qaysi domenden so'rov yuborishga ruxsatli.
+    formal_definition: Cross-Origin Resource Sharing — brauzerga boshqa origin'dan so'rov yuborishga ruxsat beruvchi HTTP header mexanizmi.

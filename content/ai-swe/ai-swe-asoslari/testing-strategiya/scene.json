@@ -1,0 +1,19 @@
+{
+  "id": "testing-scene",
+  "actors": [
+    { "id": "piramida", "type": "diagram", "label": "Test piramidasi" },
+    { "id": "strategiya", "type": "table", "label": "Qaysi test qachon" }
+  ],
+  "steps": [
+    { "caption": "Piramida: unit (ko'p) → integration → E2E (kam).", "do": [{ "type": "show", "actor": "piramida" }] },
+    { "caption": "Unit: tez, izolyatsiyalangan, mock ishlatadi.", "do": [{ "type": "set", "actor": "piramida", "value": "unit" }] },
+    { "caption": "Integration: DB, API, real servis birgalikda.", "do": [{ "type": "set", "actor": "piramida", "value": "integration" }] },
+    { "caption": "E2E: brauzer, to'liq yo'l — sekin, nozik.", "do": [{ "type": "set", "actor": "piramida", "value": "e2e" }] },
+    { "caption": "Coverage 90%+ demak hamma yo'l testlangan emas.", "do": [{ "type": "show", "actor": "strategiya" }] },
+    { "caption": "Critical yo'llar: auth, to'lov, ma'lumot o'chirish.", "do": [{ "type": "set", "actor": "strategiya", "value": "critical" }] },
+    { "caption": "AI ilovada: input, output va xavfsizlik testlash.", "do": [{ "type": "keep", "actor": "piramida" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Coverage 95% bo'lsa xato bo'lmaydi deyish mumkinmi?" }
+  ]
+}

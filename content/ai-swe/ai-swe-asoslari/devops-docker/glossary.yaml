@@ -1,0 +1,21 @@
+terms:
+  - slug: infrastructure-as-code
+    locale: uz
+    term: IaC
+    kid_definition: Server va infratuzilmani kod orqali boshqarish.
+    formal_definition: Infrastructure as Code — server, tarmoq va boshqa infratuzilmani qo'lda emas, kod orqali ta'riflab versiyalaydigan yondashuv.
+  - slug: observability
+    locale: uz
+    term: Observability
+    kid_definition: Tizimni uning chiqishi asosida ichki holatini tushunish qobiliyati.
+    formal_definition: Logs, metrics va traces uchurchligi orqali tizimning ichki holatini tashqi kuzatuvlar asosida tushunish va diagnostika qilish qobiliyati.
+  - slug: sre
+    locale: uz
+    term: SRE
+    kid_definition: Tizim ishonchliligini ta'minlovchi muhandislar.
+    formal_definition: Site Reliability Engineering — operatsion muammolarni dasturiy vositalar orqali hal qiladigan, tizim ishonchliligini boshqaradigan muhandislik yo'nalishi.
+  - slug: slo
+    locale: uz
+    term: SLO
+    kid_definition: Xizmat darajasining maqsad ko'rsatkichi.
+    formal_definition: Service Level Objective — tizim sifatini (uptime, latency va b.) belgilaydigan maqsad ko'rsatkich; SLI bilan o'lchanadi, SLA bilan rasmiylashtiriladi.
