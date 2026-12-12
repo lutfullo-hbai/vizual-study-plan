@@ -1,0 +1,19 @@
+{
+  "id": "llm-nlp-scene",
+  "actors": [
+    { "id": "vazifalar", "type": "tree", "label": "NLP vazifalari" },
+    { "id": "prompt", "type": "code", "label": "Prompt misoli" }
+  ],
+  "steps": [
+    { "caption": "Bitta LLM: tasnif, tarjima, NER, xulosa, savol-javob.", "do": [{ "type": "show", "actor": "vazifalar" }] },
+    { "caption": "Sentiment: prompt → 'ijobiy/salbiy/neytral'.", "do": [{ "type": "show", "actor": "prompt" }] },
+    { "caption": "NER: 'Ali Toshkentda ishlaydi' → {PER: Ali, LOC: Toshkent}.", "do": [{ "type": "set", "actor": "prompt", "value": "ner" }] },
+    { "caption": "Zero-shot: misolsiz ishlaydi, few-shot: 2-3 misol.", "do": [{ "type": "set", "actor": "vazifalar", "value": "shot" }] },
+    { "caption": "Structural output: JSON formatida qaytarish.", "do": [{ "type": "set", "actor": "prompt", "value": "json" }] },
+    { "caption": "Muammo: hallucination, inconsistency.", "do": [{ "type": "set", "actor": "vazifalar", "value": "muammo" }] },
+    { "caption": "Evalyatsiya: accuracy, F1, rouge score.", "do": [{ "type": "keep", "actor": "vazifalar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "LLM NER da hamma nomlarni to'g'ri aniqlaydi deb ishonsa bo'ladimi?" }
+  ]
+}

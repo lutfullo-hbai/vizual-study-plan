@@ -1,0 +1,21 @@
+terms:
+  - slug: classification
+    locale: uz
+    term: Classification
+    kid_definition: Matnni belgilangan toifalarga ajratish.
+    formal_definition: NLP'da matn yoki hujjatni oldindan belgilangan kategoriyalarga (ijobiy/salbiy, spam/xam va b.) ajratish vazifasi.
+  - slug: ner
+    locale: uz
+    term: NER
+    kid_definition: Matnda shaxs, joy, tashkilot nomlarini ajratish.
+    formal_definition: Named Entity Recognition — matndan shaxslar, joylar, tashkilotlar, sanalar va boshqa nomlangan vositalarni aniqlash vazifasi.
+  - slug: zero-shot
+    locale: uz
+    term: Zero-shot
+    kid_definition: Misolsiz, faqat tavsif asosida vazifani bajarish.
+    formal_definition: Model trening yoki misol ko'rsatmasdan, faqat vazifa tavsifi asosida yangi topshiriqni bajarishga urinishi.
+  - slug: few-shot
+    locale: uz
+    term: Few-shot
+    kid_definition: Bir necha misol ko'rsatib vazifani bajarish.
+    formal_definition: Model'ga 2-5 ta namuna misol ko'rsatilib, o'sha misollar asosida yangi topshiriqni bajarish usuli.

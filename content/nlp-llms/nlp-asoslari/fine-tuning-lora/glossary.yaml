@@ -1,0 +1,25 @@
+terms:
+- slug: fine-tuning
+  locale: uz
+  term: Fine-tuning
+  kid_definition: Tayyor modelni o'z vazifangizga moslashtirish.
+  formal_definition: Avval katta ma'lumotda o'rgatilgan pretrained modelni yangi, maxsus vazifa ma'lumotlarida
+    qayta o'qitish.
+- slug: lora
+  locale: uz
+  term: LoRA
+  kid_definition: Model og'irliklarini kam xotira bilan moslash usuli.
+  formal_definition: Low-Rank Adaptation — asosiy modelga kichik, past-rangli adapter matritsalar qo'shib,
+    faqat ularni trening qiladigan parametr-samarali fine-tuning usuli.
+- slug: qlora
+  locale: uz
+  term: QLoRA
+  kid_definition: 4-bit quantization va LoRA birgalikda.
+  formal_definition: Quantized LoRA — asosiy modelni 4-bit miqdorlashtirib, ustiga LoRA adapter qo'shadigan
+    ultra-samarali fine-tuning usuli.
+- slug: sft
+  locale: uz
+  term: SFT
+  kid_definition: Ko'rsatma-javob juftlarida nazoratli fine-tuning.
+  formal_definition: Supervised Fine-Tuning — instruction va ideal response juftlaridan iborat dataset
+    bilan modalni moslash — RLHF dan oldingi bosqich.

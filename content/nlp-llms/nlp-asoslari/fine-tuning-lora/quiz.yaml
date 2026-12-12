@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: LoRA nimani tejaydi?
+    explanation: LoRA GPU xotirasini tejaydi — kichik adapter matritsalar o'rganib, asosiy model og'irliklari o'zgarmaydi.
+    options:
+      - { text: GPU xotirasi, correct: true }
+      - { text: Dataset hajmi }
+      - { text: Training vaqti }
+  - type: true_false
+    prompt: QLoRA LoRA dan ham kam xotira talab qiladi.
+    explanation: QLoRA 4-bit quantization va LoRA'ni birlashtiradi — oddiy LoRA'dan ham kam GPU xotirada moslash imkonini beradi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Ko'rsatma-javob juftlarida fine-tuning turi?
+    explanation: SFT (Supervised Fine-Tuning) instruction-response juftlar bilan nazoratli moslash.
+    answer: SFT
