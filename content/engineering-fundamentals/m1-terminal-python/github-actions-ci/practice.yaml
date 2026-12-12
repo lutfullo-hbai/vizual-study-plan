@@ -1,0 +1,7 @@
+tests:
+  - name: pytest bor
+    code: "assert has_pytest_step(\"steps:\\n  - run: pytest\\n\") is True"
+  - name: pytest yo'q
+    code: "assert has_pytest_step(\"steps:\\n  - run: echo hello\\n\") is False"
+  - name: bo'sh
+    code: assert has_pytest_step("") is False

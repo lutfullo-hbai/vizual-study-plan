@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Hash set yechimining vaqt murakkabligi?
+    explanation: Hash set yechimi massivni bir marta aylanib, har elementni O(1) da tekshiradi — jami O(n).
+    options:
+      - { text: O(n), correct: true }
+      - { text: O(n²) }
+      - { text: O(log n) }
+  - type: true_false
+    prompt: Tezroq algoritm har doim kamroq xotira oladi.
+    explanation: Ko'pincha tezlik xotira evaziga keladi (space-time tradeoff).
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Uchlardan yuruvchi ikki ko'rsatkich usuli nomi?
+    explanation: Two pointers (ikki ko'rsatkich) usuli saralangan massivning ikkala uchidan qarab, O(n) da yechadi.
+    answer: two pointers

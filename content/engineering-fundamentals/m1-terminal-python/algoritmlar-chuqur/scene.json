@@ -1,0 +1,19 @@
+{
+  "id": "algo2-scene",
+  "actors": [
+    { "id": "arr", "type": "box", "label": "Massiv" },
+    { "id": "comparison", "type": "table", "label": "Usullar jadvali" }
+  ],
+  "steps": [
+    { "caption": "Brute force: n² juftlikni tekshiradi.", "do": [{ "type": "show", "actor": "arr" }] },
+    { "caption": "1000 element uchun 1 million tekshiruv kerak.", "do": [{ "type": "set", "actor": "arr", "value": "brute" }] },
+    { "caption": "Saralash + ikki ko'rsatkich: uchlardan bir-biriga yuradi.", "do": [{ "type": "set", "actor": "arr", "value": "two-ptr" }] },
+    { "caption": "Hash set: bir o'tish, oldin ko'rilganlar saqlanadi.", "do": [{ "type": "set", "actor": "arr", "value": "hash" }] },
+    { "caption": "Vaqt va xotira: O(n²)/O(1), O(n log n)/O(1), O(n)/O(n).", "do": [{ "type": "show", "actor": "comparison" }] },
+    { "caption": "Hash set eng tez, lekin qo'shimcha xotira oladi.", "do": [{ "type": "set", "actor": "comparison", "value": "highlight" }] },
+    { "caption": "Har doim tradeoff bor — moslik qarorga bog'liq.", "do": [{ "type": "keep", "actor": "comparison" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Hash set yechimi qo'shimcha xotira ishlatadimi?" }
+  ]
+}
