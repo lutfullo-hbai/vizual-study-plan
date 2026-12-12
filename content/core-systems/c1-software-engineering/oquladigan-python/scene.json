@@ -1,0 +1,19 @@
+{
+  "id": "readable-scene",
+  "actors": [
+    { "id": "code", "type": "code", "label": "Kod misoli" },
+    { "id": "refactored", "type": "code", "label": "Yaxshilangan kod" }
+  ],
+  "steps": [
+    { "caption": "def f(x, y, z) — nom hech nima anglatmaydi.", "do": [{ "type": "show", "actor": "code" }] },
+    { "caption": "f o'zgartiriladi: filter_valid_images.", "do": [{ "type": "show", "actor": "refactored" }] },
+    { "caption": "Uzun funksiya 3 kichik funksiyaga bo'linadi.", "do": [{ "type": "set", "actor": "refactored", "value": "split" }] },
+    { "caption": "Global o'zgaruvchi 'yashirin sim' — parametrga aylantiriladi.", "do": [{ "type": "set", "actor": "code", "value": "global" }] },
+    { "caption": "Holat bo'lmasa klass kerak emas — funksiya yetadi.", "do": [{ "type": "set", "actor": "refactored", "value": "func" }] },
+    { "caption": "Docstring 'nima uchun shunday' degan savolga javob beradi.", "do": [{ "type": "set", "actor": "refactored", "value": "docstring" }] },
+    { "caption": "Nom, bitta mas'uliyat, aniq kirish va chiqish — asosiy qoidalar.", "do": [{ "type": "keep", "actor": "refactored" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Klass kerakmi yoki funksiya yetadimi holat bo'lmasa?" }
+  ]
+}

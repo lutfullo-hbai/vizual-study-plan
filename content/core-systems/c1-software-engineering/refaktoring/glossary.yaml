@@ -1,0 +1,16 @@
+terms:
+  - slug: refaktoring
+    locale: uz
+    term: Refaktoring
+    kid_definition: Kodni ishlashini o'zgartirmasdan, tuzilmasini yaxshilash.
+    formal_definition: Tashqi xulqni o'zgartirmagan holda kodning ichki tuzilmasini yaxshilash jarayoni.
+  - slug: pure-function
+    locale: uz
+    term: Pure function
+    kid_definition: "Bir xil kirish uchun har doim bir xil natija, yon ta'sirsiz funksiya."
+    formal_definition: Chiqishi faqat kirishga bog'liq va yon ta'siri (global holat, I/O) bo'lmagan funksiya.
+  - slug: entry-point
+    locale: uz
+    term: Entry point
+    kid_definition: Dastur ishga tushganda birinchi bajariluvchi joy.
+    formal_definition: Dastur yoki modul bajarilishi boshlanadigan funktsiya yoki kod nuqtasi (odatda if __name__ == "__main__").

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Izoh asosan nimani tushuntirishi kerak?
+    explanation: Izoh 'nima uchun shunday qilingani'ni tushuntiradi — kodni o'zi 'nimani' qilishini ko'rsatadi.
+    options:
+      - { text: Nima uchun shunday qilingani, correct: true }
+      - { text: Har bir qatorni }
+      - { text: Muallif ismini }
+  - type: true_false
+    prompt: "__init__ obyekt holatini o'rnatadi."
+    explanation: "__init__ klass konstruktori bo'lib, obyekt yaratilganda instance atributlarini o'rnatadi."
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Funksiya qanday ishlatilishini tavsiflovchi matn?
+    explanation: Docstring funksiya, klass yoki modul hujjatini birinchi satrda saqlaydi.
+    answer: docstring

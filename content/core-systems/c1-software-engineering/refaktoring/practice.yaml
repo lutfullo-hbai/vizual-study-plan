@@ -1,0 +1,7 @@
+tests:
+  - name: sum_rows ishlaydi
+    code: assert sum_rows([1, 2, 3]) == 6
+  - name: bo'sh ro'yxat
+    code: assert sum_rows([]) == 0
+  - name: manfiy sonlar
+    code: assert sum_rows([-1, 1]) == 0

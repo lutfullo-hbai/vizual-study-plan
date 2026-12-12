@@ -1,0 +1,19 @@
+terms:
+- slug: fixture
+  locale: uz
+  term: Fixture
+  kid_definition: Testlar uchun avvaldan tayyorlanadigan ma'lumot yoki ob'ekt.
+  formal_definition: pytest'da test funksiyasiga parametr sifatida uzatiladigan —
+    test uchun zarur muhit yoki ob'ektni tayyorlaydigan funksiya.
+- slug: regression-test
+  locale: uz
+  term: Regression test
+  kid_definition: Avval topilgan xatoni qayta kelmasligi uchun qoldirilgan test.
+  formal_definition: Ilgari tuzatilgan xato qaytmasligi uchun qoladigan test; yangi
+    o'zgarish eski xatoni qaytarmaslini tekshiradi.
+- slug: unit-test
+  locale: uz
+  term: Unit test
+  kid_definition: Bitta funksiya yoki modulni tekshiradigan test.
+  formal_definition: Kodning bitta birligi — funksiya, metod yoki modul — to'g'ri
+    ishlashini alohida tekshiradigan avtomatik test.
