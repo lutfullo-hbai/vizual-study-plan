@@ -1,0 +1,16 @@
+terms:
+  - slug: median
+    locale: uz
+    term: Median
+    kid_definition: Tartiblangan qatorning o'rta elementi.
+    formal_definition: Tartiblangan ma'lumotlar qatorini ikki teng qismga bo'ladigan qiymat.
+  - slug: ishonch-oraligi
+    locale: uz
+    term: Ishonch oraligi
+    kid_definition: Haqiqiy qiymat ehtimoliy yotadigan oraliq.
+    formal_definition: Belgilangan ehtimollik (odatda 95%) bilan populyatsiya parametrini o'z ichiga oladigan oraliq.
+  - slug: p-qiymat
+    locale: uz
+    term: P-qiymat
+    kid_definition: Nol gipoteza to'g'ri bo'lganida bu natijani ko'rish ehtimoli.
+    formal_definition: Nol gipoteza to'g'ri deb faraz qilinganda kuzatilgan yoki undan ekstremal natijani olish ehtimoli.

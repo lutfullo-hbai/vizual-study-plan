@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: (2×3) va (3×5) matritsalar ko'paytmasining shakli?
+    explanation: (m×n)·(n×p) = (m×p), demak (2×3)·(3×5) = (2×5).
+    options:
+      - { text: 2×5, correct: true }
+      - { text: 3×3 }
+      - { text: 2×3 }
+  - type: true_false
+    prompt: Cosine similarity 1 bo'lsa, vektorlar bir yo'nalishda.
+    explanation: Cosine similarity 1 bo'lsa burchak 0 gradus, ya'ni vektorlar bir xil yo'nalishda.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: "Ma'lumotni eng katta dispersiya o'qlariga siquvchi usul?"
+    explanation: PCA (Principal Component Analysis) ma'lumotni eng ko'p ma'lumot saqlovchi o'qlarga proyeksiyalaydi.
+    answer: PCA

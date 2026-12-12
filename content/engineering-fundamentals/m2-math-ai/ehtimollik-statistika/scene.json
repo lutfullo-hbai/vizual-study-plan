@@ -1,0 +1,19 @@
+{
+  "id": "stat-scene",
+  "actors": [
+    { "id": "histogram", "type": "graph", "label": "Histogram" },
+    { "id": "dist", "type": "graph", "label": "Sampling taqsimoti" }
+  ],
+  "steps": [
+    { "caption": "30 o'quvchi baholarining histogrammasi ko'rsatiladi.", "do": [{ "type": "show", "actor": "histogram" }] },
+    { "caption": "O'rtacha, median va yoyilish belgilanadi.", "do": [{ "type": "set", "actor": "histogram", "value": "markers" }] },
+    { "caption": "Tanga 10 marta tashlanadi — nisbat 0.5 dan farq qiladi.", "do": [{ "type": "set", "actor": "histogram", "value": "coin10" }] },
+    { "caption": "1000 marta tashlansa, nisbat 0.5 ga yaqinlashadi.", "do": [{ "type": "set", "actor": "histogram", "value": "coin1000" }] },
+    { "caption": "Ko'p namunalar o'rtachasi qo'ng'iroq shaklini hosil qiladi.", "do": [{ "type": "show", "actor": "dist" }] },
+    { "caption": "P-qiymat taqsimot dumidagi maydon sifatida ko'rsatiladi.", "do": [{ "type": "set", "actor": "dist", "value": "pvalue" }] },
+    { "caption": "Muhim: p kichik degani effekt katta degani emas.", "do": [{ "type": "keep", "actor": "dist" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Namuna 4 barobar katta bo'lsa CI qanday o'zgaradi?" }
+  ]
+}
