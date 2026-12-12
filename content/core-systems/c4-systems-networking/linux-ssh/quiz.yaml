@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: '"Connection refused" odatda nimani bildiradi?'
+    explanation: Connection refused portni hech qanday jarayon tinglamayotganini bildiradi; timeout esa firewall yoki tarmoq muammosini.
+    options:
+      - { text: Portni hech kim tinglamayapti, correct: true }
+      - { text: DNS topilmadi }
+      - { text: Disk to'lgan }
+  - type: true_false
+    prompt: Private SSH kalitni serverga yuklash kerak.
+    explanation: Public kalitni serverga, private kalitni esa faqat o'zingizda saqlaysiz — aksincha qilinmaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Ishlayotgan jarayonlarni ko'rsatuvchi buyruq?
+    explanation: ps buyrug'i (process status) ishlayotgan jarayonlar ro'yxatini ko'rsatadi.
+    answer: ps

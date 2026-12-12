@@ -1,0 +1,21 @@
+terms:
+  - slug: ip-manzil
+    locale: uz
+    term: IP manzil
+    kid_definition: Tarmoqdagi qurilmaning raqamli manzili.
+    formal_definition: "Internet Protocol manzili — tarmoqdagi qurilmani identifikatsiya qiladigan raqamli belgi (IPv4: 32 bit, IPv6: 128 bit)."
+  - slug: cidr
+    locale: uz
+    term: CIDR
+    kid_definition: IP manzillar blokini qisqa yozish usuli.
+    formal_definition: Classless Inter-Domain Routing — IP manzil va tarmoq maskasini prefix uzunligi bilan (masalan 192.168.1.0/24) ifodalash usuli.
+  - slug: port
+    locale: uz
+    term: Port
+    kid_definition: Tarmoq xizmatining eshik raqami.
+    formal_definition: 0-65535 oralig'idagi raqam bo'lib, bir xost'dagi turli ilovalar orasida tarmoq trafigini ajratish uchun ishlatiladi.
+  - slug: nat
+    locale: uz
+    term: NAT
+    kid_definition: Private manzilni public manzilga almashtirish.
+    formal_definition: Network Address Translation — private tarmoq manzillarini tashqi public manzilga tarjima qiladigan router funksiyasi.

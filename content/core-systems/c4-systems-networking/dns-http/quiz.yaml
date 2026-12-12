@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Nomni IP manzilga kim aylantiradi?
+    explanation: DNS (Domain Name System) domen nomini IP manzilga tarjima qiladi.
+    options:
+      - { text: DNS, correct: true }
+      - { text: HTTP }
+      - { text: TLS }
+  - type: true_false
+    prompt: 5xx kodi server xatosini bildiradi.
+    explanation: 5xx status kodlari server tomonidagi xatolarni bildiradi; 4xx mijoz xatolarini bildiradi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Bitta borib kelish vaqtining qisqartmasi?
+    explanation: RTT (Round-Trip Time) paket yuborilgandan javob kelib yetguncha o'tgan vaqt.
+    answer: RTT
