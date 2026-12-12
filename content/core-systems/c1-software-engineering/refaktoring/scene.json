@@ -1,0 +1,19 @@
+{
+  "id": "refactor-scene",
+  "actors": [
+    { "id": "before", "type": "code", "label": "Oldin" },
+    { "id": "after", "type": "tree", "label": "Keyin" }
+  ],
+  "steps": [
+    { "caption": "300 qatorli hujayraning hamma kodi aralashtirilgan.", "do": [{ "type": "show", "actor": "before" }] },
+    { "caption": "I/O (fayl o'qish) va hisoblash rang bilan ajratiladi.", "do": [{ "type": "set", "actor": "before", "value": "split-io" }] },
+    { "caption": "Toza funksiya chiqarib olinadi — endi uni testlash oson.", "do": [{ "type": "show", "actor": "after" }] },
+    { "caption": "Papka tuzilmasi: src/, tests/, entry point.", "do": [{ "type": "set", "actor": "after", "value": "structure" }] },
+    { "caption": "Har qadamdan keyin testlar ishga tushiriladi (yashil chiziq saqlanadi).", "do": [{ "type": "set", "actor": "after", "value": "green" }] },
+    { "caption": "Testlar o'zgarmadi — xulq bir xil qoldi.", "do": [{ "type": "set", "actor": "before", "value": "tests-same" }] },
+    { "caption": "Refaktor yangi feature qo'shish emas.", "do": [{ "type": "keep", "actor": "after" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Refaktordan keyin testlar o'zgarishi kerakmi?" }
+  ]
+}

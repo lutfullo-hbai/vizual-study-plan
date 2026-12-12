@@ -1,0 +1,7 @@
+tests:
+  - name: hamma bor
+    code: assert readme_missing("## setup\n## run\n## test\n") == []
+  - name: test yetishmaydi
+    code: assert "test" in readme_missing("## setup\n## run\n")
+  - name: hammasi yetishmaydi
+    code: assert len(readme_missing("")) == 3

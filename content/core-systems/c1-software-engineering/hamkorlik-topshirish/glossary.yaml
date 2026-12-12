@@ -1,0 +1,16 @@
+terms:
+  - slug: code-review
+    locale: uz
+    term: Code review
+    kid_definition: Boshqa odamning kodni ko'rib, fikr bildirishni.
+    formal_definition: Merge qilishdan oldin boshqa dasturchilarning kodni ko'rib chiqishi, xatolarni topishi va yaxshilash taklif qilishi.
+  - slug: acceptance-criteria
+    locale: uz
+    term: Acceptance criteria
+    kid_definition: Vazifaning tayyor deb hisoblanishi uchun bajarilishi kerak bo'lgan shartlar.
+    formal_definition: Foydalanuvchi hikoyasi yoki feature'ning qabul qilinishi uchun qondirilishi kerak bo'lgan aniq, o'lchov mumkin shartlar.
+  - slug: readme
+    locale: uz
+    term: README
+    kid_definition: Loyihani qanday ishlatish haqida yo'riqnoma fayli.
+    formal_definition: Loyiha haqida asosiy ma'lumot, o'rnatish, ishga tushirish va hissa qo'shish yo'riqnomalarini o'z ichiga olgan hujjat.

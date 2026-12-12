@@ -1,0 +1,19 @@
+{
+  "id": "pytest-scene",
+  "actors": [
+    { "id": "pyramid", "type": "tree", "label": "Test piramidasi" },
+    { "id": "terminal", "type": "code", "label": "pytest natija" }
+  ],
+  "steps": [
+    { "caption": "Unit test: bitta funksiya yashil belgisi bilan o'tadi.", "do": [{ "type": "show", "actor": "pyramid" }] },
+    { "caption": "Integration test: bir nechta qism zanjiri tekshiriladi.", "do": [{ "type": "set", "actor": "pyramid", "value": "integration" }] },
+    { "caption": "Kirishlar: normal, chegara va noto'g'ri.", "do": [{ "type": "show", "actor": "terminal" }] },
+    { "caption": "pytest.raises bilan kutilgan xato tekshiriladi.", "do": [{ "type": "set", "actor": "terminal", "value": "raises" }] },
+    { "caption": "Fixture umumiy tayyorgarlikni qayta ishlatadi.", "do": [{ "type": "set", "actor": "terminal", "value": "fixture" }] },
+    { "caption": "parametrize bitta testni 5 ta kirish bilan ishlatadi.", "do": [{ "type": "set", "actor": "terminal", "value": "parametrize" }] },
+    { "caption": "Bug topildi → qizil test → tuzatish → regression test qoladi.", "do": [{ "type": "keep", "actor": "terminal" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Bo'sh fayl berilsa parse funksiyasi nima ko'rsatadi?" }
+  ]
+}

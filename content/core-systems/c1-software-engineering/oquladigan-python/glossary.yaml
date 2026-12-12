@@ -1,0 +1,16 @@
+terms:
+  - slug: docstring
+    locale: uz
+    term: Docstring
+    kid_definition: Funksiya qanday ishlashini tushuntiruvchi matn.
+    formal_definition: Funksiya, klass yoki modul tanasining birinchi satridagi hujjatlashtirish satri (triple-quoted string).
+  - slug: side-effect
+    locale: uz
+    term: Side-effect
+    kid_definition: Funksiyaning qaytarish qiymatidan tashqari ta'siri.
+    formal_definition: Funksiyaning chiqish qiymatidan tashqari global holat, fayl yoki tashqi tizimga ta'siri.
+  - slug: instance-method
+    locale: uz
+    term: Instance method
+    kid_definition: Obyekt holatini ishlatadigan klass funksiyasi.
+    formal_definition: Birinchi parametri self bo'lgan va ob'ekt instanceiga tegishli ma'lumotlar bilan ishlovchi klass metodi.
