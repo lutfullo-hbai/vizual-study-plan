@@ -1,0 +1,19 @@
+{
+  "id": "ml-scene",
+  "actors": [
+    { "id": "matrix", "type": "table", "label": "Confusion matrix" },
+    { "id": "splits", "type": "diagram", "label": "Train/val/test" }
+  ],
+  "steps": [
+    { "caption": "Baseline: doim ko'pchilik sinf desa ham 95% beradi.", "do": [{ "type": "show", "actor": "matrix" }] },
+    { "caption": "Train, val, test bo'linishi — test qulflangan quti.", "do": [{ "type": "show", "actor": "splits" }] },
+    { "caption": "Confusion matrix: TP, FP, FN, TN kataklari.", "do": [{ "type": "set", "actor": "matrix", "value": "cm" }] },
+    { "caption": "Precision: ha deganlardan nechta to'g'ri.", "do": [{ "type": "set", "actor": "matrix", "value": "precision" }] },
+    { "caption": "Recall: haqiqiy ha lardan nechta topildi.", "do": [{ "type": "set", "actor": "matrix", "value": "recall" }] },
+    { "caption": "Leakage: test ma'lumoti preprocessing ga sizib o'tadi.", "do": [{ "type": "set", "actor": "splits", "value": "leakage" }] },
+    { "caption": "Overfit va underfit egri chiziqlari ko'rsatiladi.", "do": [{ "type": "keep", "actor": "matrix" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Kasallik testida precision yoki recall muhimroq?" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dl-scene",
+  "actors": [
+    { "id": "vodiy", "type": "graph", "label": "Loss vodiysi" },
+    { "id": "curves", "type": "graph", "label": "Train/val loss" }
+  ],
+  "steps": [
+    { "caption": "Forward: kirish → qatlamlar → bashorat.", "do": [{ "type": "show", "actor": "vodiy" }] },
+    { "caption": "Loss: bashorat va haqiqat orasidagi masofa.", "do": [{ "type": "set", "actor": "vodiy", "value": "loss" }] },
+    { "caption": "Gradient descent: shar vodiysidan pastga dumalaydi.", "do": [{ "type": "set", "actor": "vodiy", "value": "descent" }] },
+    { "caption": "Learning rate katta bo'lsa, shar sakrab ketadi.", "do": [{ "type": "set", "actor": "vodiy", "value": "lr-large" }] },
+    { "caption": "Train va val loss egri chiziqlari ko'rsatiladi.", "do": [{ "type": "show", "actor": "curves" }] },
+    { "caption": "Ajralish = overfit: model faqat o'qitish ma'lumotini yodlaydi.", "do": [{ "type": "set", "actor": "curves", "value": "overfit" }] },
+    { "caption": "Training, inference va fine-tuning farqi jadvali.", "do": [{ "type": "keep", "actor": "curves" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Learning rate juda katta bo'lsa loss nima bo'ladi?" }
+  ]
+}

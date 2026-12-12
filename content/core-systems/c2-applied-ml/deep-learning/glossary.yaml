@@ -1,0 +1,25 @@
+terms:
+- slug: gradient-descent
+  locale: uz
+  term: Gradient descent
+  kid_definition: Loss funksiyasini kamaytirish uchun og'irliklarni asta-sekin yangilash.
+  formal_definition: Loss funksiyasining gradientiga qarama-qarshi yo'nalishda kichik
+    qadamlar tashlash orqali minimal qiymat izlaydigan optimallashtirish algoritmi.
+- slug: fine-tuning
+  locale: uz
+  term: Fine-tuning
+  kid_definition: Tayyor modelni o'z vazifangizga moslashtirish.
+  formal_definition: Avval katta ma'lumotda o'rgatilgan pretrained modelni yangi,
+    maxsus vazifa ma'lumotlarida qayta o'qitish.
+- slug: loss
+  locale: uz
+  term: Loss
+  kid_definition: Bashorat xatosini son bilan o'lchaydigan kattalik.
+  formal_definition: Model bashorati bilan haqiqiy qiymat orasidagi tafovutni o'lchaydigan
+    funksiya; o'qitish jarayonida bu qiymat kamaytiriladi.
+- slug: inference
+  locale: uz
+  term: Inference
+  kid_definition: O'rgatilgan modeldan yangi ma'lumot uchun javob olish.
+  formal_definition: O'rgatilgan modeldan foydalanib, yangi kirish ma'lumoti uchun bashorat
+    chiqarish jarayoni.
