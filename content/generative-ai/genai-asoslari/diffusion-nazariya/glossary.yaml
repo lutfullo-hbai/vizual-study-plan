@@ -1,0 +1,21 @@
+terms:
+  - slug: diffusion
+    locale: uz
+    term: Diffusion
+    kid_definition: Rasmga shovqin qo'shib va undan qaytishni o'rganadigan generativ jarayon.
+    formal_definition: Ma'lumotga asta-sekin Gaussian shovqin qo'shuvchi (forward) va uni olib tashlovchi (reverse) markov zanjiri — generatsiyada reverse jarayoni ishlatiladi.
+  - slug: noise
+    locale: uz
+    term: Noise
+    kid_definition: Tasvirga qo'shilgan tasodifiy piksel o'zgarishlar.
+    formal_definition: Diffusion jarayonida tasvirga qo'shiladigan Gaussian shovqin — T qadamda rasm toza Gaussian taqsimotiga aylanadi.
+  - slug: denoising
+    locale: uz
+    term: Denoising
+    kid_definition: Shovqinli tasvirdan toza tasvir tiklash.
+    formal_definition: Diffusion reverse jarayonida har qadamda shovqinni olib tashlash — model oldingi qadam shovqinini bashorat qiladi.
+  - slug: unet
+    locale: uz
+    term: U-Net
+    kid_definition: Encoder-decoder skip connection'lar bilan shovqin bashoratlovchi tarmoq.
+    formal_definition: Diffusion modellarida har qadamdagi shovqin miqdorini bashorat qiluvchi, encoder-decoder arxitekturasiga skip connection'lar qo'shilgan neyron tarmoq.

@@ -1,0 +1,19 @@
+{
+  "id": "diffusion-scene",
+  "actors": [
+    { "id": "forward", "type": "arrow", "label": "Forward jarayon" },
+    { "id": "reverse", "type": "arrow", "label": "Reverse jarayon" }
+  ],
+  "steps": [
+    { "caption": "Forward: T qadam — rasm asta-sekin shovqinga aylanadi.", "do": [{ "type": "show", "actor": "forward" }] },
+    { "caption": "T=1000 qadam — toza Gaussian shovqin.", "do": [{ "type": "set", "actor": "forward", "value": "t1000" }] },
+    { "caption": "Reverse: shovqindan asta-sekin rasmni tiklash.", "do": [{ "type": "show", "actor": "reverse" }] },
+    { "caption": "U-Net: har qadamda shovqin miqdorini bashorat qiladi.", "do": [{ "type": "set", "actor": "reverse", "value": "unet" }] },
+    { "caption": "Generatsiya: sof shovqindan boshlab, 50-1000 qadam.", "do": [{ "type": "set", "actor": "reverse", "value": "generate" }] },
+    { "caption": "Conditioning: matn → embedding → U-Net'ga kiradi.", "do": [{ "type": "set", "actor": "reverse", "value": "cond" }] },
+    { "caption": "GAN'dan yuqori sifat; tezroq VAE.", "do": [{ "type": "keep", "actor": "forward" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Ko'proq denoising qadami sifatni oshiradimi?" }
+  ]
+}

@@ -1,0 +1,21 @@
+terms:
+  - slug: stable-diffusion
+    locale: uz
+    term: Stable Diffusion
+    kid_definition: Ochiq manba matn-rasm generatsiya modeli.
+    formal_definition: Stability AI tomonidan chiqarilgan latent diffusion modeli — matn yoki rasm asosida yuqori sifatli rasm generatsiya qiladi, og'irliklari ochiq manbada.
+  - slug: cfg
+    locale: uz
+    term: CFG
+    kid_definition: Matn yo'naltirishining kuchini boshqaruvchi parametr.
+    formal_definition: Classifier-Free Guidance — shartli va shartsiz denoising bashoratlarini birlashtirib, matn conditioning kuchini boshqaradigan sampling texnikasi.
+  - slug: lora-diff
+    locale: uz
+    term: LoRA (diffusion)
+    kid_definition: Diffusion modelni yangi uslubga moslash uchun kichik adapter.
+    formal_definition: Stable Diffusion kabi diffusion modellariga LoRA adapter qo'shib, yangi rassomlik uslubi yoki ob'ektlarni kichik dataset bilan o'rgatish.
+  - slug: ip-adapter
+    locale: uz
+    term: IP-Adapter
+    kid_definition: Namuna rasm asosida stili boshqarish vositasi.
+    formal_definition: Image Prompt Adapter — namuna rasmdagi vizual xususiyatlarni diffusion modeli generatsiyasiga kiritib, stili boshqarish imkonini beruvchi modul.

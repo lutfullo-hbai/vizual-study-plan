@@ -1,0 +1,19 @@
+{
+  "id": "audio-scene",
+  "actors": [
+    { "id": "wave", "type": "graph", "label": "To'lqin shakli" },
+    { "id": "spec", "type": "diagram", "label": "Spektrogramma" }
+  ],
+  "steps": [
+    { "caption": "Ovoz — havo bosimi o'zgarishi, Hz'da o'lchanadi.", "do": [{ "type": "show", "actor": "wave" }] },
+    { "caption": "Sample rate 16kHz: sekundda 16 000 namuna.", "do": [{ "type": "set", "actor": "wave", "value": "rate" }] },
+    { "caption": "FFT: vaqt makonidan chastota makoniga o'tish.", "do": [{ "type": "show", "actor": "spec" }] },
+    { "caption": "Spektrogramma: vaqt × chastota × intensivlik.", "do": [{ "type": "set", "actor": "spec", "value": "spec" }] },
+    { "caption": "Mel: past chastotalar ko'proq ajratilgan — inson tashish.", "do": [{ "type": "set", "actor": "spec", "value": "mel" }] },
+    { "caption": "MFCC: audio klassifikatsiya uchun klassik xususiyat.", "do": [{ "type": "set", "actor": "spec", "value": "mfcc" }] },
+    { "caption": "Rasm ~ spektrogramma: CNN audio uchun ham ishlaydi.", "do": [{ "type": "keep", "actor": "spec" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Nima uchun CNN audio uchun ham ishlatilishi mumkin?" }
+  ]
+}

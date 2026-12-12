@@ -1,0 +1,7 @@
+tests:
+  - name: mukammal
+    code: assert wer(["a","b","c"], ["a","b","c"]) == 0.0
+  - name: bir xato
+    code: assert abs(wer(["a","b","c"], ["a","x","c"]) - 1/3) < 1e-9
+  - name: hammasi xato
+    code: assert wer(["a","b"], ["x","y"]) == 1.0

@@ -1,0 +1,19 @@
+{
+  "id": "modern-diff-scene",
+  "actors": [
+    { "id": "text2img", "type": "arrow", "label": "Text-to-Image oqimi" },
+    { "id": "boshqarish", "type": "table", "label": "Boshqarish usullari" }
+  ],
+  "steps": [
+    { "caption": "Matn → CLIP → embedding → diffusion → rasm.", "do": [{ "type": "show", "actor": "text2img" }] },
+    { "caption": "CFG: matn conditioning kuchini oshirish/kamaytirish.", "do": [{ "type": "set", "actor": "text2img", "value": "cfg" }] },
+    { "caption": "CFG=7: muvozanat; CFG=15: matn ustun; CFG=1: erkin.", "do": [{ "type": "set", "actor": "text2img", "value": "cfg-values" }] },
+    { "caption": "LoRA: Stable Diffusion yangi uslubga 1 GB da moslash.", "do": [{ "type": "show", "actor": "boshqarish" }] },
+    { "caption": "ControlNet: skelet, canny edge asosida kompozitsiya.", "do": [{ "type": "set", "actor": "boshqarish", "value": "controlnet" }] },
+    { "caption": "IP-Adapter: namuna rasm stilini ko'chirish.", "do": [{ "type": "set", "actor": "boshqarish", "value": "ip" }] },
+    { "caption": "SDXL, SD3, Flux — avlodlar sifat va tezlikni oshirdi.", "do": [{ "type": "keep", "actor": "text2img" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "CFG 15 da rasm nima muammo chiqishi mumkin?" }
+  ]
+}
