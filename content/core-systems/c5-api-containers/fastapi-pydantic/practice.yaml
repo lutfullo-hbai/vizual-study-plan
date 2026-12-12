@@ -1,0 +1,7 @@
+tests:
+  - name: noto'g'ri tur
+    code: "assert validate({\"age\": \"abc\"})[0] == 422"
+  - name: to'g'ri
+    code: "assert validate({\"age\": 5})[0] == 200"
+  - name: manfiy yosh
+    code: "assert validate({\"age\": -1})[0] == 422"

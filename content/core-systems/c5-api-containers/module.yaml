@@ -1,0 +1,14 @@
+slug: c5-api-containers
+title: API, konteynerlar va deploy
+summary: FastAPI, Docker va CI/CD — modelni ishlab chiqarishga chiqarish.
+order: 4
+estimatedMinutes: 80
+level: intermediate
+status: published
+translations:
+  - locale: ru
+    title: API, контейнеры и деплой
+    summary: FastAPI, Docker и CI/CD — вывод модели в production.
+  - locale: en
+    title: APIs, Containers, and Deployment
+    summary: FastAPI, Docker, and CI/CD — getting your model into production.

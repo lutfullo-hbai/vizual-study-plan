@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Multi-stage build nimani ta'minlaydi?
+    explanation: Multi-stage build'da build vositalari (compiler, dev deps) yakuniy image'ga tushmaydi — image kichikroq va xavfsizroq bo'ladi.
+    options:
+      - { text: Kichik va xavfsiz image, correct: true }
+      - { text: Tezroq build }
+      - { text: Ko'proq port ochish }
+  - type: true_false
+    prompt: Container root foydalanuvchi sifatida ishlashi xavfsiz.
+    explanation: Container root sifatida ishlasa, container'dan chiqib host tizimiga zarar yetkazish ehtimoli oshadi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Image yaratish ko'rsatmalari fayli?
+    explanation: Dockerfile image qurish uchun qadamma-qadam ko'rsatmalar to'plami.
+    answer: Dockerfile

@@ -1,0 +1,21 @@
+terms:
+  - slug: container
+    locale: uz
+    term: Container
+    kid_definition: Izolatsiyalangan, bir xil ishlaydigan ilova qutisi.
+    formal_definition: Image asosida yaratilgan, o'z fayl tizimi va jarayonlari bo'lgan izolatsiyalangan muhit.
+  - slug: dockerfile
+    locale: uz
+    term: Dockerfile
+    kid_definition: Docker image qurish uchun ko'rsatmalar fayli.
+    formal_definition: Docker image'ni qadamma-qadam qurish uchun FROM, RUN, COPY, CMD kabi ko'rsatmalardan iborat matn fayli.
+  - slug: layer
+    locale: uz
+    term: Layer
+    kid_definition: Image'ning bir qadam uchun yaratilgan o'zgarmas qatlami.
+    formal_definition: Dockerfile'dagi har bir RUN/COPY/ADD buyruqi yaratadigan o'zgarmas fayl tizimi farqi.
+  - slug: registry
+    locale: uz
+    term: Registry
+    kid_definition: Docker image'larni saqlash va tarqatish joyi.
+    formal_definition: Docker image'larni saqlash, versiyalash va tarqatish uchun ishlatiladigan xizmat (Docker Hub, ECR va boshqalar).

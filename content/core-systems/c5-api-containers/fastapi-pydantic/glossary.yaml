@@ -1,0 +1,21 @@
+terms:
+  - slug: endpoint
+    locale: uz
+    term: Endpoint
+    kid_definition: API'ning ma'lum URL manzili.
+    formal_definition: HTTP so'rovlarni qabul qiladigan va qayta ishlaydigan URL va metod (GET/POST va b.) kombinatsiyasi.
+  - slug: pydantic
+    locale: uz
+    term: Pydantic
+    kid_definition: Python'da ma'lumot validatsiyasi va tiplash kutubxonasi.
+    formal_definition: Python type annotation lar asosida ma'lumot validatsiyasi, serializatsiyasi va hujjatlashtiruvchi kutubxona — FastAPI'da keng ishlatiladi.
+  - slug: docker-image
+    locale: uz
+    term: Docker image
+    kid_definition: Ilova va uning barcha bog'liqliklarini o'z ichiga olgan paket.
+    formal_definition: Container yaratish uchun ishlatiladigan o'zgarmas qatlam to'plami — ilova kodi, runtime va bog'liqliklarni o'z ichiga oladi.
+  - slug: health-check
+    locale: uz
+    term: Health check
+    kid_definition: Servis ishlayotganini tekshiruvchi maxsus endpoint.
+    formal_definition: Servis hayotiy va so'rovlarni qabul qilishga tayyor ekanligini tekshiruvchi HTTP endpoint — load balancer va CI/CD tomonidan ishlatiladi.

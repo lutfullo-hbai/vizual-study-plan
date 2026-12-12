@@ -1,0 +1,19 @@
+{
+  "id": "cicd-scene",
+  "actors": [
+    { "id": "pipeline", "type": "arrow", "label": "CI/CD pipeline" },
+    { "id": "deploy", "type": "diagram", "label": "Deploy strategiyasi" }
+  ],
+  "steps": [
+    { "caption": "Pipeline: lint → test → build image → deploy.", "do": [{ "type": "show", "actor": "pipeline" }] },
+    { "caption": "Bitta artifact dev → staging → prod bo'ylab ko'tariladi.", "do": [{ "type": "set", "actor": "pipeline", "value": "artifact" }] },
+    { "caption": "Compose: api + db + redis bitta faylda.", "do": [{ "type": "set", "actor": "pipeline", "value": "compose" }] },
+    { "caption": "Canary: yangi versiya 5% trafikda sinab ko'riladi.", "do": [{ "type": "show", "actor": "deploy" }] },
+    { "caption": "Xato topilsa canary to'xtatiladi.", "do": [{ "type": "set", "actor": "deploy", "value": "canary-stop" }] },
+    { "caption": "Blue-green: trafik bir zumda yangi muhitga o'tadi.", "do": [{ "type": "set", "actor": "deploy", "value": "blue-green" }] },
+    { "caption": "Build once, deploy many — bir image barcha muhitlarda.", "do": [{ "type": "keep", "actor": "pipeline" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Canary deploy'da xato topilsa nima qilinadi?" }
+  ]
+}
