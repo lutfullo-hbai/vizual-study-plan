@@ -1,0 +1,21 @@
+terms:
+  - slug: agentic-loop
+    locale: uz
+    term: Agentic loop
+    kid_definition: Model rejalaydi, asbob chaqiradi, natijani ko'rib, yana qadam tashlaydi.
+    formal_definition: LLM asosidagi agent uchun kuzatuv-fikrlash-harakat-baholash aylanasi.
+  - slug: harness
+    locale: uz
+    term: Harness
+    kid_definition: Model atrofidagi boshqaruv va himoya qobig'i.
+    formal_definition: Agent vazifalarini bajarishda foydalaniladigan konfiguratsiya, permission, hook va skill to'plami.
+  - slug: hook
+    locale: uz
+    term: Hook
+    kid_definition: Muayyan hodisada avtomatik ishga tushadigan buyruq.
+    formal_definition: Claude Code'da muayyan voqea (fayl tahrirlash, session tugash) sodir bo'lganda avtomatik bajariladigan shell buyrug'i.
+  - slug: skill
+    locale: uz
+    term: Skill
+    kid_definition: Qayta ishlatiladigan yo'riqnomalar paketi.
+    formal_definition: Claude Code'da muayyan vazifalar uchun belgilangan, qayta ishlatiladigan yo'riqnomalar va ko'rsatmalar to'plami.

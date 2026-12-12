@@ -1,0 +1,15 @@
+tests:
+  - name: yigindi 1 ga teng
+    code: |
+      import math
+      result = softmax([1, 2, 3])
+      assert abs(sum(result) - 1) < 1e-9
+  - name: hammasi teng
+    code: |
+      result = softmax([0, 0, 0])
+      assert all(abs(x - 1/3) < 1e-9 for x in result)
+  - name: temperature ta'siri
+    code: |
+      r1 = softmax([1, 3], 0.1)
+      r2 = softmax([1, 3], 2.0)
+      assert r1[1] > r2[1]  # past temperature yanada keskin

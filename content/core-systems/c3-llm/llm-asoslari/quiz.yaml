@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Promptni o'zgartirish modelning nimasini o'zgartiradi?
+    explanation: Prompt faqat model kirishini o'zgartiradi — og'irliklar va tokenizer o'zgartirilmaydi.
+    options:
+      - { text: Faqat kirishni, correct: true }
+      - { text: "Og'irliklarni" }
+      - { text: Tokenizerni }
+  - type: true_false
+    prompt: Ishonch bilan aytilgan javob to'g'riligiga dalil.
+    explanation: LLM ishonch bilan noto'g'ri javob bera oladi (hallucination) — ishonch darajasi to'g'rilikni kafolatlamaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Modelning bir vaqtda ko'ra oladigan token chegarasi?
+    explanation: Context window modelning bir chaqiruvda qayta ishlashi mumkin bo'lgan maksimal token soni.
+    answer: context window
