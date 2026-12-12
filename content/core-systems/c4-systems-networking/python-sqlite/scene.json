@@ -1,0 +1,19 @@
+{
+  "id": "sqlite-scene",
+  "actors": [
+    { "id": "mem", "type": "box", "label": "RAM" },
+    { "id": "disk", "type": "box", "label": "Disk (DB)" }
+  ],
+  "steps": [
+    { "caption": "RAM ma'lumoti restart'dan keyin yo'qoladi.", "do": [{ "type": "show", "actor": "mem" }] },
+    { "caption": "Disk (DB) ma'lumotni doimiy saqlaydi.", "do": [{ "type": "show", "actor": "disk" }] },
+    { "caption": "Parameterized query: ? joyiga qiymat xavfsiz qo'yiladi.", "do": [{ "type": "set", "actor": "disk", "value": "param" }] },
+    { "caption": "String concat: SQL injection ehtimoli.", "do": [{ "type": "set", "actor": "disk", "value": "injection" }] },
+    { "caption": "Transaction: ikki yozuv yoki ikkalasi ham, yoki hech biri.", "do": [{ "type": "set", "actor": "disk", "value": "transaction" }] },
+    { "caption": "Restart → ma'lumot joyida turibdi.", "do": [{ "type": "set", "actor": "disk", "value": "restart" }] },
+    { "caption": "connect → execute(?) → commit — to'g'ri tartib.", "do": [{ "type": "keep", "actor": "disk" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "String concatenation bilan SQL qurish nima muammo?" }
+  ]
+}

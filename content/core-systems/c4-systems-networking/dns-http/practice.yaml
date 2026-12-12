@@ -1,0 +1,7 @@
+tests:
+  - name: asosiy hisob
+    code: assert page_time(20, 30, 2, 10, 20) == 20 + 30*2 + 10 + 20
+  - name: nol handshake
+    code: assert page_time(0, 0, 0, 100, 0) == 100
+  - name: uzoq server
+    code: assert page_time(10, 200, 2, 50, 10) > 400

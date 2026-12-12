@@ -1,0 +1,16 @@
+terms:
+  - slug: transaction
+    locale: uz
+    term: Transaction
+    kid_definition: Yoki hammasi bajariladi, yoki hech narsa.
+    formal_definition: Ma'lumotlar bazasidagi atomik operatsiyalar to'plami — commit bilan yakunlanadi yoki rollback bilan bekor qilinadi.
+  - slug: sql-injection
+    locale: uz
+    term: SQL injection
+    kid_definition: Foydalanuvchi kiritgan matn orqali zararli SQL bajarish.
+    formal_definition: Foydalanuvchi kiritishini SQL so'rov qismiga aylantirish zaifligini ekspluatatsiya qiluvchi hujum.
+  - slug: persistence
+    locale: uz
+    term: Persistence
+    kid_definition: Ma'lumotning dastur o'chirilgandan keyin ham qolishi.
+    formal_definition: Ma'lumotning jarayon to'xtab qaytgandan keyin ham disk yoki boshqa doimiy xotirada saqlanishi xususiyati.

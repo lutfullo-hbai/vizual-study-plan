@@ -1,0 +1,14 @@
+slug: c4-systems-networking
+title: Tizimlar, tarmoq va maʼlumot
+summary: IP, DNS, HTTP, Linux, SSH va SQLite — backend tizimlarini tushunish asoslari.
+order: 3
+estimatedMinutes: 90
+level: intermediate
+status: published
+translations:
+  - locale: ru
+    title: Системы, сеть и данные
+    summary: IP, DNS, HTTP, Linux, SSH и SQLite — основы понимания backend-систем.
+  - locale: en
+    title: Systems, Networking, and Data
+    summary: IP, DNS, HTTP, Linux, SSH, and SQLite — backend system understanding basics.

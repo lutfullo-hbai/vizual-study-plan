@@ -1,0 +1,7 @@
+tests:
+  - name: refused
+    code: assert diagnose("refused") == "port"
+  - name: timeout
+    code: assert diagnose("timeout") == "firewall"
+  - name: nxdomain
+    code: assert diagnose("NXDOMAIN") == "dns"

@@ -1,0 +1,16 @@
+terms:
+  - slug: process
+    locale: uz
+    term: Process
+    kid_definition: Ishga tushirilgan dasturning xotiradagi nusxasi.
+    formal_definition: Operatsion tizim tomonidan boshqariladigan, o'z xotirasi va resurslari bo'lgan ishga tushirilgan dastur nusxasi.
+  - slug: ssh-key
+    locale: uz
+    term: SSH key
+    kid_definition: Parolsiz xavfsiz ulanish uchun kalit juftligi.
+    formal_definition: Public va private juftlikdan iborat asimmetrik kriptografik kalit — public kalit serverda, private kalit foydalanuvchida saqlanadi.
+  - slug: env-var
+    locale: uz
+    term: Env var
+    kid_definition: Jarayonga beriladigan sozlama o'zgaruvchisi.
+    formal_definition: Operatsion tizim muhit o'zgaruvchisi — jarayon ishga tushganda konfiguratsiya qiymatlarini uzatish uchun ishlatiladi.

@@ -1,0 +1,7 @@
+tests:
+  - name: /24
+    code: assert cidr_size(24) == 256
+  - name: /16
+    code: assert cidr_size(16) == 65536
+  - name: /32
+    code: assert cidr_size(32) == 1

@@ -1,0 +1,19 @@
+{
+  "id": "dns-http-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "So'rov yo'li" },
+    { "id": "metrika", "type": "table", "label": "Vaqt metrikasi" }
+  ],
+  "steps": [
+    { "caption": "Metrikalar paneli bo'sh — qayerga vaqt ketayotgani noma'lum.", "do": [{ "type": "show", "actor": "metrika" }] },
+    { "caption": "DNS: nom IP ga aylanadi, +20 ms. TTL bilan keshlanadi.", "do": [{ "type": "set", "actor": "metrika", "value": "dns" }] },
+    { "caption": "TCP + TLS handshake: 2 RTT = +60 ms.", "do": [{ "type": "set", "actor": "metrika", "value": "tcp" }] },
+    { "caption": "GET /products → server → DB → javob; jami 155 ms.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "Status kodlari: 200 yashil, 301 sariq, 404 to'q sariq, 500 qizil.", "do": [{ "type": "set", "actor": "oqim", "value": "status" }] },
+    { "caption": "Foydalanuvchi Sidneyda (RTT 200 ms) bo'lsa jami ~700 ms.", "do": [{ "type": "set", "actor": "metrika", "value": "sydney" }] },
+    { "caption": "155 ms ning 130 ms i tarmoqda ketadi.", "do": [{ "type": "keep", "actor": "metrika" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Foydalanuvchi 200ms RTT da bo'lsa jami qancha bo'ladi?" }
+  ]
+}
