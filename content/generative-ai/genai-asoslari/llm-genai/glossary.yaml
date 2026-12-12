@@ -1,0 +1,21 @@
+terms:
+  - slug: pretraining
+    locale: uz
+    term: Pretraining
+    kid_definition: Katta ma'lumotda umumiy tilni o'rgatish.
+    formal_definition: Trillionlab tokendan iborat katta Internet matn ma'lumotlarida keyingi token bashoratini o'rganadigan initial trening bosqichi.
+  - slug: rlhf
+    locale: uz
+    term: RLHF
+    kid_definition: Inson reytingi orqali modelni yaxshilash.
+    formal_definition: Reinforcement Learning from Human Feedback — inson ko'rsatmalari va reytinglari asosida reward model qurib, LLM'ni kuchaytirilgan o'rganish bilan yaxshilash.
+  - slug: instruct
+    locale: uz
+    term: Instruct tuning
+    kid_definition: Ko'rsatmalarni bajarishga moslash.
+    formal_definition: Ko'rsatma va ideal javob juftlarida fine-tuning qilib, model'ni foydalanuvchi ko'rsatmalariga amal qilishga o'rgatish.
+  - slug: alignment
+    locale: uz
+    term: Alignment
+    kid_definition: Modelni inson qadriyatlari va maqsadlariga moslash.
+    formal_definition: AI tizimini inson mo'ljallagan maqsad va qadriyatlariga muvofiq ishlashini ta'minlash — xavfsizlik, halollik va foydalilikka yo'naltirish.

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Temperature 0 generatsiyada nima qiladi?
+    explanation: Temperature 0 argmax — har vaqt eng yuqori ehtimollikli tokenni tanlaydi, deterministik va takrorlanadigan natija beradi.
+    options:
+      - { text: Deterministik eng yuqori ehtimollik tokenni tanlaydi, correct: true }
+      - { text: Tasodifiy token tanlaydi }
+      - { text: Hamma tokenni bir xil ehtimollikda tanlaydi }
+  - type: true_false
+    prompt: GPT bidirectional attention ishlatadi.
+    explanation: GPT causal (decoder-only) model — faqat oldingi tokenlarga qaraydi; BERT bidirectional — ikkala yo'nalishda.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Avvalgi tokenlar K, V ni kesh qilish usuli?
+    explanation: KV cache oldingi tokenlarga tegishli key va value hisoblarini saqlaydi — har yangi token uchun qayta hisoblash kerak emas.
+    answer: KV cache

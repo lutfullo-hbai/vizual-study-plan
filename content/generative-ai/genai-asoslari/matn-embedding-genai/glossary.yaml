@@ -1,0 +1,21 @@
+terms:
+  - slug: latent
+    locale: uz
+    term: Latent space
+    kid_definition: Encoder tomonidan yaratilgan yashirin vektorlar makoni.
+    formal_definition: Ma'lumotlarni qisqartirilgan, kompakt vektorli ko'rinishda ifodalanuvchi past o'lchamli makon — generativ modellar bu makondan yangi namunalar yaratadi.
+  - slug: generation
+    locale: uz
+    term: Generation
+    kid_definition: Model tomonidan yangi ma'lumot yaratish.
+    formal_definition: Trening paytida ko'rgan namunalar asosida yangi, oldin mavjud bo'lmagan matn, rasm yoki boshqa ma'lumot yaratish.
+  - slug: context-window
+    locale: uz
+    term: Context window
+    kid_definition: LLM bir vaqtda ko'ra oladigan maksimal token soni.
+    formal_definition: Transformer asosidagi model bir inferenceda kirish sifatida qabul qilishi mumkin bo'lgan maksimal token soni — uzunroq kontekst ko'proq xotira va hisoblash talab qiladi.
+  - slug: token-limit
+    locale: uz
+    term: Token limit
+    kid_definition: LLM uchun maksimal token chegarasi.
+    formal_definition: Model kirishi va chiqishida jami ishlata oladigan tokenlar soni chegarasi — context window bilan o'xshash ammo narx va tezlik bilan ham bog'liq.

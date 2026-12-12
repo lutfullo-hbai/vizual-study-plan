@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: LLM context window nima?
+    explanation: Context window LLM bir vaqtda qayta ishlay oladigan maksimal token soni — shu oraliqdan tashqaridagi ma'lumot ko'rinmaydi.
+    options:
+      - { text: Bir vaqtda qayta ishlanishi mumkin bo'lgan tokenlar soni, correct: true }
+      - { text: Modeldagi parametrlar soni }
+      - { text: Trening dataset hajmi }
+  - type: true_false
+    prompt: Katta context window har doim yaxshiroq.
+    explanation: Katta context window uzoq hujjatlarni saqlaydi lekin kech pozitsiyalarda attention sifati pasayishi va hisoblash narxi ortishi mumkin.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Encoder chiqargan yashirin ko'rinish joylashadigan makon?
+    explanation: Latent space encoder tomonidan yaratilgan yashirin vektorlar makoni — decoder bu makondan yangi ma'lumot yaratadi.
+    answer: latent

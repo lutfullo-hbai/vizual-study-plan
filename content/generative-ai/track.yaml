@@ -1,0 +1,13 @@
+slug: generative-ai
+title: Generativ sunʼiy intellekt
+summary: Embeddinglar, transformerlar, diffuziya modellari va audio — generativ AI ni asosidan oʻrganing.
+order: 7
+icon: sparkles
+status: published
+translations:
+  - locale: ru
+    title: Генеративный ИИ
+    summary: Эмбеддинги, трансформеры, диффузионные модели и аудио — изучите генеративный ИИ с основ.
+  - locale: en
+    title: Generative AI
+    summary: Embeddings, transformers, diffusion models, and audio — learn generative AI from the ground up.

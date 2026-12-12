@@ -1,0 +1,19 @@
+{
+  "id": "vae-gan-scene",
+  "actors": [
+    { "id": "vae", "type": "arrow", "label": "VAE oqimi" },
+    { "id": "gan", "type": "diagram", "label": "GAN o'yin" }
+  ],
+  "steps": [
+    { "caption": "VAE: input → encoder → z (latent) → decoder → output.", "do": [{ "type": "show", "actor": "vae" }] },
+    { "caption": "z — to'liq qiymatli emas, taqsimot: N(μ, σ).", "do": [{ "type": "set", "actor": "vae", "value": "latent" }] },
+    { "caption": "Yangi z tanlab → decoder → yangi rasm.", "do": [{ "type": "set", "actor": "vae", "value": "generate" }] },
+    { "caption": "GAN: Generator soxta rasm yasaydi.", "do": [{ "type": "show", "actor": "gan" }] },
+    { "caption": "Discriminator: haqiqiy yoki soxta deydi.", "do": [{ "type": "set", "actor": "gan", "value": "disc" }] },
+    { "caption": "Generator Discriminator'ni aldashga harakat qiladi.", "do": [{ "type": "set", "actor": "gan", "value": "game" }] },
+    { "caption": "Mode collapse: Generator faqat bir xil rasm chiqaradi.", "do": [{ "type": "keep", "actor": "gan" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "GAN trening qachon muvaffaqiyatli tugaydi?" }
+  ]
+}

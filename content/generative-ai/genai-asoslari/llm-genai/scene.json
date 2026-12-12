@@ -1,0 +1,19 @@
+{
+  "id": "llm-genai-scene",
+  "actors": [
+    { "id": "bosqichlar", "type": "arrow", "label": "LLM trening bosqichlari" },
+    { "id": "rlhf", "type": "diagram", "label": "RLHF jarayoni" }
+  ],
+  "steps": [
+    { "caption": "Bosqich 1: Pretraining — Internetdagi trillionlab tokenlar.", "do": [{ "type": "show", "actor": "bosqichlar" }] },
+    { "caption": "Bosqich 2: SFT — ko'rsatma-javob juftlari.", "do": [{ "type": "set", "actor": "bosqichlar", "value": "sft" }] },
+    { "caption": "Bosqich 3: RLHF — inson reyting beradi, model yaxshilanadi.", "do": [{ "type": "show", "actor": "rlhf" }] },
+    { "caption": "Reward model: insonning reytingini modellaydi.", "do": [{ "type": "set", "actor": "rlhf", "value": "reward" }] },
+    { "caption": "PPO/DPO: LLM reward model asosida yaxshilanadi.", "do": [{ "type": "set", "actor": "rlhf", "value": "ppo" }] },
+    { "caption": "Alignment: xavfsiz, foydali, halol bo'lishga yo'naltirish.", "do": [{ "type": "set", "actor": "bosqichlar", "value": "align" }] },
+    { "caption": "GPT-4, Claude, Gemini — uchala bosqich orqali.", "do": [{ "type": "keep", "actor": "bosqichlar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Nima uchun pretrained model to'g'ridan-to'g'ri chatbot bo'la olmaydi?" }
+  ]
+}

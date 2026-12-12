@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: RLHF da inson nima qiladi?
+    explanation: RLHF'da inson bir necha model javobiga reyting beradi — bu reyting reward model'ni trening qilish uchun ishlatiladi.
+    options:
+      - { text: Model javoblariga reyting beradi, correct: true }
+      - { text: Kod yozadi }
+      - { text: Parametrlarni qo'lda o'zgartiradi }
+  - type: true_false
+    prompt: Pretrained LLM darhol instruction-following qiladi.
+    explanation: Pretrained model keyingi tokenni bashorat qilishni o'rganadi — instruction-following uchun SFT/RLHF bosqichlari talab qilinadi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Modelni xavfsiz va foydali bo'lishga yo'naltirish jarayoni?
+    explanation: Alignment modeli inson qadriyatlariga, maqsadlariga va xavfsizlik talablariga muvofiq ishlashiga yo'naltirish.
+    answer: alignment
