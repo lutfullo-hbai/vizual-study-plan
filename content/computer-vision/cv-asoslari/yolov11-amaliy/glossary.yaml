@@ -1,0 +1,25 @@
+terms:
+- slug: ultralytics
+  locale: uz
+  term: Ultralytics
+  kid_definition: YOLO modellar uchun Python kutubxonasi.
+  formal_definition: YOLO modellarini trening, evaluation va deployment qilish uchun yagona Python interfeysini
+    taqdim etuvchi ochiq manba kutubxona.
+- slug: yaml-config
+  locale: uz
+  term: YAML config
+  kid_definition: Dataset va trening konfiguratsiyasini ta'riflovchi fayl.
+  formal_definition: YOLO trainig uchun dataset yo'llari, sinf soni va sinf nomlarini o'z ichiga oluvchi
+    YAML format konfiguratsiya fayli.
+- slug: export
+  locale: uz
+  term: Export
+  kid_definition: Modelni boshqa framework yoki qurilma uchun formatga o'tkazish.
+  formal_definition: PyTorch modelini ONNX, TensorRT, TFLite yoki CoreML kabi deployment formatlariga
+    o'tkazish jarayoni.
+- slug: inference
+  locale: uz
+  term: Inference
+  kid_definition: O'rgatilgan modeldan yangi ma'lumot uchun javob olish.
+  formal_definition: O'rgatilgan modeldan foydalanib, yangi kirish ma'lumoti uchun bashorat chiqarish
+    jarayoni.

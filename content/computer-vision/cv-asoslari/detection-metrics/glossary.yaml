@@ -1,0 +1,25 @@
+terms:
+- slug: precision
+  locale: uz
+  term: Precision
+  kid_definition: Model ijobiy degan bashoratlarning qanchasi to'g'ri ekanini ko'rsatadi.
+  formal_definition: Ijobiy deb bashorat qilinganlar orasida haqiqatan ijobiy bo'lganlar ulushi; TP /
+    (TP + FP) formulasi bilan hisoblanadi.
+- slug: recall
+  locale: uz
+  term: Recall
+  kid_definition: Haqiqiy ijobiy holatlarning qanchasini topa olganimizni ko'rsatadi.
+  formal_definition: Haqiqiy ijobiy holatlarning model tomonidan topilgan qismi; TP / (TP + FN) formulasi
+    bilan hisoblanadi.
+- slug: map
+  locale: uz
+  term: mAP
+  kid_definition: Barcha sinflar uchun o'rtacha o'rtacha aniqlik.
+  formal_definition: Mean Average Precision — barcha sinflar bo'yicha Average Precision ni o'rtacha qiymati;
+    detection modellarni baholashda keng qo'llaniladigan standart metrika.
+- slug: f1
+  locale: uz
+  term: F1
+  kid_definition: Precision va Recall garmonik o'rtachasi.
+  formal_definition: 2 * (Precision * Recall) / (Precision + Recall) — precision va recall orasidagi muvozanatni
+    ifodalovchi metrika.
