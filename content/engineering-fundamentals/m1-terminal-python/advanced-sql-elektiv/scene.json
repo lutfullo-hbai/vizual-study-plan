@@ -1,0 +1,19 @@
+{
+  "id": "advsql-scene",
+  "actors": [
+    { "id": "jadval", "type": "table", "label": "Savdo jadvali" },
+    { "id": "oyna", "type": "box", "label": "Oyna (window)" }
+  ],
+  "steps": [
+    { "caption": "Har kun uchun 7 kunlik harakatlanuvchi o'rtacha kerak.", "do": [{ "type": "show", "actor": "jadval" }] },
+    { "caption": "OVER (ORDER BY day ROWS 6 PRECEDING) oynani belgilaydi.", "do": [{ "type": "show", "actor": "oyna" }] },
+    { "caption": "Oyna jadval bo'ylab bitta qatorga suriladi.", "do": [{ "type": "set", "actor": "oyna", "value": "slide" }] },
+    { "caption": "PARTITION BY har guruhda oynani qaytadan boshlaydi.", "do": [{ "type": "set", "actor": "oyna", "value": "partition" }] },
+    { "caption": "LAG oldingi qator qiymatini, LEAD keyingisini beradi.", "do": [{ "type": "set", "actor": "jadval", "value": "lag" }] },
+    { "caption": "SELECT * o'rniga kerakli ustunlar arzonroq.", "do": [{ "type": "set", "actor": "jadval", "value": "columns" }] },
+    { "caption": "Query plan: Seq Scan va Index Scan solishtiriladi.", "do": [{ "type": "keep", "actor": "oyna" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "WINDOW function qatorlar sonini kamaytiradimi?" }
+  ]
+}

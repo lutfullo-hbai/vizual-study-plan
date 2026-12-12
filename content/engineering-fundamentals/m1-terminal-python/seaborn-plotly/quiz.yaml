@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Hover va zoom imkonini beradigan kutubxona?
+    explanation: Plotly interaktiv grafiklar uchun ishlatiladi, foydalanuvchi hover va zoom bilan ishlashi mumkin.
+    options:
+      - { text: Plotly, correct: true }
+      - { text: Seaborn }
+      - { text: NumPy }
+  - type: true_false
+    prompt: Rang guruhni ajratish uchun ishlatilishi mumkin.
+    explanation: hue parametri (Seaborn'da) yoki color (Plotly'da) ranglar bilan guruhlarni ko'rsatadi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Guruhlarni kichik grafiklarga bo'lish nomi?
+    explanation: Facet (yoki small multiples) bir xil grafik turini turli guruhlar uchun alohida ko'rsatadi.
+    answer: facet

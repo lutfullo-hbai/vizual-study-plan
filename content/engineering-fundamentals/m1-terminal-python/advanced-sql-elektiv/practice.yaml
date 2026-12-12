@@ -1,0 +1,10 @@
+tests:
+  - name: uch kunlik ortacha
+    code: |
+      import sqlite3
+      conn = sqlite3.connect(":memory:")
+      conn.execute("CREATE TABLE sales(day INTEGER, amount REAL)")
+      conn.executemany("INSERT INTO sales VALUES (?,?)", [(1,10),(2,20),(3,30)])
+      conn.commit()
+      result = moving_avg(conn, 3)
+      assert len(result) == 3

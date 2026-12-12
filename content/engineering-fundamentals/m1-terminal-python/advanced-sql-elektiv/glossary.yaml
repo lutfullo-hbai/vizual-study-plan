@@ -1,0 +1,16 @@
+terms:
+  - slug: partition-by
+    locale: uz
+    term: PARTITION BY
+    kid_definition: Analitik funksiya oynasini guruhlarga bo'lish.
+    formal_definition: Window function'da ma'lumotni guruhlarga ajratib, har guruhda funksiyani mustaqil bajarish iborasi.
+  - slug: lag
+    locale: uz
+    term: LAG
+    kid_definition: Oldingi qator qiymatini olish.
+    formal_definition: Joriy qatordan n qator oldingi qiymatni qaytaradigan SQL window funksiyasi.
+  - slug: query-plan
+    locale: uz
+    term: Query plan
+    kid_definition: Ma'lumotlar bazasi so'rovni qanday bajarishini tushuntiruvchi reja.
+    formal_definition: EXPLAIN/EXPLAIN ANALYZE bilan ko'rsatiladigan — DBMS so'rovni qanday bajarishini belgilaydigan ijro rejasi.
