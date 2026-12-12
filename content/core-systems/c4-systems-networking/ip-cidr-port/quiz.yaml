@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: /24 tarmoqda nechta manzil bor?
+    explanation: "/24 prefix 32-24=8 bit host qismiga ega, 2^8 = 256 ta manzil beradi."
+    options:
+      - { text: "256", correct: true }
+      - { text: "24" }
+      - { text: "65536" }
+  - type: true_false
+    prompt: 10.0.0.5 — public IP.
+    explanation: 10.0.0.0/8 private (ichki) manzillar oralig'iga kiradi, public emas.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: HTTPS standart porti?
+    explanation: HTTPS 443-portda ishlaydi; HTTP esa 80-portda.
+    answer: "443"

@@ -1,0 +1,19 @@
+{
+  "id": "llm-scene",
+  "actors": [
+    { "id": "tokens", "type": "box", "label": "Tokenlar" },
+    { "id": "probs", "type": "graph", "label": "Ehtimollik ustunlari" }
+  ],
+  "steps": [
+    { "caption": "Matn tokenlarga bo'linadi (rangli bo'laklar).", "do": [{ "type": "show", "actor": "tokens" }] },
+    { "caption": "Token → embedding vektor → transformer bloklari.", "do": [{ "type": "set", "actor": "tokens", "value": "embed" }] },
+    { "caption": "Chiqish: keyingi token uchun ehtimollik ustunlari.", "do": [{ "type": "show", "actor": "probs" }] },
+    { "caption": "Temperature 0: eng yuqori ehtimollikni tanlaydi.", "do": [{ "type": "set", "actor": "probs", "value": "temp0" }] },
+    { "caption": "Temperature 1: ustunlar tekislanadi, javob xilma-xil bo'ladi.", "do": [{ "type": "set", "actor": "probs", "value": "temp1" }] },
+    { "caption": "Context window: eski xabarlar oynadan chiqib ketadi.", "do": [{ "type": "set", "actor": "tokens", "value": "context" }] },
+    { "caption": "Prompt, RAG, tool, fine-tune qaysi muammoni yechishi jadvali.", "do": [{ "type": "keep", "actor": "probs" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Temperature 0 dan 1 ga oshsa javob xilma-xilligi qanday o'zgaradi?" }
+  ]
+}

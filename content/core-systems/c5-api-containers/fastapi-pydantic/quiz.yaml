@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Noto'g'ri kirish uchun FastAPI qaysi kodni qaytaradi?"
+    explanation: Pydantic validatsiyasi muvaffaqiyatsiz bo'lganda FastAPI avtomatik 422 Unprocessable Entity qaytaradi.
+    options:
+      - { text: "422", correct: true }
+      - { text: "200" }
+      - { text: "301" }
+  - type: true_false
+    prompt: Modelni har so'rovda qayta yuklash yaxshi amaliyot.
+    explanation: Model bir marta startup'da yuklanib, barcha so'rovlarda qayta ishlatiladi — yuklash qimmat operatsiya.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Image'dan ishga tushgan nusxa nima deyiladi?
+    explanation: Container Docker image'ning ishga tushgan nusxasi — izolatsiyalangan jarayon.
+    answer: container

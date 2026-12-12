@@ -1,0 +1,21 @@
+terms:
+  - slug: vektor
+    locale: uz
+    term: Vektor
+    kid_definition: Tartiblangan raqamlar ro'yxati — yo'nalish va uzunlikka ega.
+    formal_definition: Vektorlik fazodagi element, odatda raqamlar ustunlari to'plami sifatida ifodalanadi.
+  - slug: dot-product
+    locale: uz
+    term: Dot product
+    kid_definition: Mos raqamlarni ko'paytirib yig'ish.
+    formal_definition: Ikki vektorning mos elementlarini ko'paytirib yig'uvchi operatsiya; a·b = Σaᵢbᵢ.
+  - slug: cosine-similarity
+    locale: uz
+    term: Cosine similarity
+    kid_definition: Ikki vektorning yo'nalish o'xshashligi.
+    formal_definition: Ikki vektor orasidagi burchak kosinusi; (a·b)/(|a||b|) formulasi bilan hisoblanadi.
+  - slug: pca
+    locale: uz
+    term: PCA
+    kid_definition: Ko'p o'lchamli ma'lumotni kam o'lchamga siqish usuli.
+    formal_definition: Principal Component Analysis — ma'lumotdagi eng katta variyansni saqlagan holda o'lchamni kamaytiradigan usul.

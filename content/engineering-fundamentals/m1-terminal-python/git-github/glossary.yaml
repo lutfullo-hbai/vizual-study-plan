@@ -1,0 +1,21 @@
+terms:
+  - slug: commit
+    locale: uz
+    term: Commit
+    kid_definition: Kodning bir paytdagi surati.
+    formal_definition: Git repozitoriysidagi o'zgarishlarning versiyalangan yozuvi.
+  - slug: branch
+    locale: uz
+    term: Branch
+    kid_definition: Asosiy koddan ajralib ishlash yo'li.
+    formal_definition: Git repozitoriyidagi alohida rivojlanish chizig'i (ref).
+  - slug: merge-conflict
+    locale: uz
+    term: Merge conflict
+    kid_definition: Ikki kishi bir joyni o'zgartirganda paydo bo'ladigan kelishmovchilik.
+    formal_definition: Ikki branch birlashtirishda bir xil satrlar turlicha o'zgartirilganida yuzaga keladigan holat.
+  - slug: pull-request
+    locale: uz
+    term: Pull request
+    kid_definition: "O'z o'zgarishingizni ko'rib chiqishga taklif."
+    formal_definition: Branchdagi o'zgarishlarni asosiy tarmoqqa qo'shish uchun ko'rib chiqish so'rovi.

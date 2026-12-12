@@ -1,0 +1,25 @@
+terms:
+- slug: tensor
+  locale: uz
+  term: Tensor
+  kid_definition: Ko'p o'lchamli raqamli massiv.
+  formal_definition: PyTorch'da N o'lchamli raqamli massiv — skalyar (0-d), vektor (1-d), matris (2-d)
+    yoki undan yuqori o'lchamlarda bo'lishi mumkin; GPU'da ishlaydi.
+- slug: dataloader
+  locale: uz
+  term: DataLoader
+  kid_definition: Ma'lumotni batch'lar bilan yuklovchi yordamchi.
+  formal_definition: PyTorch Dataset'dan mini-batch'larni aralashtirish va parallel yuklash bilan ajratib
+    beruvchi iterator.
+- slug: optimizer
+  locale: uz
+  term: Optimizer
+  kid_definition: Gradientlar asosida og'irliklarni yangilovchi.
+  formal_definition: Backpropagation'dan hosil bo'lgan gradientlarni ishlatib model og'irliklarini yangilaydigan
+    algoritm (SGD, Adam va b.).
+- slug: loss
+  locale: uz
+  term: Loss
+  kid_definition: Bashorat xatosini son bilan o'lchaydigan kattalik.
+  formal_definition: Model bashorati bilan haqiqiy qiymat orasidagi tafovutni o'lchaydigan funksiya; o'qitish
+    jarayonida bu qiymat kamaytiriladi.

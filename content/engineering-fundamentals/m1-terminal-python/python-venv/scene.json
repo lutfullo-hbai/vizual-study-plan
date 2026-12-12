@@ -1,0 +1,20 @@
+{
+  "id": "venv-scene",
+  "actors": [
+    { "id": "global", "type": "box", "label": "Global Python" },
+    { "id": "v1", "type": "box", "label": "loyiha-A venv" },
+    { "id": "v2", "type": "box", "label": "loyiha-B venv" }
+  ],
+  "steps": [
+    { "caption": "Ikki loyiha bitta numpy talab qiladi.", "do": [{ "type": "show", "actor": "global" }] },
+    { "caption": "Global muhitda versiyalar to'qnashadi.", "do": [{ "type": "set", "actor": "global", "value": "conflict" }] },
+    { "caption": "python -m venv .venv har loyihaga alohida quti yaratadi.", "do": [{ "type": "show", "actor": "v1" }] },
+    { "caption": "Ikkinchi loyiha ham o'z qutisini oladi.", "do": [{ "type": "show", "actor": "v2" }] },
+    { "caption": "activate buyrug'i terminalga (.venv) yorliq qo'shadi.", "do": [{ "type": "set", "actor": "v1", "value": "active" }] },
+    { "caption": "pip freeze > requirements.txt muhitni saqlaydi.", "do": [{ "type": "set", "actor": "v1", "value": "frozen" }] },
+    { "caption": ".venv papkasini .gitignore ga qo'shish shart.", "do": [{ "type": "keep", "actor": "v1" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "activate qilmasdan import numpy ishlaidimi?" }
+  ]
+}

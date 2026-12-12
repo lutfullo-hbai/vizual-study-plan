@@ -1,0 +1,7 @@
+tests:
+  - name: manfiy
+    code: assert relu(-5.0) == 0.0
+  - name: nol
+    code: assert relu(0.0) == 0.0
+  - name: musbat
+    code: assert relu(3.7) == 3.7

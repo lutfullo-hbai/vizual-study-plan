@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual Academy lesson quiz",
+  "type": "object",
+  "required": ["questions"],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/question" }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": ["type", "prompt", "explanation"],
+      "properties": {
+        "type": { "enum": ["single", "multiple", "true_false", "short_text"] },
+        "prompt": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/option" }
+        },
+        "answer": { "type": "string", "minLength": 1 },
+        "accepted": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": { "enum": ["single", "multiple", "true_false"] }
+            },
+            "required": ["type"]
+          },
+          "then": { "required": ["options"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "short_text" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["answer"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "single" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": { "correct": { "const": true } },
+                  "required": ["correct"]
+                },
+                "minContains": 1,
+                "maxContains": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "multiple" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": { "correct": { "const": true } },
+                  "required": ["correct"]
+                },
+                "minContains": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "true_false" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "maxItems": 2,
+                "contains": {
+                  "type": "object",
+                  "properties": { "correct": { "const": true } },
+                  "required": ["correct"]
+                },
+                "minContains": 1,
+                "maxContains": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "correct": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

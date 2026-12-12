@@ -1,0 +1,17 @@
+tests:
+  - name: oddiy son
+    code: assert parse_age("5") == 5
+  - name: manfiy
+    code: |
+      try:
+          parse_age("-1")
+          assert False, "ValueError chiqishi kerak edi"
+      except ValueError:
+          pass
+  - name: harf
+    code: |
+      try:
+          parse_age("x")
+          assert False, "ValueError chiqishi kerak edi"
+      except ValueError:
+          pass

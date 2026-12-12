@@ -1,0 +1,19 @@
+{
+  "id": "lora-scene",
+  "actors": [
+    { "id": "strategiya", "type": "tree", "label": "Moslash strategiyasi" },
+    { "id": "xotira", "type": "graph", "label": "GPU xotira taqqos" }
+  ],
+  "steps": [
+    { "caption": "Full fine-tuning: hammasi yangilanadi, 70B model → 140GB GPU.", "do": [{ "type": "show", "actor": "strategiya" }] },
+    { "caption": "LoRA: faqat kichik adapter matritsalar (r=8, α=16).", "do": [{ "type": "show", "actor": "xotira" }] },
+    { "caption": "LoRA: 70B model → 20GB GPU bilan moslash mumkin.", "do": [{ "type": "set", "actor": "xotira", "value": "lora" }] },
+    { "caption": "QLoRA: 4-bit quantization + LoRA → 8-10GB da moslash.", "do": [{ "type": "set", "actor": "xotira", "value": "qlora" }] },
+    { "caption": "SFT dataset: instruction + response juftlari.", "do": [{ "type": "set", "actor": "strategiya", "value": "sft" }] },
+    { "caption": "Evalyatsiya: test setida fine-tuned vs base model.", "do": [{ "type": "set", "actor": "strategiya", "value": "eval" }] },
+    { "caption": "Overfitting: trening sekin, validation tekshirib boring.", "do": [{ "type": "keep", "actor": "strategiya" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Nima uchun LoRA butun modelni yangilamaydi?" }
+  ]
+}

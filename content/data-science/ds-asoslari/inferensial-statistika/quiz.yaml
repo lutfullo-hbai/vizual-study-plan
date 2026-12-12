@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: p-value 0.03 nimani bildiradi?
+    explanation: p=0.03 H0 to'g'ri bo'lsa, kuzatilgan yoki undan kuchli natijani tasodifan olish ehtimoli 3% — odatda statistik ahamiyatli.
+    options:
+      - { text: "H0 to'g'ri bo'lsa natija 3% ehtimolda tasodifiy", correct: true }
+      - { text: Effekt 3% li }
+      - { text: Xato 3% li }
+  - type: true_false
+    prompt: Kichik p-value doimo muhim effektni bildiradi.
+    explanation: Katta namunada ahamiyatsiz farq ham statistik ahamiyatli bo'lishi mumkin — statistik ahamiyat amaliy ahamiyatdan farq qiladi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Ikki variant samaradorligini taqqoshlash eksperimenti?
+    explanation: A/B test ikki variant (A va B) ni tasodifiy guruhda solishtiruvchi nazoratli eksperiment.
+    answer: A/B test

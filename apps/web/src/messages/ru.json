@@ -1,0 +1,167 @@
+{
+  "Home": {
+    "eyebrow": "Visual Academy · MVP skeleton",
+    "title": "Изучайте AI Engineering наглядно, на практике и через эксперименты.",
+    "lead": "Каркас платформы готов. На следующих этапах появятся уроки, визуальные сцены, тесты и AI-тьютор.",
+    "phases": "Этапы",
+    "modules": {
+      "phase-0": {
+        "title": "Phase 0",
+        "note": "Введение в программирование (Python)"
+      },
+      "phase-1": { "title": "Phase 1", "note": "Основы инженерии" },
+      "phase-2": { "title": "Phase 2", "note": "Ключевые системы" },
+      "phase-3": { "title": "Phase 3", "note": "Специализация" }
+    }
+  },
+  "Nav": {
+    "main": "Основная навигация",
+    "home": "Главная",
+    "roadmap": "Карта",
+    "reviews": "Повторение",
+    "switchLanguage": "Выбор языка",
+    "logout": "Выйти",
+    "skipToContent": "Перейти к содержанию",
+    "footer": "© {year} Visual Academy. Все права защищены."
+  },
+  "Auth": {
+    "login": "Вход",
+    "register": "Регистрация",
+    "loginTitle": "С возвращением",
+    "loginSubtitle": "Войдите в аккаунт и продолжите обучение.",
+    "registerTitle": "Создайте аккаунт",
+    "registerSubtitle": "Начните за несколько секунд.",
+    "email": "Email",
+    "password": "Пароль",
+    "displayName": "Ваше имя",
+    "submitLogin": "Войти",
+    "submitRegister": "Зарегистрироваться",
+    "submitting": "Отправка…",
+    "noAccount": "Нет аккаунта?",
+    "hasAccount": "Уже есть аккаунт?",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз."
+  },
+  "Glossary": {
+    "loading": "Загрузка…",
+    "unavailable": "Определение не найдено"
+  },
+  "Hero": {
+    "sceneTitle": "Мини-сцена: переменная",
+    "boxEmpty": "Пустая коробка",
+    "putValue": "Положить 12",
+    "question": "Чему теперь равна переменная yosh?",
+    "wrongOption": "Неизвестно",
+    "success": "Верно! Значение доступно по имени.",
+    "tryAgain": "Подумайте ещё раз.",
+    "reset": "Сначала"
+  },
+  "Scene": {
+    "prev": "Назад",
+    "next": "Далее",
+    "restart": "Сначала",
+    "play": "Авто",
+    "pause": "Пауза",
+    "step": "{current} / {total}",
+    "correct": "Верно!",
+    "incorrect": "Неверно. Правильный ответ: {answer}.",
+    "terminalWelcome": "Добро пожаловать в терминал! Команды: help, ls, cat.",
+    "keyboardHint": "Клавиши: ← — назад, → — вперёд, Home — сначала.",
+    "textAlternative": "Сцена в текстовом виде"
+  },
+  "Lesson": {
+    "loadError": "Не удалось загрузить урок. Попробуйте позже.",
+    "minutes": "{count, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}",
+    "practice": "Практика",
+    "practiceSoon": "Практика скоро появится.",
+    "recall": "Запомни",
+    "sceneUnavailable": "Сцена не найдена."
+  },
+  "Quiz": {
+    "title": "Проверка",
+    "passScore": "Проходной балл: {score}%",
+    "loading": "Загрузка вопросов…",
+    "loadError": "Не удалось загрузить вопросы.",
+    "submit": "Отправить",
+    "submitting": "Отправка…",
+    "correct": "Верно",
+    "incorrect": "Неверно",
+    "retry": "Ещё раз",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз.",
+    "score": "Результат: {score}% ({correct}/{total})",
+    "passed": "Вы прошли!",
+    "failed": "Вы не прошли."
+  },
+  "Progress": {
+    "overall": "Общий прогресс",
+    "loading": "Загрузка прогресса…",
+    "completed": "Завершено",
+    "inProgress": "В процессе",
+    "notStarted": "Не начато",
+    "completeLesson": "Завершить урок",
+    "streakDays": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "achievements": "Достижения",
+    "earned": "Получено",
+    "feynmanTitle": "Объясни своими словами",
+    "feynmanHint": "Напишите урок одним предложением — как будто объясняете другу.",
+    "feynmanPlaceholder": "Переменная — это именованная коробка для значения…",
+    "saveReflection": "Сохранить",
+    "saved": "Сохранено."
+  },
+  "Reviews": {
+    "title": "Повторение на сегодня",
+    "subtitle": "Сначала ответьте на вопрос, затем оцените себя.",
+    "loading": "Загрузка карточек…",
+    "loadError": "Не удалось загрузить карточки.",
+    "showAnswer": "Показать ответ",
+    "answer": "Правильный ответ:",
+    "again": "Ещё раз",
+    "hard": "Трудно",
+    "good": "Хорошо",
+    "easy": "Легко",
+    "allDone": "Всё готово! На сегодня повторений нет."
+  },
+  "Practice": {
+    "codeLabel": "Код",
+    "run": "Запустить",
+    "running": "Выполняется…",
+    "output": "Результат:",
+    "timeoutError": "Код выполнялся слишком долго и был остановлен (timeout).",
+    "check": "Проверить",
+    "passed": "Все тесты пройдены!",
+    "failed": "Некоторые тесты не пройдены.",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз."
+  },
+  "Roadmap": {
+    "title": "Карта обучения",
+    "subtitle": "Каждый узел — урок. Зелёный — завершён, синий — в процессе.",
+    "loading": "Загрузка карты…",
+    "loadError": "Не удалось загрузить карту.",
+    "prerequisite": "Сначала: {title}"
+  },
+  "Labs": {
+    "title": "Лаборатория",
+    "loading": "Загрузка лаборатории…",
+    "loadError": "Не удалось загрузить лабораторию.",
+    "progress": "Прогресс",
+    "stepOf": "Шаг {current} / {total}",
+    "hint": "Подсказка",
+    "markComplete": "Сделано",
+    "nextStep": "Следующий шаг",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз."
+  },
+  "Tutor": {
+    "title": "AI-репетитор",
+    "welcome": "Задайте вопрос по уроку.",
+    "placeholder": "Напишите вопрос…",
+    "send": "Отправить",
+    "explainSimpler": "Объясни проще",
+    "explainSimplerPrompt": "Объясни это проще.",
+    "giveExample": "Приведи пример",
+    "giveExamplePrompt": "Приведи небольшой пример.",
+    "typing": "Репетитор печатает…",
+    "hintLevel": "Уровень помощи: {level}",
+    "signInRequired": "Войдите, чтобы задать вопрос.",
+    "signIn": "Войти",
+    "genericError": "Что-то пошло не так. Попробуйте ещё раз."
+  }
+}

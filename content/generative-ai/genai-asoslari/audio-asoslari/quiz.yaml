@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Mel spectrogram oddiy spektrogrammadan farqi?
+    explanation: Mel shkalasi inson qulog'ining chastotalarga sezgirligiga mos keladi — past chastotalar ko'proq ajratilgan, yuqori chastotalar kam ajratilgan.
+    options:
+      - { text: Inson eshitishiga mos shkala ishlatadi, correct: true }
+      - { text: Faqat past chastotalar ko'rsatadi }
+      - { text: Vaqt o'qi yo'q }
+  - type: true_false
+    prompt: 16kHz sample rate CD sifatidagi audio uchun yetarli.
+    explanation: CD sifati 44.1kHz — ammo nutq tanish uchun 16kHz yetarli; Whisper 16kHz ishlatadi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Vaqt signalini chastota komponentlariga ajratish usuli?
+    explanation: FFT (Fast Fourier Transform) vaqt domenidagi signalni chastota domeniga o'tkazadi.
+    answer: FFT

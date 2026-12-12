@@ -1,0 +1,21 @@
+terms:
+  - slug: cache
+    locale: uz
+    term: Cache
+    kid_definition: Natijani saqlash va tez qaytarish joyi.
+    formal_definition: Tez-tez so'raladigan ma'lumotlarni operativ xotirada yoki tezkor saqlash muhitida ushlab turadigan qatlam (Redis, Memcached va b.).
+  - slug: queue
+    locale: uz
+    term: Queue
+    kid_definition: Keyinroq bajarish uchun vazifalar navbati.
+    formal_definition: Og'ir yoki uzoq davom etadigan vazifalarni asinxron qayta ishlash uchun ishlaytuvchi xabarlar navbati (Celery, RabbitMQ va b.).
+  - slug: cdn
+    locale: uz
+    term: CDN
+    kid_definition: Fayllarni dunyo bo'ylab taqsimlash tarmog'i.
+    formal_definition: Content Delivery Network — statik resurslarni foydalanuvchiga yaqin serverlarda keshlab yuklash vaqtini kamaytiruvchi taqsimlangan infratuzilma.
+  - slug: rate-limit
+    locale: uz
+    term: Rate limit
+    kid_definition: Belgilangan vaqtda maksimal so'rov soni cheklanishi.
+    formal_definition: Ma'lum vaqt oralig'ida bir manba (IP, foydalanuvchi) tomonidan yuborilishi mumkin bo'lgan so'rovlar sonini cheklovchi mexanizm.

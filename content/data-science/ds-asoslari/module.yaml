@@ -1,0 +1,14 @@
+slug: ds-asoslari
+title: Maʼlumotlar fani asoslari
+summary: Inferensial statistika, baholash, klasterlash, vizualizatsiya va ML — DS yo'li.
+order: 0
+estimatedMinutes: 120
+level: advanced
+status: published
+translations:
+  - locale: ru
+    title: Основы науки о данных
+    summary: Статистический вывод, оценка, кластеризация, визуализация и ML — путь data scientist.
+  - locale: en
+    title: Data Science Foundations
+    summary: Inferential statistics, evaluation, clustering, visualization, and ML — the DS path.

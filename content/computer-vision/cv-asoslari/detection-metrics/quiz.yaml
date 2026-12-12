@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Recall nimani o'lchaydi?
+    explanation: Recall haqiqiy ijobiylar ichida modelning topgan nisbatini o'lchaydi — FN (o'tkazib yuborilganlar) ga bog'liq.
+    options:
+      - { text: Haqiqiy ijobiylarning topilgan ulushi, correct: true }
+      - { text: Topilganlarning to'g'riligi }
+      - { text: Umumiy to'g'rilik }
+  - type: true_false
+    prompt: mAP@0.5-0.95 mAP@0.5 dan qiyinroq metrika.
+    explanation: mAP@0.5-0.95 bir necha IoU praglari (0.5, 0.55, ..., 0.95) da AP ni o'rtacha oladi — aniq bounding box talab qilgani uchun qiyinroq.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Precision va Recall garmonik o'rtachasi?
+    explanation: F1-score precision va recall'ni bitta metrikada ifodalaydi — ikkalasi uchun ham muvozanatli baholash.
+    answer: F1

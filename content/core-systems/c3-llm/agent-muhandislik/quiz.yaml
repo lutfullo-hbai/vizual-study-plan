@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Har tahrirdan keyin avtomatik tekshiruv nima bilan qo'yiladi?
+    explanation: Hook — muayyan hodisada (fayl saqlash, commit va boshqalar) avtomatik ishga tushadigan buyruq.
+    options:
+      - { text: Hook, correct: true }
+      - { text: Prompt }
+      - { text: Emoji }
+  - type: true_false
+    prompt: Agentning yakuniy xulosasi yetarli dalil.
+    explanation: Agent noto'g'ri bo'lishi mumkin. Test natijasi, linter va build — ishonchli dalillar.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Loyiha bo'yicha agent ko'rsatmalari fayli?
+    explanation: CLAUDE.md fayli agent uchun loyiha maxsus ko'rsatmalar, standartlar va qoidalar to'plami.
+    answer: CLAUDE.md

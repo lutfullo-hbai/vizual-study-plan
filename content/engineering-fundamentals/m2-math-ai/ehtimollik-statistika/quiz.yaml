@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Chetdagi qiymatlarga eng kam sezgir markaz o'lchovi?"
+    explanation: Median qator o'rtasidagi element bo'lib, chetdagi qiymatlar (outlier) ga ta'sir qilmaydi.
+    options:
+      - { text: Median, correct: true }
+      - { text: "O'rtacha" }
+      - { text: Maksimum }
+  - type: true_false
+    prompt: "Korrelyatsiya har doim sababni bildiradi."
+    explanation: "Korrelyatsiya bog'liqlikni ko'rsatadi, lekin sababni emas. 'Korrelyatsiya ≠ sababiyat.'"
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: "Namuna o'rtachalari taqsimoti nima deb ataladi?"
+    explanation: Sampling distribution — ko'p namunadan olingan statistikalar (masalan, o'rtacha) taqsimoti.
+    answer: sampling distribution

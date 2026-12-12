@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Guruhlarni filtrlash uchun qaysi kalit so'z ishlatiladi?
+    explanation: HAVING GROUP BY dan keyin keladi va guruhlarni filtrlaydi; WHERE esa individual qatorlarni filtrlaydi.
+    options:
+      - { text: HAVING, correct: true }
+      - { text: WHERE }
+      - { text: ORDER BY }
+  - type: true_false
+    prompt: "NULL = NULL TRUE qaytaradi."
+    explanation: "SQL da NULL = NULL FALSE yoki NULL qaytaradi; NULL ni tekshirish uchun IS NULL ishlatiladi."
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: "Vaqtinchalik nomlangan so'rovni WITH bilan yozish qanday ataladi?"
+    explanation: CTE (Common Table Expression) WITH kalit so'zi bilan yoziladigan vaqtinchalik nomlangan so'rov.
+    answer: CTE

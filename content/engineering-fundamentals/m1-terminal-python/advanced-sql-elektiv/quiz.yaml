@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Oldingi qator qiymatini qaysi funksiya beradi?
+    explanation: LAG funksiyasi joriy qatordan oldingi qatorning qiymatini qaytaradi.
+    options:
+      - { text: LAG, correct: true }
+      - { text: LEAD }
+      - { text: RANK }
+  - type: true_false
+    prompt: Window function qatorlar sonini kamaytiradi.
+    explanation: Window function (analitik funksiya) har qatorni saqlaydi, GROUP BY kabi qisqartirmaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Oynani guruhlarga bo'luvchi ibora?
+    explanation: PARTITION BY analitik funksiya oynasini belgilangan ustun bo'yicha guruhlarga bo'ladi.
+    answer: PARTITION BY

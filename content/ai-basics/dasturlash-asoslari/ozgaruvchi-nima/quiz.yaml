@@ -1,0 +1,17 @@
+questions:
+  - type: single
+    prompt: O'zgaruvchi nimani saqlaydi?
+    explanation: O'zgaruvchi bitta qiymatni saqlaydi.
+    options:
+      - { text: Bitta qiymat, correct: true }
+      - { text: Butun dastur }
+  - type: true_false
+    prompt: O'zgaruvchi nomi bilan chaqiriladi.
+    explanation: Nom orqali qiymatga murojaat qilamiz.
+    options:
+      - { text: To'g'ri, correct: true }
+      - { text: Noto'g'ri }
+  - type: short_text
+    prompt: Qiymat saqlaydigan nomli narsa nima?
+    explanation: U o'zgaruvchi deb ataladi.
+    answer: O'zgaruvchi

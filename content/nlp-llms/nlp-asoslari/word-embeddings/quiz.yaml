@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Embedding vektorlar orasidagi o'xshashlik qanday o'lchanadi?
+    explanation: Kosinuslik o'xshashlik vektor orasidagi burchakni o'lchaydi — 1 to'liq o'xshash, 0 bog'liq emas.
+    options:
+      - { text: Kosinuslik o'xshashlik, correct: true }
+      - { text: Evklid masofasi }
+      - { text: Dot product }
+  - type: true_false
+    prompt: Word2Vec bir so'z uchun har doim bitta vektor qaytaradi.
+    explanation: Word2Vec static embedding — kontekstdan qat'iy nazar bitta so'z bitta vektori bo'ladi; BERT kontekstualizatsiya qiladi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Bir so'zning bir necha ma'no muammosi?
+    explanation: Polisemiya bir so'zning bir necha ma'nosi bo'lishi — static embedding buni hal qila olmaydi.
+    answer: polisemiya

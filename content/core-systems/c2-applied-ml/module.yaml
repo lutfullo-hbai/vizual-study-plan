@@ -1,0 +1,14 @@
+slug: c2-applied-ml
+title: Amaliy ML va chuqur oʻrganish
+summary: Modelni baholash, baseline, va neyron tarmoq oʻqitish asoslari.
+order: 1
+estimatedMinutes: 90
+level: intermediate
+status: published
+translations:
+  - locale: ru
+    title: Прикладное ML и глубокое обучение
+    summary: Оценка моделей, базовый уровень и основы обучения нейронных сетей.
+  - locale: en
+    title: Applied ML and Deep Learning
+    summary: Model evaluation, baseline, and neural network training basics.

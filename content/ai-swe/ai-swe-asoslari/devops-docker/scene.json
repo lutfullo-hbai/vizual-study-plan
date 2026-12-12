@@ -1,0 +1,19 @@
+{
+  "id": "devops-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "DevOps oqimi" },
+    { "id": "monitor", "type": "graph", "label": "Kuzatish" }
+  ],
+  "steps": [
+    { "caption": "Plan → Code → Build → Test → Release → Deploy → Operate → Monitor.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "IaC: server konfiguratsiyasi ham kod, versiyalanadi.", "do": [{ "type": "set", "actor": "oqim", "value": "iac" }] },
+    { "caption": "Logs, metrics, traces — observability uchurchligi.", "do": [{ "type": "show", "actor": "monitor" }] },
+    { "caption": "SLO: 99.9% uptime = yiliga 8.7 soat ruxsat etilgan to'xtash.", "do": [{ "type": "set", "actor": "monitor", "value": "slo" }] },
+    { "caption": "Alert: latency > 500ms — SRE aralashadi.", "do": [{ "type": "set", "actor": "monitor", "value": "alert" }] },
+    { "caption": "Incident → postmortem: sabab va profilaktika.", "do": [{ "type": "set", "actor": "oqim", "value": "postmortem" }] },
+    { "caption": "Deploy olti soat → pipeline, automation, testlar kerak.", "do": [{ "type": "keep", "actor": "oqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "99.9% SLO yiliga necha daqiqa to'xtashga ruxsat beradi?" }
+  ]
+}

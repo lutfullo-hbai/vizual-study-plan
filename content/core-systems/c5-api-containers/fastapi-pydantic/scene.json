@@ -1,0 +1,19 @@
+{
+  "id": "fastapi-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "So'rov oqimi" },
+    { "id": "docker", "type": "box", "label": "Docker stack" }
+  ],
+  "steps": [
+    { "caption": "FastAPI endpoint: so'rov → Pydantic validatsiya → inference → javob.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "Noto'g'ri kirish {'age': 'abc'} → 422 xato, model chaqirilmaydi.", "do": [{ "type": "set", "actor": "oqim", "value": "validation" }] },
+    { "caption": "Model startup'da bir marta yuklanadi, har so'rovda emas.", "do": [{ "type": "set", "actor": "oqim", "value": "startup" }] },
+    { "caption": "Dockerfile → image → container (quti ichida quti).", "do": [{ "type": "show", "actor": "docker" }] },
+    { "caption": "CI: test → build → deploy; /health yashil.", "do": [{ "type": "set", "actor": "docker", "value": "ci" }] },
+    { "caption": "HTTP qatlami va inference qatlami alohida testlanadi.", "do": [{ "type": "set", "actor": "oqim", "value": "layers" }] },
+    { "caption": "/health endpoint servis tayyor ekanligini tekshiradi.", "do": [{ "type": "keep", "actor": "docker" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "{'age': 'abc'} yuborilsa FastAPI qanday javob beradi?" }
+  ]
+}

@@ -1,0 +1,20 @@
+slug: git-basics
+title: Git asoslari
+module: {track: ai-basics, module: dasturlash-asoslari}
+difficulty: beginner
+runner_kind: terminal
+steps:
+  - instruction: Git repo oching va holatni ko'ring
+    checker:
+      files: "readme.txt = Boshlang\nnotes.txt = Eslatma"
+      expected_commands: ["git init", "git status"]
+      hints:
+        - Birinchi buyruq repo ochadi: git init
+        - Keyin git status bilan fayllar holatini ko'ring.
+  - instruction: readme faylini qo'shib commit qiling
+    checker:
+      files: "readme.txt = Boshlang\nnotes.txt = Eslatma"
+      expected_commands: ["git add readme.txt", "git commit -m Boshlang"]
+      hints:
+        - Faylni sahnaga git add bilan qo'ying.
+        - Keyin git commit -m "Boshlang" yozing.

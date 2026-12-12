@@ -1,0 +1,164 @@
+{
+  "Home": {
+    "eyebrow": "Visual Academy · MVP skeleton",
+    "title": "AI Engineeringni ko‘rib, bosib, sinab o‘rganing.",
+    "lead": "Platforma skeleti tayyor. Keyingi bosqichlarda darslar, vizual sahnalar, quiz va AI Tutor qo‘shiladi.",
+    "phases": "Bosqichlar",
+    "modules": {
+      "phase-0": { "title": "Phase 0", "note": "Dasturlashga kirish (Python)" },
+      "phase-1": { "title": "Phase 1", "note": "Muhandislik asoslari" },
+      "phase-2": { "title": "Phase 2", "note": "Asosiy tizimlar" },
+      "phase-3": { "title": "Phase 3", "note": "Mutaxassislik" }
+    }
+  },
+  "Nav": {
+    "main": "Asosiy navigatsiya",
+    "home": "Bosh sahifa",
+    "roadmap": "Xarita",
+    "reviews": "Takrorlash",
+    "switchLanguage": "Tilni tanlash",
+    "logout": "Chiqish",
+    "skipToContent": "Asosiy mazmunga o‘tish",
+    "footer": "© {year} Visual Academy. Barcha huquqlar himoyalangan."
+  },
+  "Auth": {
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "loginTitle": "Xush kelibsiz",
+    "loginSubtitle": "Hisobingizga kiring va o‘qishni davom ettiring.",
+    "registerTitle": "Hisob yarating",
+    "registerSubtitle": "Bir necha soniyada boshlang.",
+    "email": "Email",
+    "password": "Parol",
+    "displayName": "Ismingiz",
+    "submitLogin": "Kirish",
+    "submitRegister": "Ro‘yxatdan o‘tish",
+    "submitting": "Yuborilmoqda…",
+    "noAccount": "Hisobingiz yo‘qmi?",
+    "hasAccount": "Hisobingiz bormi?",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+  },
+  "Glossary": {
+    "loading": "Yuklanmoqda…",
+    "unavailable": "Ta‘rif topilmadi"
+  },
+  "Hero": {
+    "sceneTitle": "Mini-sahna: o‘zgaruvchi",
+    "boxEmpty": "Bo‘sh quti",
+    "putValue": "12 ni solish",
+    "question": "Endi yosh nechaga teng?",
+    "wrongOption": "Noma’lum",
+    "success": "To‘g‘ri! Nom orqali qiymatga yetdingiz.",
+    "tryAgain": "Yana bir bor o‘ylab ko‘ring.",
+    "reset": "Qayta boshlash"
+  },
+  "Scene": {
+    "prev": "Orqaga",
+    "next": "Keyingi",
+    "restart": "Qayta",
+    "play": "Avto",
+    "pause": "Pauza",
+    "step": "{current} / {total}",
+    "correct": "To‘g‘ri!",
+    "incorrect": "Noto‘g‘ri. To‘g‘ri javob: {answer}.",
+    "terminalWelcome": "Terminalga xush kelibsiz! Buyruqlar: help, ls, cat.",
+    "keyboardHint": "Klaviatura: ← oldingi, → keyingi qadam, Home — boshidan.",
+    "textAlternative": "Sahna matn ko‘rinishida"
+  },
+  "Lesson": {
+    "loadError": "Darsni yuklab bo‘lmadi. Keyinroq urinib ko‘ring.",
+    "minutes": "{count} daqiqa",
+    "practice": "Amaliyot",
+    "practiceSoon": "Amaliyot tez orada qo‘shiladi.",
+    "recall": "Esla",
+    "sceneUnavailable": "Sahna topilmadi."
+  },
+  "Quiz": {
+    "title": "Tekshiruv",
+    "passScore": "O‘tish balli: {score}%",
+    "loading": "Savollar yuklanmoqda…",
+    "loadError": "Savollarni yuklab bo‘lmadi.",
+    "submit": "Yuborish",
+    "submitting": "Yuborilmoqda…",
+    "correct": "To‘g‘ri",
+    "incorrect": "Noto‘g‘ri",
+    "retry": "Qayta urinish",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "score": "Natija: {score}% ({correct}/{total})",
+    "passed": "O‘tdingiz!",
+    "failed": "O‘tmadingiz."
+  },
+  "Progress": {
+    "overall": "Umumiy progress",
+    "loading": "Progress yuklanmoqda…",
+    "completed": "Tugallangan",
+    "inProgress": "Jarayonda",
+    "notStarted": "Boshlanmagan",
+    "completeLesson": "Darsni tugatish",
+    "streakDays": "{count} kun",
+    "achievements": "Yutuqlar",
+    "earned": "Olingan",
+    "feynmanTitle": "O‘z so‘zing bilan tushuntir",
+    "feynmanHint": "Darsni bir jumla qilib yozing — xuddi do‘stingizga tushuntirayotgandek.",
+    "feynmanPlaceholder": "O‘zgaruvchi — bu qiymat saqlaydigan nomli quti…",
+    "saveReflection": "Saqlash",
+    "saved": "Saqlanadi."
+  },
+  "Reviews": {
+    "title": "Bugungi takrorlash",
+    "subtitle": "Avval savolga javob bering, keyin baholang.",
+    "loading": "Kartalar yuklanmoqda…",
+    "loadError": "Kartalarni yuklab bo‘lmadi.",
+    "showAnswer": "Javobni ko‘rish",
+    "answer": "To‘g‘ri javob:",
+    "again": "Yana",
+    "hard": "Qiyin",
+    "good": "Yaxshi",
+    "easy": "Oson",
+    "allDone": "Hammasi tugadi! Bugun takrorlash yo‘q."
+  },
+  "Practice": {
+    "codeLabel": "Kod",
+    "run": "Ishga tushirish",
+    "running": "Ishlamoqda…",
+    "output": "Natija:",
+    "timeoutError": "Kod uzoq ishladi va to‘xtatildi (timeout).",
+    "check": "Tekshirish",
+    "passed": "Barcha testlar o‘tdi!",
+    "failed": "Ba’zi testlar o‘tmadi.",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+  },
+  "Roadmap": {
+    "title": "O‘quv xaritasi",
+    "subtitle": "Har bir tugun — bitta dars. Yashil — tugallangan, ko‘k — jarayonda.",
+    "loading": "Xarita yuklanmoqda…",
+    "loadError": "Xaritani yuklab bo‘lmadi.",
+    "prerequisite": "Oldin: {title}"
+  },
+  "Labs": {
+    "title": "Laboratoriya",
+    "loading": "Laboratoriya yuklanmoqda…",
+    "loadError": "Laboratoriyani yuklab bo‘lmadi.",
+    "progress": "Progress",
+    "stepOf": "Qadam {current} / {total}",
+    "hint": "Maslahat",
+    "markComplete": "Bajardim",
+    "nextStep": "Keyingi qadam",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+  },
+  "Tutor": {
+    "title": "AI o‘qituvchi",
+    "welcome": "Dars bo‘yicha savol bering.",
+    "placeholder": "Savol yozing…",
+    "send": "Yuborish",
+    "explainSimpler": "Oddiyroq tushuntir",
+    "explainSimplerPrompt": "Buni oddiyroq tushuntir.",
+    "giveExample": "Misol keltir",
+    "giveExamplePrompt": "Shunga kichik misol keltir.",
+    "typing": "Tutor yozmoqda…",
+    "hintLevel": "Yordam darajasi: {level}",
+    "signInRequired": "Savol berish uchun kiring.",
+    "signIn": "Kirish",
+    "genericError": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+  }
+}

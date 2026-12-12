@@ -1,0 +1,25 @@
+terms:
+- slug: join
+  locale: uz
+  term: JOIN
+  kid_definition: Ikki jadvalning mos qatorlarini birlashtirish.
+  formal_definition: Ikki jadvalning umumiy kalit ustuni bo'yicha qatorlarni birlashtiruvchi
+    SQL operatsiyasi.
+- slug: cte
+  locale: uz
+  term: CTE
+  kid_definition: WITH bilan nomlangan vaqtinchalik so'rov.
+  formal_definition: Common Table Expression — WITH kalit so'zi bilan yoziladigan,
+    asosiy so'rovda qayta foydalanish mumkin bo'lgan nomlangan vaqtinchalik natija.
+- slug: window-function
+  locale: uz
+  term: Window function
+  kid_definition: Qatorlarni yo'qotmasdan hisob bajaradigan funksiya.
+  formal_definition: OVER() iborasi bilan aniqlangan oyna bo'yicha hisob bajaradigan
+    SQL funksiyasi — guruh hisoblaridan farqli, qatorlar saqlanadi.
+- slug: index
+  locale: uz
+  term: Index
+  kid_definition: Qidiruvni tezlashtiruvchi tuzilma.
+  formal_definition: Jadvalda qatorlarni tez topish uchun yaratilgan qidiruv
+    tuzilmasi.

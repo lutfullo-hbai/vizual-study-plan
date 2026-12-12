@@ -1,0 +1,19 @@
+{
+  "id": "baza-scene",
+  "actors": [
+    { "id": "schema", "type": "diagram", "label": "Schema diagrammasi" },
+    { "id": "query", "type": "code", "label": "SQL so'rov" }
+  ],
+  "steps": [
+    { "caption": "Denormalized: foydalanuvchi ism ikkita jadvalda.", "do": [{ "type": "show", "actor": "schema" }] },
+    { "caption": "Normalized: users jadvali bir marta, FK orqali bog'liq.", "do": [{ "type": "set", "actor": "schema", "value": "normal" }] },
+    { "caption": "Index WHERE va JOIN ustunlarda — qidiruv O(log n).", "do": [{ "type": "set", "actor": "schema", "value": "index" }] },
+    { "caption": "N+1: 100 order uchun 100 ta alohida user so'rovi.", "do": [{ "type": "show", "actor": "query" }] },
+    { "caption": "JOIN: bitta so'rovda hammasi — N+1 yo'qoladi.", "do": [{ "type": "set", "actor": "query", "value": "join" }] },
+    { "caption": "ON DELETE CASCADE va RESTRICT tanlovi muhim.", "do": [{ "type": "set", "actor": "schema", "value": "fk" }] },
+    { "caption": "Schema o'zgarishi migratsiyadir — oldinga va orqaga ishlaydi.", "do": [{ "type": "keep", "actor": "schema" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "100 ta buyurtma uchun har birida alohida user so'rovi nechta SQL?" }
+  ]
+}

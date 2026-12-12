@@ -1,0 +1,16 @@
+terms:
+  - slug: dataframe
+    locale: uz
+    term: DataFrame
+    kid_definition: Nomlangan ustunlardan iborat jadval.
+    formal_definition: Pandas'ning asosiy ma'lumot tuzilmasi — turli turlardagi ustunlardan iborat ikki o'lchamli yorliqli ma'lumot tuzilmasi.
+  - slug: nan
+    locale: uz
+    term: NaN
+    kid_definition: "Yo'q yoki noma'lum qiymat."
+    formal_definition: "Not a Number — Pandas da yo'q yoki mavjud bo'lmagan ma'lumotni belgilovchi maxsus qiymat."
+  - slug: groupby
+    locale: uz
+    term: groupby
+    kid_definition: Qiymat bo'yicha guruhlash va har guruh uchun hisoblash.
+    formal_definition: "Pandas'da split-apply-combine jarayoni: ma'lumotni guruhlarga bo'lib, har guruhga funksiya qo'llash."

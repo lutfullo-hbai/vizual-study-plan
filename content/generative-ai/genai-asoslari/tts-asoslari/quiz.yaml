@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: TTS'da vocoder nima qiladi?
+    explanation: Vocoder mel spektrogrammani eshituvchan to'lqin shakliga (waveform) aylantiradi — ovozning yakuniy qismi.
+    options:
+      - { text: Mel spektrogrammani waveform'ga aylantiradi, correct: true }
+      - { text: Matnni fonetikaga aylantiradi }
+      - { text: Ovozni kompressiya qiladi }
+  - type: true_false
+    prompt: Zamonaviy TTS tabiiy insoniy ovoz sifatiga yetgan.
+    explanation: ElevenLabs, Eleven Turbo, OpenAI TTS kabi zamonaviy tizimlar ko'p holatlarda inson ovozidan ajratib bo'lmaydi — MOS baholari 4.0+ ga yetgan.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: TTS sifatini inson baholashida ishlatiladigan metrika?
+    explanation: MOS (Mean Opinion Score) inson tinglovchilari 1-5 shkalada baholaydigan tabiiylik ko'rsatkichi.
+    answer: MOS

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Umumiy tayyorgarlikni qayta ishlatish uchun pytest'da nima bor?
+    explanation: Fixture — test uchun kerakli ob'ektlarni yaratib, keyin tozalashni bajaruvchi funksiya.
+    options:
+      - { text: fixture, correct: true }
+      - { text: decorator }
+      - { text: print }
+  - type: true_false
+    prompt: Regression test topilgan bug qaytmasligini tekshiradi.
+    explanation: Bug tuzatilgandan keyin shu bug uchun yoziladigan test — regression test, u eski xatoning qaytmasligi uchun qoldiriladi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Bitta testni ko'p kirish bilan ishlatuvchi dekorator?
+    explanation: "@pytest.mark.parametrize dekoratori testni turli kirish qiymatlari bilan bir necha marta ishlatadi."
+    answer: parametrize

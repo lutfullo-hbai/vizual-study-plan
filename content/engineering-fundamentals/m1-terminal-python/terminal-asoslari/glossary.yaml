@@ -1,0 +1,16 @@
+terms:
+  - slug: terminal
+    locale: uz
+    term: Terminal
+    kid_definition: Kompyuterga so'z bilan buyruq beradigan oyna.
+    formal_definition: Operatsion tizim bilan matn interfeysi orqali aloqa o'rnatish dasturi.
+  - slug: joriy-papka
+    locale: uz
+    term: Joriy papka
+    kid_definition: Hozir ishlayotgan joy.
+    formal_definition: Shell jarayonining hozirgi ishchi katalogi (working directory).
+  - slug: nisbiy-yol
+    locale: uz
+    term: Nisbiy yol
+    kid_definition: Hozirgi joyingizdan boshlanadigan fayl manzili.
+    formal_definition: Joriy katalogdan boshlanadigan fayl tizimi yo'li.

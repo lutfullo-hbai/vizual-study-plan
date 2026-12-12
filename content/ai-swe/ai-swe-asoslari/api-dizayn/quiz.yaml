@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Yangi resurs yaratilganda to'g'ri status kodi?
+    explanation: 201 Created yangi resurs yaratilganini bildiradi va Location headerida yangi resurs URL'i ko'rsatilishi kerak.
+    options:
+      - { text: "201", correct: true }
+      - { text: "200" }
+      - { text: "204" }
+  - type: true_false
+    prompt: PATCH va PUT bir xil ishlaydi.
+    explanation: PUT resursni to'liq almashtiradi; PATCH esa faqat ko'rsatilgan maydonlarni yangilaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: HTTP API uchun mashhur hujjatlash standarti?
+    explanation: OpenAPI (ilgari Swagger) HTTP API'larni mashinalar va odamlar o'qiy oladigan formatda tavsiflash standarti.
+    answer: OpenAPI

@@ -1,0 +1,19 @@
+{
+  "id": "mlops-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "ML pipeline" },
+    { "id": "monitor", "type": "graph", "label": "Monitoring metrika" }
+  ],
+  "steps": [
+    { "caption": "Train → eval → register: model versiyalangan.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "Canary: yangi model 5% traffic, eski 95%.", "do": [{ "type": "set", "actor": "oqim", "value": "canary" }] },
+    { "caption": "Shadow mode: yangi model hisoblaydi, chiqish eski model.", "do": [{ "type": "set", "actor": "oqim", "value": "shadow" }] },
+    { "caption": "Data drift: input taqsimoti trening'dan farqlanadi.", "do": [{ "type": "show", "actor": "monitor" }] },
+    { "caption": "Alert: accuracy 60% ga tushdi — rollback.", "do": [{ "type": "set", "actor": "monitor", "value": "alert" }] },
+    { "caption": "Retraining trigger: yangi ma'lumot to'plandi.", "do": [{ "type": "set", "actor": "oqim", "value": "retrain" }] },
+    { "caption": "Model registry: qaysi versiya qachon chiqarilgan.", "do": [{ "type": "keep", "actor": "oqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Production accuracy keskin tushsa dastlab nima qilinadi?" }
+  ]
+}

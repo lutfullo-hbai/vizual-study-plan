@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Testlash eng oson bo'lgan kod qaysi?
+    explanation: Pure funksiya bir xil kirish uchun har doim bir xil chiqish beradi va yon ta'siri yo'q — testlash oson.
+    options:
+      - { text: "Toza (pure) funksiya", correct: true }
+      - { text: Fayl yozuvchi }
+      - { text: Global holatga tayangan }
+  - type: true_false
+    prompt: Refaktor paytida xulq o'zgarishi mumkin.
+    explanation: Refaktoring ta'rifi bo'yicha tashqi xulqni o'zgartirmay tuzilmani yaxshilash; xulq o'zgarsa bu refaktoring emas.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: "I/O'siz, faqat kirishdan chiqish hisoblaydigan funksiya?"
+    explanation: Pure funksiya bir xil kirish uchun har doim bir xil natija beradi va tashqi holatni o'zgartirmaydi.
+    answer: pure

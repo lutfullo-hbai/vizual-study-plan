@@ -1,0 +1,19 @@
+{
+  "id": "asr-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "ASR oqimi" },
+    { "id": "whisper", "type": "diagram", "label": "Whisper arxitekturasi" }
+  ],
+  "steps": [
+    { "caption": "Audio → mel spectrogram → encoder → text.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "Whisper: 680 000 soat audio bilan trening qilingan.", "do": [{ "type": "show", "actor": "whisper" }] },
+    { "caption": "Encoder: mel spectrogram → kontekst vektori.", "do": [{ "type": "set", "actor": "whisper", "value": "encoder" }] },
+    { "caption": "Decoder: token-token generatsiya, attention encoder'ga.", "do": [{ "type": "set", "actor": "whisper", "value": "decoder" }] },
+    { "caption": "WER: qancha so'z noto'g'ri — past bo'lsa yaxshi.", "do": [{ "type": "set", "actor": "oqim", "value": "wer" }] },
+    { "caption": "O'zbek, rus, ingliz — 99 til qo'llab-quvvatlaydi.", "do": [{ "type": "set", "actor": "whisper", "value": "langs" }] },
+    { "caption": "Muammo: shovqin, aksent, domen terminlari.", "do": [{ "type": "keep", "actor": "oqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Whisper'ni tibbiy terminologiya uchun yaxshilash uchun nima qilish kerak?" }
+  ]
+}

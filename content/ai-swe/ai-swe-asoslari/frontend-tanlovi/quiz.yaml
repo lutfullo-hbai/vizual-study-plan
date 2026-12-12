@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: SEO uchun qaysi rendering yaxshiroq?
+    explanation: SSR (Server-Side Rendering) server sahifani HTML sifatida jo'natadi — qidirish tizimlari uni to'g'ri indekslaydi.
+    options:
+      - { text: SSR (server-side rendering), correct: true }
+      - { text: SPA (client-side rendering) }
+      - { text: Ikkalasi bir xil }
+  - type: true_false
+    prompt: Backend har qanday origin'dan so'rovga javob beradi.
+    explanation: CORS siyosati qaysi origin'lar browser'dan so'rov yuborishga ruxsatli ekanligini belgilaydi — backend sozlashi shart.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Backend va frontend kelishuvi hujjati?
+    explanation: API contract qaysi endpoint'lar, qanday so'rov/javob shakli bo'lishini ta'riflovchi hujjat.
+    answer: contract

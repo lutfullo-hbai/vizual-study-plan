@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Yaxshi PR qanday bo'ladi?
+    explanation: Kichik va aniq chegaralangan PR ko'rib chiqish, test qilish va merge qilishni osonlashtiradi.
+    options:
+      - { text: Kichik va aniq chegaralangan, correct: true }
+      - { text: Iloji boricha katta }
+      - { text: Izohsiz }
+  - type: true_false
+    prompt: Maxfiy kalitlar commit qilinmasligi kerak.
+    explanation: Maxfiy kalitlar (API key, parol) git tarixiga tushsa, amalda o'chirib bo'lmaydi — ularni .env faylida saqlash kerak.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Loyihani ishga tushirish yo'riqnomasi fayli?
+    explanation: README.md loyihaning asosiy hujjati bo'lib, setup, ishga tushirish va test qilish yo'riqnomalarini o'z ichiga oladi.
+    answer: README

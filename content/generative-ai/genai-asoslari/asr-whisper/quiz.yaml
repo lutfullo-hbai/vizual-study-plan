@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Whisper qanday kirish format qabul qiladi?
+    explanation: Whisper ovozni mel spectrogram'ga aylantiradi va encoder-decoder Transformer arxitekturasida qayta ishlaydi.
+    options:
+      - { text: Mel spectrogram, correct: true }
+      - { text: Ham o'zi raw waveform }
+      - { text: Faqat inglizcha ovoz }
+  - type: true_false
+    prompt: WER qanchalik past bo'lsa, model shunchalik yaxshi.
+    explanation: WER (Word Error Rate) past bo'lsa model kam xato qiladi — 0% mukammal, 100% barcha so'z noto'g'ri.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Ovozni yozma matnga aylantirish jarayoni?
+    explanation: Transcription yoki ASR (Automatic Speech Recognition) ovoz signalini matn ko'rinishiga avtomatik aylantirish.
+    answer: transcription

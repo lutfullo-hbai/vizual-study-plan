@@ -1,0 +1,19 @@
+{
+  "id": "rag-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "RAG oqimi" },
+    { "id": "vektor", "type": "graph", "label": "Vektor makon" }
+  ],
+  "steps": [
+    { "caption": "Hujjatlar chunk'larga bo'linadi: 500 token.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "Har chunk embedding'ga aylantiriladi.", "do": [{ "type": "show", "actor": "vektor" }] },
+    { "caption": "So'rov ham embedding'ga aylantiriladi.", "do": [{ "type": "set", "actor": "vektor", "value": "query" }] },
+    { "caption": "Kosinuslik yaqinlik: eng mos 3 ta chunk topiladi.", "do": [{ "type": "set", "actor": "vektor", "value": "cosine" }] },
+    { "caption": "Top-k chunk'lar va so'rov LLM ga yuboriladi.", "do": [{ "type": "set", "actor": "oqim", "value": "llm" }] },
+    { "caption": "LLM faqat kontekstdagi ma'lumot asosida javob beradi.", "do": [{ "type": "set", "actor": "oqim", "value": "answer" }] },
+    { "caption": "Kontekst yo'q → 'ma'lumot topilmadi' deyiladi.", "do": [{ "type": "keep", "actor": "oqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Retrieval natijasi bo'sh bo'lsa LLM nima javob berishi kerak?" }
+  ]
+}

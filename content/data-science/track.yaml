@@ -1,0 +1,13 @@
+slug: data-science
+title: Ma'lumotlar fani
+summary: Statistika, baholash, klasterlash va vizualizatsiya — maʼlumotdan qarorga oʻting.
+order: 6
+icon: bar-chart
+status: published
+translations:
+  - locale: ru
+    title: Наука о данных
+    summary: Статистика, оценка, кластеризация и визуализация — от данных к решениям.
+  - locale: en
+    title: Data Science
+    summary: Statistics, evaluation, clustering, and visualization — from data to decisions.

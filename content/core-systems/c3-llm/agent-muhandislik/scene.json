@@ -1,0 +1,19 @@
+{
+  "id": "agent-scene",
+  "actors": [
+    { "id": "loop", "type": "diagram", "label": "Agentic loop" },
+    { "id": "harness", "type": "box", "label": "Harness" }
+  ],
+  "steps": [
+    { "caption": "Agentic loop: vazifa → reja → tool call → observation → keyingi qadam.", "do": [{ "type": "show", "actor": "loop" }] },
+    { "caption": "Harness: CLAUDE.md, permissions, skills, hooks.", "do": [{ "type": "show", "actor": "harness" }] },
+    { "caption": "Hook: har tahrirdan keyin test avtomatik ishga tushadi.", "do": [{ "type": "set", "actor": "harness", "value": "hook" }] },
+    { "caption": "Test qizil, lekin agent 'bajarildi' dedi.", "do": [{ "type": "set", "actor": "loop", "value": "conflict" }] },
+    { "caption": "Testga ishonamiz, agentga emas.", "do": [{ "type": "set", "actor": "loop", "value": "verify" }] },
+    { "caption": "Diff review: noto'g'ri taklif rad etiladi.", "do": [{ "type": "set", "actor": "harness", "value": "review" }] },
+    { "caption": "Vazifa, mezon, tekshiruv, review — to'g'ri agentic jarayon.", "do": [{ "type": "keep", "actor": "loop" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Test qizil bo'lsa, agent xulosasiga ishonamizmi?" }
+  ]
+}

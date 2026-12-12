@@ -1,0 +1,14 @@
+slug: ai-swe-asoslari
+title: AI dasturiy muhandislik asoslari
+summary: Tarmoq, arxitektura, API, baza, test, DevOps va frontend — to'liq stack tushunish.
+order: 0
+estimatedMinutes: 160
+level: advanced
+status: published
+translations:
+  - locale: ru
+    title: Основы AI-разработки ПО
+    summary: Сеть, архитектура, API, база данных, тестирование, DevOps и фронтенд — полное понимание стека.
+  - locale: en
+    title: AI Software Engineering Foundations
+    summary: Networking, architecture, API, database, testing, DevOps, and frontend — full stack understanding.

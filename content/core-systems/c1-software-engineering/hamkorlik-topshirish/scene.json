@@ -1,0 +1,19 @@
+{
+  "id": "collab-scene",
+  "actors": [
+    { "id": "pr", "type": "diagram", "label": "PR jarayoni" },
+    { "id": "readme", "type": "code", "label": "README" }
+  ],
+  "steps": [
+    { "caption": "PR kichik va aniq chegaralangan o'zgarishdan iborat.", "do": [{ "type": "show", "actor": "pr" }] },
+    { "caption": "Review izohi beriladi.", "do": [{ "type": "set", "actor": "pr", "value": "comment" }] },
+    { "caption": "Tuzatish qilinib, qayta review so'raladi.", "do": [{ "type": "set", "actor": "pr", "value": "revised" }] },
+    { "caption": "Parol kodda topildi — .env ga ko'chirish taklifi.", "do": [{ "type": "set", "actor": "pr", "value": "secret-found" }] },
+    { "caption": "README: setup, deps, config, run, test qadamlari.", "do": [{ "type": "show", "actor": "readme" }] },
+    { "caption": "Yangi muhitda README ga amal qilinadi.", "do": [{ "type": "set", "actor": "readme", "value": "test" }] },
+    { "caption": "PR → review → revise → merge jarayoni.", "do": [{ "type": "keep", "actor": "pr" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Parol kodda tursa review nima deydi?" }
+  ]
+}

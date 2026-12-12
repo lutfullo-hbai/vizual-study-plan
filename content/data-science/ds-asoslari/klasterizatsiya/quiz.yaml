@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: K-means algoritmida k nima?
+    explanation: K k-means da yaratilishi kerak bo'lgan klasterlar soni — foydalanuvchi oldindan belgilaydi.
+    options:
+      - { text: Klasterlar soni, correct: true }
+      - { text: Iteratsiyalar soni }
+      - { text: Ma'lumot o'lchamlari soni }
+  - type: true_false
+    prompt: DBSCAN k sonini oldindan belgilashni talab qilmaydi.
+    explanation: DBSCAN klasterlar sonini o'zi aniqlaydi — faqat eps (radius) va min_samples parametrlari kerak.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Optimal k ni tanlash uchun inertia egri chizig'i usuli?
+    explanation: Elbow method inertia va k orasidagi grafik ko'rsatib, "tirsak" nuqtasi optimal k ni bildiradi.
+    answer: elbow

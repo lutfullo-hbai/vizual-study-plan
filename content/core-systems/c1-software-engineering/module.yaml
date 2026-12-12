@@ -1,0 +1,14 @@
+slug: c1-software-engineering
+title: AI uchun dasturiy muhandislik
+summary: O'qiladigan kod, testing, refaktoring va jamoa bilan ishlash ko'nikmalari.
+order: 0
+estimatedMinutes: 80
+level: intermediate
+status: published
+translations:
+  - locale: ru
+    title: Разработка ПО для ИИ
+    summary: Читаемый код, тестирование, рефакторинг и навыки командной работы.
+  - locale: en
+    title: Software Engineering for AI
+    summary: Readable code, testing, refactoring, and team collaboration skills.

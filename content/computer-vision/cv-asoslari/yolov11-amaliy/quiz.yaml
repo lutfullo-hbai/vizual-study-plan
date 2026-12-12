@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: data.yaml faylida nima ko'rsatiladi?
+    explanation: data.yaml dataset yo'llari (train, val), sinf soni (nc) va sinf nomlarini o'z ichiga oladi.
+    options:
+      - { text: "Dataset yo'llari va sinf nomlari", correct: true }
+      - { text: Model arxitekturasi }
+      - { text: Trening hyperparametrlari }
+  - type: true_false
+    prompt: YOLO'ni trening uchun GPU shart.
+    explanation: GPU'siz ham CPU'da trening mumkin lekin juda sekin — kichik dataset uchun CPU qabul qilinadi, katta dataset uchun GPU shart.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Modelni edge device uchun optimallashtirish formati?
+    explanation: ONNX (Open Neural Network Exchange) turli frameworklar va qurilmalar orasida model almashish uchun standart format.
+    answer: ONNX

@@ -1,0 +1,16 @@
+terms:
+  - slug: chi-kvadrat
+    locale: uz
+    term: Chi-kvadrat
+    kid_definition: Ikki kategorik o'zgaruvchi o'rtasidagi bog'liqlikni tekshirish testi.
+    formal_definition: Kuzatilgan va kutilgan chastotalar o'rtasidagi farqni o'lchaydigan statistik test.
+  - slug: anova
+    locale: uz
+    term: ANOVA
+    kid_definition: "Uch va undan ortiq guruh o'rtachalarini bir vaqtda solishtirish."
+    formal_definition: Dispersiya tahlili — guruhlar ichidagi va guruhlar o'rtasidagi dispersiyalarni solishtiruvchi F-test.
+  - slug: paired-data
+    locale: uz
+    term: Paired data
+    kid_definition: Bir odam yoki ob'ektni ikki marta o'lchash.
+    formal_definition: Bir xil sub'ektdan ikki turli sharoitda olingan o'lchovlar juftligi.

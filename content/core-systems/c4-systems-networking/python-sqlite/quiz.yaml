@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: SQL injection'dan nima himoya qiladi?
+    explanation: Parameterized query (?) operatorlari orqali qiymatlarni so'rovdan alohida uzatadi, bu SQL injection'ni oldini oladi.
+    options:
+      - { text: Parametrli so'rov, correct: true }
+      - { text: Satr qo'shish }
+      - { text: Katta harflar }
+  - type: true_false
+    prompt: Transaction yarim bajarilib qolishi mumkin.
+    explanation: To'g'ri transaksiyada atomik xususiyat bo'lib, yoki hammasi bajariladi yoki xato bo'lsa rollback qilinadi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: "O'zgarishni doimiy qiluvchi buyruq?"
+    explanation: commit() transaksiyani yakunlaydi va o'zgarishlarni diskka doimiy yozadi.
+    answer: commit

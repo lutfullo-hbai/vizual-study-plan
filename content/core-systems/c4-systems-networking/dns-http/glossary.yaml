@@ -1,0 +1,21 @@
+terms:
+  - slug: dns
+    locale: uz
+    term: DNS
+    kid_definition: Domen nomini IP manzilga aylantiruvchi tizim.
+    formal_definition: Domain Name System — ierarxik, taqsimlangan matn nomlarini (masalan google.com) IP manzillarga tarjima qiluvchi tizim.
+  - slug: rtt
+    locale: uz
+    term: RTT
+    kid_definition: Paket borganicha va qaytib kelishi uchun ketgan vaqt.
+    formal_definition: Round-Trip Time — tarmoqda paket jo'natilgandan javob olinguncha o'tgan vaqt (ms).
+  - slug: status-code
+    locale: uz
+    term: Status code
+    kid_definition: HTTP javob natijasini bildiruvchi uch xonali raqam.
+    formal_definition: HTTP so'rovga qaytarilgan javobning natijasini belgilovchi uch xonali raqam; 2xx muvaffaqiyat, 4xx mijoz xatosi, 5xx server xatosi.
+  - slug: tls
+    locale: uz
+    term: TLS
+    kid_definition: Internet trafigini shifrolovchi protokol.
+    formal_definition: Transport Layer Security — tarmoq aloqasini shifrlash va autentifikatsiya qilish uchun kriptografik protokol.

@@ -1,0 +1,13 @@
+slug: core-systems
+title: Tizim asoslari
+summary: Yaxshi kod yozish, ML tushunish, tarmoq va API qurish — amaliy muhandislik koʻnikmalari.
+order: 2
+icon: layers
+status: published
+translations:
+  - locale: ru
+    title: Основные системы
+    summary: Написание качественного кода, понимание ML, сети и построение API — практические навыки инженерии.
+  - locale: en
+    title: Core Systems
+    summary: Clean code, ML understanding, networking, and building APIs — practical engineering skills.

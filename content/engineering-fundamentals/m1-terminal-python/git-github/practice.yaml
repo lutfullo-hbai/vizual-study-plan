@@ -1,0 +1,7 @@
+tests:
+  - name: conflict bor
+    code: assert has_conflict(["a"], ["b"], ["c"]) is True
+  - name: conflict yo'q — faqat biri o'zgardi
+    code: assert has_conflict(["a"], ["b"], ["a"]) is False
+  - name: ikkalasi ham o'zgartirmadi
+    code: assert has_conflict(["a"], ["a"], ["a"]) is False

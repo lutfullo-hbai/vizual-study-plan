@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Zero-shot learning nima?
+    explanation: Zero-shot misolsiz, faqat topshiriq tavsifi asosida vazifani bajarish — LLM oldingi bilimini ishlatadi.
+    options:
+      - { text: Misolsiz topshiriqni bajarish, correct: true }
+      - { text: Nol natija berish }
+      - { text: Hech qanday trening qilmaslik }
+  - type: true_false
+    prompt: LLM NLP vazifalari uchun alohida modellar kerak emas.
+    explanation: Zamonaviy LLM'lar prompt orqali ko'plab NLP vazifalarni bajarishi mumkin — ammo ixtisoslashgan model ba'zan yaxshiroq ishlaydi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Nomlangan shaxs/joy/tashkilot ajratish vazifasi?
+    explanation: NER (Named Entity Recognition) matndan shaxs, joy, tashkilot kabi nomlangan vositalarni ajratib olish.
+    answer: NER

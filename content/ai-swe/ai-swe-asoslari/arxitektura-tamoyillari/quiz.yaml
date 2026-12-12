@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: S - SOLID da nima?
+    explanation: "SOLID'ning S — Single Responsibility Principle: sinf yoki modul faqat bitta mas'uliyatga ega bo'lishi kerak."
+    options:
+      - { text: Single Responsibility Principle, correct: true }
+      - { text: Separation of Concerns }
+      - { text: State Pattern }
+  - type: true_false
+    prompt: Tight coupling yaxshi arxitektura belgisi.
+    explanation: Tight coupling modular mustaqillikni pasaytiradi va o'zgartirishni qiyinlashtiradi — loose coupling yaxshiroq.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Modul ichki birligini bildiruvchi atama?
+    explanation: Cohesion modul ichidagi elementlarning bir-biriga qanchalik bog'liqligini bildiradi — yuqori cohesion yaxshi.
+    answer: cohesion

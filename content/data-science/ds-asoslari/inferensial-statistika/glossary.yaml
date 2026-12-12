@@ -1,0 +1,25 @@
+terms:
+- slug: hypothesis
+  locale: uz
+  term: Hypothesis test
+  kid_definition: Statistik farazni ma'lumot asosida tekshirish.
+  formal_definition: Nol-faraz (H0) ni ma'lumotga asoslangan statistik dalil bilan rad etish yoki rad
+    etmaslikka qaratilgan jarayon.
+- slug: p-value
+  locale: uz
+  term: p-value
+  kid_definition: H0 to'g'ri bo'lsa, kuzatilgan natija kabi yoki kuchli natija ehtimoli.
+  formal_definition: Nol-faraz haqiqiy bo'lganda, kuzatilgan yoki undan ekstremal statistika olish ehtimoli
+    — odatda 0.05 ostida statistik ahamiyatli.
+- slug: confidence-interval
+  locale: uz
+  term: Confidence interval
+  kid_definition: Haqiqiy qiymatni o'z ichiga olishi mumkin bo'lgan ishonchli oraliq.
+  formal_definition: Takroriy tanlovlarda ma'lum foiz (masalan, 95%) hollarda aholi parametrini o'z ichiga
+    oladigan oraliq bahosi.
+- slug: ab-test
+  locale: uz
+  term: A/B test
+  kid_definition: Ikki variant qaysi biri yaxshiroq ekanligi uchun nazoratli eksperiment.
+  formal_definition: Foydalanuvchilarni tasodifiy ikki guruhga bo'lib (A va B variantlar), ularning xulq-atvorini
+    statistik usullar bilan taqqoslaydigan eksperiment.

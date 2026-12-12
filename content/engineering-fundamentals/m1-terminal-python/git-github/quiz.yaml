@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Faylni keyingi commit'ga tayyorlash buyrug'i?"
+    explanation: git add faylni staging area'ga qo'shadi, shundan so'ng commit qilinadi.
+    options:
+      - { text: git add, correct: true }
+      - { text: git push }
+      - { text: git clone }
+  - type: true_false
+    prompt: Branch ochish asosiy koddan nusxa olib, uni buzmaydi.
+    explanation: Branch asosiy tarmoqdan ajralib, mustaqil rivojlanadi va asosiy kodni o'zgartirmaydi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: "Masofaviy o'zgarishlarni olib, birlashtiruvchi buyruq?"
+    explanation: git pull masofaviy repodagi o'zgarishlarni olib, joriy branchga birlashtiradi.
+    answer: git pull

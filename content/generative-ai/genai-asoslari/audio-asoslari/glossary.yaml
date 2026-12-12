@@ -1,0 +1,21 @@
+terms:
+  - slug: waveform
+    locale: uz
+    term: Waveform
+    kid_definition: Ovozning vaqt bo'yicha amplitudasi grafigi.
+    formal_definition: Audio signalni vaqt bo'yicha havo bosimi o'zgarishini (amplitudani) ko'rsatuvchi 1D raqamli ketma-ketlik.
+  - slug: spectrogram
+    locale: uz
+    term: Spectrogram
+    kid_definition: Ovozning vaqt va chastota bo'yicha tasvirlanishi.
+    formal_definition: Audio signalni vaqt (x), chastota (y) va intensivlik (rang) bo'yicha ko'rsatuvchi 2D tasvir — STFT yordamida hosil qilinadi.
+  - slug: sample-rate
+    locale: uz
+    term: Sample rate
+    kid_definition: Sekundda namunalangan audio qiymatlar soni.
+    formal_definition: Audio signalni raqamlashtirish chastotasi (Hz yoki kHz) — 16kHz = sekundda 16 000 namuna; Shannon teoremasiga ko'ra max eshituvchan chastotaning ikki barobari kerak.
+  - slug: mel
+    locale: uz
+    term: Mel spectrogram
+    kid_definition: Inson qulog'i sezgirligiga mos shkala ishlatuvchi spektrogramma.
+    formal_definition: Chastota o'qi Mel shkalasiga aylantirilgan spektrogramma — past chastotalarni yaxshiroq ajratadi, inson eshitishiga mos modellashtirish uchun ishlatiladi.

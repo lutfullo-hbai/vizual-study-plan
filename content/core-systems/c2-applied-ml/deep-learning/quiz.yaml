@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Og'irliklarni yangilash uchun qaysi signal ishlatiladi?"
+    explanation: Gradient loss funksiyasining og'irliklarga nisbatan hosilasi bo'lib, qaysi yo'nalishda yangilash kerakligini ko'rsatadi.
+    options:
+      - { text: Gradient, correct: true }
+      - { text: Accuracy }
+      - { text: Batch soni }
+  - type: true_false
+    prompt: "Inference paytida og'irliklar o'zgaradi."
+    explanation: Inference paytida model faqat bashorat qiladi, og'irliklar o'zgartirilmaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: PyTorch'da avtomatik gradient hisoblash tizimi?
+    explanation: Autograd PyTorch'ning avtomatik differentsiatsiya tizimi bo'lib, backward() chaqirilganda gradientlarni hisoblaydi.
+    answer: autograd

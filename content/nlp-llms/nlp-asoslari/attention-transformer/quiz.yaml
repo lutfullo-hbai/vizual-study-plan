@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Self-attention nima qiladi?
+    explanation: Self-attention ketma-ketlikning har bir elementiga boshqa barcha elementlar bilan bog'liqligini o'lchab kontekstualizatsiya qiladi.
+    options:
+      - { text: Har so'z boshqa so'zlarga diqqatini o'lchaydi, correct: true }
+      - { text: So'zlarni tasodifiy aralashtiradi }
+      - { text: Faqat qo'shni so'zlarni qaraydi }
+  - type: true_false
+    prompt: Transformer parallel hisoblaydi.
+    explanation: Transformer barcha so'zlarni bir vaqtda parallel qayta ishlaydi — RNN ketma-ket ishlaydi, shuning uchun Transformer tezroq.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Bir necha parallel attention oqimi nomi?
+    explanation: Multi-head attention bir necha boshdan parallel attention o'rganadi — har biri turli aspektlarga e'tibor qaratadi.
+    answer: multi-head

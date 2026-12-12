@@ -1,0 +1,25 @@
+terms:
+- slug: unit-test
+  locale: uz
+  term: Unit test
+  kid_definition: Bitta funksiya yoki modulni tekshiradigan test.
+  formal_definition: Kodning bitta birligi — funksiya, metod yoki modul — to'g'ri ishlashini alohida tekshiradigan
+    avtomatik test.
+- slug: integration-test
+  locale: uz
+  term: Integration test
+  kid_definition: Bir necha qismning birgalikda ishlashini testlash.
+  formal_definition: Ma'lumotlar bazasi, tashqi API va boshqa haqiqiy komponentlar birgalikda to'g'ri
+    ishlashini tekshiruvchi test.
+- slug: e2e-test
+  locale: uz
+  term: E2E test
+  kid_definition: Foydalanuvchi nuqtai nazaridan to'liq yo'lni testlash.
+  formal_definition: End-to-end — foydalanuvchi harakatlari ketma-ketligini simulyatsiya qilib, to'liq
+    tizim oqimini tekshiruvchi test.
+- slug: coverage
+  locale: uz
+  term: Coverage
+  kid_definition: Testlar tomonidan bajarilgan kod qismi foizi.
+  formal_definition: Testlar davomida bajarilgan kod satrlari, shaxobchalar yoki bayonotlarning umumiy
+    kodga nisbati — test qamrovi o'lchovi.

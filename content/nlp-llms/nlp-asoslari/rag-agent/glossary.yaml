@@ -1,0 +1,21 @@
+terms:
+  - slug: rag
+    locale: uz
+    term: RAG
+    kid_definition: Qidirib topib, keyin generatsiya qilish.
+    formal_definition: Retrieval-Augmented Generation — LLM generation oldidan relevant hujjat bo'laklarini qidirib, kontekst sifatida beradigan yondashuv.
+  - slug: agentic
+    locale: uz
+    term: Agentic RAG
+    kid_definition: Agent qidiruv strategiyasini o'zi belgilaydigan RAG.
+    formal_definition: LLM agent qidiruv strategiyasini, qancha qidiruv qilishni va natijalarni qanday birlashtirini o'zi belgilaydigan kengaytirilgan RAG arxitekturasi.
+  - slug: reranking
+    locale: uz
+    term: Reranking
+    kid_definition: Dastlabki qidiruv natijalarini qayta tartiblash.
+    formal_definition: Dastlabki retrieval natijalarini so'rovga nisbatan relevance bo'yicha kross-encoder yoki boshqa model yordamida qayta tartiblash.
+  - slug: guardrail
+    locale: uz
+    term: Guardrail
+    kid_definition: LLM chiqishini xavfsizlik uchun filtrlash.
+    formal_definition: LLM chiqishini toxik, noto'g'ri yoki noo'rin kontent uchun tekshiruvchi va filtrovchi qo'riqchi tizim.

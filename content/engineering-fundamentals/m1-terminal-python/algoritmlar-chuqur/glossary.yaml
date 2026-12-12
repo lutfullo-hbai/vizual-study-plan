@@ -1,0 +1,16 @@
+terms:
+  - slug: tradeoff
+    locale: uz
+    term: Tradeoff
+    kid_definition: Birini yaxshilash uchun boshqasini qurbon qilish.
+    formal_definition: Bir maqsadga erishish uchun boshqa maqsaddan voz kechish zaruriyati — masalan, tezlik uchun xotira.
+  - slug: two-pointers
+    locale: uz
+    term: Two pointers
+    kid_definition: Ro'yxatning ikkala uchidan qaraydigan usul.
+    formal_definition: Saralangan massivda ikki ko'rsatkichni ikkala uchdan bir-biriga yurgazib O(n) yechim topuvchi algoritmik usul.
+  - slug: hash-set
+    locale: uz
+    term: Hash set
+    kid_definition: "O'rtacha O(1) da tekshirish imkonini beradigan to'plam."
+    formal_definition: Hash funksiyasiga asoslangan, element borligini o'rtacha O(1) vaqtda tekshiradigan ma'lumotlar tuzilmasi.

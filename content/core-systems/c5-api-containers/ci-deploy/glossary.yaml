@@ -1,0 +1,21 @@
+terms:
+  - slug: pipeline
+    locale: uz
+    term: Pipeline
+    kid_definition: Avtomatik ketma-ket bosqichlar zanjiri.
+    formal_definition: Kodni sifat tekshiruvi, build va deploymentdan o'tkazadigan avtomatlashtirilgan bosqichlar ketma-ketligi.
+  - slug: canary
+    locale: uz
+    term: Canary
+    kid_definition: Yangi versiyani avval oz foydalanuvchiga chiqarish.
+    formal_definition: Yangi releazni avval trafikning kichik qismiga chiqarib, xato borligini tekshiradigan deploy strategiyasi.
+  - slug: blue-green
+    locale: uz
+    term: Blue-green
+    kid_definition: Eski va yangi muhitni parallel tutib, trafik to'liq o'tkazilishi.
+    formal_definition: Ikki identik muhit (blue va green) ni parallel tutib, bir zumda trafik almashinuviga imkon beruvchi deploy strategiyasi.
+  - slug: compose
+    locale: uz
+    term: Compose
+    kid_definition: Ko'p konteynerli ilovani bitta YAML faylda ta'riflash.
+    formal_definition: Docker Compose — ko'p konteynerli ilova xizmatlarini, tarmoqlarini va volumelarini YAML faylda ta'riflovchi vosita.

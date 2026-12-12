@@ -1,0 +1,11 @@
+tests:
+  - name: asosiy
+    code: |
+      bow = bag_of_words(["mushuk o'ynadi", "it o'ynadi"])
+      assert "mushuk" in bow
+      assert "it" in bow
+  - name: takrorlanish sanaladi
+    code: |
+      bow = bag_of_words(["a a b", "b c"])
+      assert bow["a"] == 2
+      assert bow["b"] == 2

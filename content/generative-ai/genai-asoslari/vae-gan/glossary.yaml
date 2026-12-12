@@ -1,0 +1,21 @@
+terms:
+  - slug: vae
+    locale: uz
+    term: VAE
+    kid_definition: Latent makonda taqsimot o'rganadigan generativ model.
+    formal_definition: Variational Autoencoder — encoder latent taqsimot parametrlarini (μ, σ), decoder esa taqsimotdan namunalangan z vektordan original ma'lumotni rekonstruktsiya qiladigan generativ model.
+  - slug: gan
+    locale: uz
+    term: GAN
+    kid_definition: Generator va Discriminator o'rtasidagi raqobatga asoslangan generativ model.
+    formal_definition: Generative Adversarial Network — Generator soxta namunalar yaratib Discriminatorni aldashga, Discriminator esa haqiqiy va soxta namunalarni ajratishga harakat qiladigan adversarial trening arxitekturasi.
+  - slug: generator
+    locale: uz
+    term: Generator
+    kid_definition: GAN'da soxta namunalar yasovchi tarmoq.
+    formal_definition: GAN'ning shovqin vektoridan haqiqiy ma'lumotga o'xshash soxta namunalar generatsiya qiladigan tarkibiy qismi.
+  - slug: discriminator
+    locale: uz
+    term: Discriminator
+    kid_definition: GAN'da haqiqiy va soxta namunani ajratuvchi tarmoq.
+    formal_definition: GAN'ning haqiqiy va Generator tomonidan yaratilgan soxta namunani ajratishni o'rganadigan ikkilik klassifikator.

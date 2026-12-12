@@ -1,0 +1,14 @@
+slug: genai-asoslari
+title: Generativ AI asoslari
+summary: Embeddinglar, attention, LLM, VAE/GAN, diffuziya, audio, ASR va TTS — generativ AI to'liq yo'li.
+order: 0
+estimatedMinutes: 180
+level: advanced
+status: published
+translations:
+  - locale: ru
+    title: Основы генеративного ИИ
+    summary: Эмбеддинги, внимание, LLM, VAE/GAN, диффузия, аудио, ASR и TTS — полный путь в GenAI.
+  - locale: en
+    title: Generative AI Foundations
+    summary: Embeddings, attention, LLM, VAE/GAN, diffusion, audio, ASR, and TTS — the full GenAI path.

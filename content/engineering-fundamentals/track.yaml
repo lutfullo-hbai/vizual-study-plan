@@ -1,0 +1,13 @@
+slug: engineering-fundamentals
+title: Muhandislik asoslari
+summary: Dasturlashning birinchi qadamlari — terminal, Python, Git, matematika va ma'lumot asos yoʻnalishlari.
+order: 1
+icon: terminal
+status: published
+translations:
+  - locale: ru
+    title: Основы инженерии
+    summary: Первые шаги в программировании — терминал, Python, Git, математика и основы работы с данными.
+  - locale: en
+    title: Engineering Fundamentals
+    summary: First steps in software — terminal, Python, Git, math, and data foundations.

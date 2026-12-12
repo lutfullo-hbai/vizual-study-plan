@@ -1,0 +1,19 @@
+{
+  "id": "ip-scene",
+  "actors": [
+    { "id": "tarmoq", "type": "graph", "label": "Tarmoq xaritasi" },
+    { "id": "port", "type": "table", "label": "Port jadvali" }
+  ],
+  "steps": [
+    { "caption": "Switch ko'cha ichida, router ko'chalar orasida ishlaydi.", "do": [{ "type": "show", "actor": "tarmoq" }] },
+    { "caption": "Private IP (192.168...) uy ichida; public IP tashqarida.", "do": [{ "type": "set", "actor": "tarmoq", "value": "private" }] },
+    { "caption": "NAT private manzillarni public ga almashtiradi.", "do": [{ "type": "set", "actor": "tarmoq", "value": "nat" }] },
+    { "caption": "/24 → 256 ta manzil bloki; /16 → kattaroq blok.", "do": [{ "type": "set", "actor": "tarmoq", "value": "cidr" }] },
+    { "caption": "Port 22 = SSH, 443 = HTTPS, 5432 = Postgres.", "do": [{ "type": "show", "actor": "port" }] },
+    { "caption": "Bitta IP'da ikki dastur bitta portni tinglay olmaydi.", "do": [{ "type": "set", "actor": "port", "value": "conflict" }] },
+    { "caption": "IP:port juftligi to'liq manzil.", "do": [{ "type": "keep", "actor": "tarmoq" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Bitta IP'da ikki dastur bitta portni tinglay oladimi?" }
+  ]
+}

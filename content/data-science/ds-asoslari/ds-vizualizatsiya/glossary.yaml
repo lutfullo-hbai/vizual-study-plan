@@ -1,0 +1,21 @@
+terms:
+  - slug: histogram
+    locale: uz
+    term: Histogram
+    kid_definition: Ma'lumotlar taqsimotini ko'rsatuvchi ustunlar grafigi.
+    formal_definition: Ma'lumotlarni intervallar (binlar) ga bo'lib, har intervalda nechta qiymat borligini ko'rsatuvchi chastota grafigi.
+  - slug: scatter
+    locale: uz
+    term: Scatter plot
+    kid_definition: Ikki o'zgaruvchi munosabatini ko'rsatuvchi nuqtalar grafigi.
+    formal_definition: Ikki raqamli o'zgaruvchi qiymatlarini x va y o'qlarida nuqta sifatida chizib, ularning munosabati va korrelyatsiyasini ko'rsatuvchi grafik.
+  - slug: heatmap
+    locale: uz
+    term: Heatmap
+    kid_definition: Qiymatlarni rang intensivligi bilan ko'rsatuvchi matris grafigi.
+    formal_definition: Ikki o'lchamli ma'lumotlarni rang sxemasi orqali vizualizatsiya qiluvchi grafik — korrelyatsiya matrisi, chastota jadvali va b. uchun ishlatiladi.
+  - slug: chartjunk
+    locale: uz
+    term: Chart junk
+    kid_definition: Grafikda ma'lumot uzatmaydigan ortiqcha elementlar.
+    formal_definition: Edward Tufte tomonidan kiritilgan atama — grafikda ma'lumot uzatishga hissa qo'shmaydigan va vizual tozalikni buzadigan barcha elementlar.

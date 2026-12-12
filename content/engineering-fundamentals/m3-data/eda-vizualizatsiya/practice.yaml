@@ -1,0 +1,7 @@
+tests:
+  - name: bitta outlier
+    code: assert iqr_outliers([1, 2, 3, 4, 100]) == [100]
+  - name: outlier yo'q
+    code: assert iqr_outliers([1, 2, 3, 4, 5]) == []
+  - name: past outlier
+    code: assert -100 in iqr_outliers([-100, 1, 2, 3, 4])

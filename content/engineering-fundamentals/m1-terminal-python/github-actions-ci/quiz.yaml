@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Workflow fayllari qayerda turadi?
+    explanation: GitHub Actions workflow fayllari .github/workflows/ papkasida .yml yoki .yaml kengaytmasi bilan saqlanadi.
+    options:
+      - { text: .github/workflows, correct: true }
+      - { text: src/ }
+      - { text: docs/ }
+  - type: true_false
+    prompt: CI faqat main branch'da ishlaydi.
+    explanation: CI'ni istalgan branch yoki event (push, PR, schedule) uchun sozlash mumkin.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: "Workflow'ni ishga tushiruvchi hodisa kaliti?"
+    explanation: on kalit so'zi workflow'ni qachon ishga tushirishni belgilaydi (push, pull_request va boshqalar).
+    answer: "on"

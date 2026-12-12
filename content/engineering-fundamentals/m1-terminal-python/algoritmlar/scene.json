@@ -1,0 +1,20 @@
+{
+  "id": "algo-scene",
+  "actors": [
+    { "id": "arr", "type": "box", "label": "Massiv" },
+    { "id": "ptr", "type": "pointer", "label": "Ko'rsatkich" },
+    { "id": "graf", "type": "graph", "label": "O(n) va O(log n)" }
+  ],
+  "steps": [
+    { "caption": "Chiziqli qidiruv: ko'rsatkich bitta-bitta yuradi.", "do": [{ "type": "show", "actor": "arr" }] },
+    { "caption": "1 million element uchun 1 million qadam kerak.", "do": [{ "type": "set", "actor": "ptr", "value": "linear" }] },
+    { "caption": "Ro'yxat saralansa, binary search mumkin.", "do": [{ "type": "show", "actor": "ptr" }] },
+    { "caption": "Har qadamda oraliq yarimga qisqaradi.", "do": [{ "type": "set", "actor": "ptr", "value": "binary" }] },
+    { "caption": "O(n) va O(log n) grafiklari yonma-yon ko'rsatiladi.", "do": [{ "type": "show", "actor": "graf" }] },
+    { "caption": "1 million element uchun binary search ~20 qadam.", "do": [{ "type": "set", "actor": "graf", "value": "compare" }] },
+    { "caption": "set va dict da tekshirish o'rtacha O(1) vaqt oladi.", "do": [{ "type": "keep", "actor": "graf" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "1024 element uchun binary search nechta qadam qiladi?" }
+  ]
+}

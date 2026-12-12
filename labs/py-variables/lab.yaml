@@ -1,0 +1,23 @@
+slug: py-variables
+title: O'zgaruvchilar bilan ishlash
+module: {track: ai-basics, module: dasturlash-asoslari}
+difficulty: beginner
+runner_kind: pyodide
+steps:
+  - instruction: yosh o'zgaruvchisiga 12 yozing
+    checker:
+      starter_code: "# yosh = \n"
+      tests:
+        - name: yosh 12 ga teng
+          code: assert yosh == 12
+      hints:
+        - Qiymatni o'zgaruvchiga yozish uchun = belgisidan foydalaning.
+  - instruction: yosh ni ikki baravar qiling (24 yozing)
+    checker:
+      starter_code: "yosh = 12\n# yosh = yosh * 2\n"
+      tests:
+        - name: yosh 24 ga teng
+          code: assert yosh == 24
+      hints:
+        - O'zgaruvchining eski qiymatini o'qib, 2 ga ko'paytiring.
+        - yozuv: yosh = yosh * 2

@@ -1,0 +1,14 @@
+slug: core-elektivlar
+title: Core elektivlari
+summary: RAG, agent tool, model moslash, backend arxitektura va MLOps — chuqurroq tanlang.
+order: 5
+estimatedMinutes: 120
+level: advanced
+status: published
+translations:
+  - locale: ru
+    title: Основные элективы
+    summary: RAG, агентные инструменты, адаптация модели, бэкенд-архитектура и MLOps.
+  - locale: en
+    title: Core Electives
+    summary: RAG, agent tools, model adaptation, backend architecture, and MLOps — go deeper.

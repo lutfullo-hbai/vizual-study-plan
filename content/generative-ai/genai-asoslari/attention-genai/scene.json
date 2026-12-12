@@ -1,0 +1,19 @@
+{
+  "id": "attn-genai-scene",
+  "actors": [
+    { "id": "kauzal", "type": "diagram", "label": "Kauzal attention" },
+    { "id": "generatsiya", "type": "arrow", "label": "Generatsiya jarayoni" }
+  ],
+  "steps": [
+    { "caption": "Generatsiyada faqat oldingi tokenlar ko'rinadi (causal mask).", "do": [{ "type": "show", "actor": "kauzal" }] },
+    { "caption": "GPT causal; BERT bidirectional — har biri boshqa maqsad.", "do": [{ "type": "set", "actor": "kauzal", "value": "compare" }] },
+    { "caption": "Generatsiya: so'nggi token → ehtimollik → sampling → yangi token.", "do": [{ "type": "show", "actor": "generatsiya" }] },
+    { "caption": "Temperature 0: eng yuqori ehtimollik, deterministik.", "do": [{ "type": "set", "actor": "generatsiya", "value": "temp0" }] },
+    { "caption": "Temperature 1: original taqsimot; >1: ijodiyroq.", "do": [{ "type": "set", "actor": "generatsiya", "value": "temp1" }] },
+    { "caption": "KV cache: avvalgi tokenlar K, V ni qayta hisoblashmaydi.", "do": [{ "type": "set", "actor": "kauzal", "value": "kvcache" }] },
+    { "caption": "Top-p sampling: eng yuqori ehtimollikli tokenlar to'plamidan.", "do": [{ "type": "keep", "actor": "generatsiya" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Temperature 0 va 1 orasidagi farqni amalda qachon sezasiz?" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual Academy module metadata",
+  "type": "object",
+  "required": ["slug", "title", "summary", "order", "level", "status"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "summary": { "type": "string" },
+    "order": { "type": "integer", "minimum": 0 },
+    "estimatedMinutes": { "type": ["integer", "null"], "minimum": 1 },
+    "level": {
+      "type": ["string", "null"],
+      "enum": ["beginner", "intermediate", "advanced", null]
+    },
+    "status": { "enum": ["draft", "published"] },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["locale", "title", "summary"],
+        "properties": {
+          "locale": { "enum": ["ru", "en"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "summary": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

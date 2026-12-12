@@ -1,0 +1,21 @@
+terms:
+  - slug: roc
+    locale: uz
+    term: ROC-AUC
+    kid_definition: Klassifikator sifatini o'lchovchi egri chiziq osti maydoni.
+    formal_definition: Receiver Operating Characteristic — turli classification praglarda true positive rate va false positive rate o'rtasidagi munosabatni ko'rsatuvchi egri chiziq; AUC uning ostidagi maydon.
+  - slug: mae
+    locale: uz
+    term: MAE
+    kid_definition: Bashorat va haqiqiy qiymat orasidagi mutlaq farqlar o'rtachasi.
+    formal_definition: Mean Absolute Error — |y_pred - y_true| ning o'rtacha qiymati; outlier'larga RMSE dan chidamliroq.
+  - slug: rmse
+    locale: uz
+    term: RMSE
+    kid_definition: Xatolar kvadratlari o'rtachasining ildizi.
+    formal_definition: Root Mean Squared Error — xatolar kvadratlari o'rtachasining kvadrat ildizi; katta xatolarni ko'proq jazolaydigan regression metrika.
+  - slug: log-loss
+    locale: uz
+    term: Log-loss
+    kid_definition: Ehtimollik bashoratlari uchun xato o'lchovi.
+    formal_definition: Binary cross-entropy — klassifikator tomonidan haqiqiy sinfga berilgan ehtimollikni o'lchaydigan logaritmik yo'qotish funksiyasi.

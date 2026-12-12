@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Bog'liqliklarni qaysi faylga yozamiz?"
+    explanation: requirements.txt loyiha paketlari ro'yxatini saqlaydi.
+    options:
+      - { text: requirements.txt, correct: true }
+      - { text: README.md }
+      - { text: .gitignore }
+  - type: true_false
+    prompt: .venv papkasini Git'ga commit qilish kerak.
+    explanation: .venv papkasi katta va mashina-o'ziga xos, uni .gitignore ga qo'shish kerak.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Virtual muhit yaratuvchi Python moduli nomi?
+    explanation: python -m venv .venv buyrug'i virtual muhit yaratadi.
+    answer: venv

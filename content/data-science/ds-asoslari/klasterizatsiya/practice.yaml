@@ -1,0 +1,11 @@
+tests:
+  - name: ikki klaster
+    code: |
+      result = assign_clusters([[0,0],[10,10],[1,1]], [[0,0],[10,10]])
+      assert result[0] == 0
+      assert result[1] == 1
+      assert result[2] == 0
+  - name: bir markaz
+    code: |
+      result = assign_clusters([[5,5],[1,1]], [[3,3]])
+      assert result == [0, 0]

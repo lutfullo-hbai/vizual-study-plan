@@ -1,0 +1,16 @@
+terms:
+  - slug: virtual-muhit
+    locale: uz
+    term: Virtual muhit
+    kid_definition: Har loyiha uchun alohida paketlar qutisi.
+    formal_definition: Alohida Python interpreteri va paket katalogiga ega izolyatsiyalangan muhit.
+  - slug: kernel
+    locale: uz
+    term: Kernel
+    kid_definition: Notebook kodini ishga tushiradigan dastur.
+    formal_definition: Jupyter notebook kod hujayralarini bajaradigan Python jarayoni.
+  - slug: bogliqlik
+    locale: uz
+    term: "Bog'liqlik"
+    kid_definition: Loyiha ishlashi uchun kerak bo'lgan tashqi paket.
+    formal_definition: Loyihaning to'g'ri ishlashi uchun zarur bo'lgan uchinchi tomon kutubxonasi.

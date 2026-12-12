@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Qaysi holda RAG fine-tuning'ga qaraganda afzal?
+    explanation: Tez-tez yangilanadigan ma'lumotlar uchun RAG afzal — fine-tuning har yangilanishda qayta trening talab qiladi.
+    options:
+      - { text: Ma'lumot tez-tez yangilanayotganda, correct: true }
+      - { text: Domen uslubini o'rganishda }
+      - { text: Offline ishlaganda }
+  - type: true_false
+    prompt: Guardrail LLM'ni xavfsiz chiqish berishi uchun ishlaydi.
+    explanation: Guardrail LLM chiqishini toxik, noto'g'ri yoki noto'g'ri faktlarni filtrlash uchun ishlatiladi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Retrieval natijalarini relevance bo'yicha qayta tartiblash?
+    explanation: Reranking dastlabki qidiruv natijalarini relevance yoki boshqa mezon bo'yicha qayta tartiblash.
+    answer: reranking

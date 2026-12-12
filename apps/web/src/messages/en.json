@@ -1,0 +1,167 @@
+{
+  "Home": {
+    "eyebrow": "Visual Academy · MVP skeleton",
+    "title": "Learn AI Engineering by seeing, doing and trying.",
+    "lead": "The platform skeleton is ready. Lessons, visual scenes, quizzes and an AI tutor will follow in later stages.",
+    "phases": "Phases",
+    "modules": {
+      "phase-0": {
+        "title": "Phase 0",
+        "note": "Introduction to programming (Python)"
+      },
+      "phase-1": { "title": "Phase 1", "note": "Engineering fundamentals" },
+      "phase-2": { "title": "Phase 2", "note": "Core systems" },
+      "phase-3": { "title": "Phase 3", "note": "Specialization" }
+    }
+  },
+  "Nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "roadmap": "Roadmap",
+    "reviews": "Reviews",
+    "switchLanguage": "Select language",
+    "logout": "Sign out",
+    "skipToContent": "Skip to content",
+    "footer": "© {year} Visual Academy. All rights reserved."
+  },
+  "Auth": {
+    "login": "Sign in",
+    "register": "Create account",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to your account and continue learning.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Get started in a few seconds.",
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Your name",
+    "submitLogin": "Sign in",
+    "submitRegister": "Create account",
+    "submitting": "Please wait…",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already have an account?",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "Glossary": {
+    "loading": "Loading…",
+    "unavailable": "Definition not found"
+  },
+  "Hero": {
+    "sceneTitle": "Mini scene: variable",
+    "boxEmpty": "Empty box",
+    "putValue": "Put in 12",
+    "question": "What is yosh now?",
+    "wrongOption": "Unknown",
+    "success": "Correct! You reached the value by its name.",
+    "tryAgain": "Think once more.",
+    "reset": "Start over"
+  },
+  "Scene": {
+    "prev": "Back",
+    "next": "Next",
+    "restart": "Restart",
+    "play": "Auto",
+    "pause": "Pause",
+    "step": "{current} / {total}",
+    "correct": "Correct!",
+    "incorrect": "Not quite. The answer is {answer}.",
+    "terminalWelcome": "Welcome to the terminal! Commands: help, ls, cat.",
+    "keyboardHint": "Keyboard: ← previous, → next step, Home — restart.",
+    "textAlternative": "Scene as text"
+  },
+  "Lesson": {
+    "loadError": "Could not load the lesson. Please try again later.",
+    "minutes": "{count, plural, one {# minute} other {# minutes}}",
+    "practice": "Practice",
+    "practiceSoon": "Practice is coming soon.",
+    "recall": "Remember",
+    "sceneUnavailable": "Scene not found."
+  },
+  "Quiz": {
+    "title": "Quiz",
+    "passScore": "Pass score: {score}%",
+    "loading": "Loading questions…",
+    "loadError": "Could not load the questions.",
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "retry": "Try again",
+    "genericError": "Something went wrong. Please try again.",
+    "score": "Result: {score}% ({correct}/{total})",
+    "passed": "You passed!",
+    "failed": "You did not pass."
+  },
+  "Progress": {
+    "overall": "Overall progress",
+    "loading": "Loading progress…",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "notStarted": "Not started",
+    "completeLesson": "Complete lesson",
+    "streakDays": "{count, plural, one {# day} other {# days}}",
+    "achievements": "Achievements",
+    "earned": "Earned",
+    "feynmanTitle": "Explain in your own words",
+    "feynmanHint": "Write the lesson in one sentence — as if explaining to a friend.",
+    "feynmanPlaceholder": "A variable is a named box for a value…",
+    "saveReflection": "Save",
+    "saved": "Saved."
+  },
+  "Reviews": {
+    "title": "Today's reviews",
+    "subtitle": "Answer the question first, then grade yourself.",
+    "loading": "Loading cards…",
+    "loadError": "Could not load the cards.",
+    "showAnswer": "Show answer",
+    "answer": "Correct answer:",
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "allDone": "All done! No reviews due today."
+  },
+  "Practice": {
+    "codeLabel": "Code",
+    "run": "Run",
+    "running": "Running…",
+    "output": "Output:",
+    "timeoutError": "The code ran too long and was stopped (timeout).",
+    "check": "Check",
+    "passed": "All tests passed!",
+    "failed": "Some tests failed.",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "Roadmap": {
+    "title": "Learning roadmap",
+    "subtitle": "Every node is a lesson. Green means completed, blue means in progress.",
+    "loading": "Loading roadmap…",
+    "loadError": "Could not load the roadmap.",
+    "prerequisite": "After: {title}"
+  },
+  "Labs": {
+    "title": "Laboratory",
+    "loading": "Loading laboratory…",
+    "loadError": "Could not load the laboratory.",
+    "progress": "Progress",
+    "stepOf": "Step {current} / {total}",
+    "hint": "Hint",
+    "markComplete": "Done",
+    "nextStep": "Next step",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "Tutor": {
+    "title": "AI tutor",
+    "welcome": "Ask a question about the lesson.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "explainSimpler": "Explain simpler",
+    "explainSimplerPrompt": "Explain this more simply.",
+    "giveExample": "Give an example",
+    "giveExamplePrompt": "Give a small example of this.",
+    "typing": "Tutor is typing…",
+    "hintLevel": "Help level: {level}",
+    "signInRequired": "Sign in to ask a question.",
+    "signIn": "Sign in",
+    "genericError": "Something went wrong. Please try again."
+  }
+}

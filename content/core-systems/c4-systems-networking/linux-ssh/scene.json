@@ -1,0 +1,19 @@
+{
+  "id": "linux-scene",
+  "actors": [
+    { "id": "zanjir", "type": "arrow", "label": "Debug zanjiri" },
+    { "id": "ssh", "type": "diagram", "label": "SSH kalit" }
+  ],
+  "steps": [
+    { "caption": "Zanjir: DNS → tarmoq → port → jarayon → ilova.", "do": [{ "type": "show", "actor": "zanjir" }] },
+    { "caption": "Jarayon to'xtagan: ps bo'sh ro'yxat ko'rsatadi.", "do": [{ "type": "set", "actor": "zanjir", "value": "process" }] },
+    { "caption": "Noto'g'ri address: 127.0.0.1 emas 0.0.0.0 tinglashi kerak.", "do": [{ "type": "set", "actor": "zanjir", "value": "address" }] },
+    { "caption": "timeout va refused farqi: timeout = bloklangan, refused = port yopiq.", "do": [{ "type": "set", "actor": "zanjir", "value": "diff" }] },
+    { "caption": "SSH: public kalit serverda, private kalit sizda.", "do": [{ "type": "show", "actor": "ssh" }] },
+    { "caption": "Public kalit qulf, private kalit uning kaliti.", "do": [{ "type": "set", "actor": "ssh", "value": "analogy" }] },
+    { "caption": "Belgi → sabab jadvali: refused, timeout, NXDOMAIN.", "do": [{ "type": "keep", "actor": "zanjir" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "timeout va connection refused qaysi birida port yopiq?" }
+  ]
+}

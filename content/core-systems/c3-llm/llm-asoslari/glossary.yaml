@@ -1,0 +1,21 @@
+terms:
+  - slug: token
+    locale: uz
+    term: Token
+    kid_definition: Matnning kichik bo'lagi.
+    formal_definition: LLM kirish va chiqishini tashkil etuvchi matn birligi — odatda so'zning bir qismi, bitta so'z yoki tinish belgisi.
+  - slug: embedding
+    locale: uz
+    term: Embedding
+    kid_definition: So'z yoki gap ma'nosini ifodalovchi raqamlar ro'yxati.
+    formal_definition: Matn tokenini past o'lchamli vektorlik fazoga joylashtiradigan son vektori.
+  - slug: hallucination
+    locale: uz
+    term: Hallucination
+    kid_definition: Model ishonch bilan aytgan noto'g'ri narsa.
+    formal_definition: LLM faktik jihatdan noto'g'ri yoki asossiz ma'lumotni ishonchli tarzda generatsiya qilishi.
+  - slug: temperature
+    locale: uz
+    term: Temperature
+    kid_definition: Modelning qanchalik tasodifiy javob berishini belgilovchi parametr.
+    formal_definition: Softmax chiqishini keskinlashtiradigan yoki tekislaydigan parametr; past qiymat deterministik, yuqori qiymat xilma-xil natijalar beradi.
