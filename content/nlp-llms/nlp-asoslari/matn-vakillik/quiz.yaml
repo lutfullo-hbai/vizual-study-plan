@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Bag-of-words nimani hisobga olmaydi?
+    explanation: Bag-of-words so'zlar tartibini va semantik ma'nosini hisobga olmaydi — faqat chastotani o'lchaydi.
+    options:
+      - { text: So'zlar tartibi va ma'nosi, correct: true }
+      - { text: So'z soni }
+      - { text: Hujjat uzunligi }
+  - type: true_false
+    prompt: TF-IDF ko'p hujjatdagi so'zlarni muhim deb hisoblaydi.
+    explanation: TF-IDF ko'p hujjatda uchraydigan so'zlar (the, a, va) ni kam muhim deb hisoblaydi — IDF qismi shu uchun.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Matnni kichik bo'laklarga bo'lish jarayoni?
+    explanation: Tokenizatsiya matnni so'z, so'z bo'lagi yoki belgilarga bo'lish jarayoni.
+    answer: tokenizatsiya

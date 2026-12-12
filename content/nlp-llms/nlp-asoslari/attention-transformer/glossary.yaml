@@ -1,0 +1,21 @@
+terms:
+  - slug: attention
+    locale: uz
+    term: Attention
+    kid_definition: Har token boshqa tokenlarga qanchalik diqqat qaratishi.
+    formal_definition: Neural network'da ketma-ketlikning turli pozitsiyalarining bir-biriga bog'liqligini dinamik o'lchaydigan mexanizm.
+  - slug: transformer
+    locale: uz
+    term: Transformer
+    kid_definition: Self-attention asosidagi zamonaviy NLP arxitekturasi.
+    formal_definition: 2017 yil "Attention Is All You Need" qog'ozida taqdim etilgan, encoder-decoder arxitekturasi bo'lgan neyron tarmoq — zamonaviy LLM'larning asosi.
+  - slug: self-attention
+    locale: uz
+    term: Self-attention
+    kid_definition: Ketma-ketlik ichida elementlar o'rtasidagi diqqat.
+    formal_definition: Ketma-ketlikning har bir pozitsiyasi o'sha ketma-ketlikning boshqa barcha pozitsiyalari bilan o'zaro bog'liqligini hisoblaydi.
+  - slug: positional
+    locale: uz
+    term: Positional encoding
+    kid_definition: So'z tartibini vektorga qo'shish usuli.
+    formal_definition: Transformer'da so'z tartibini ko'rsatish uchun embedding'ga qo'shiladigan sinusoidal yoki o'rganilgan kodlash.
