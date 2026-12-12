@@ -2,24 +2,24 @@ terms:
 - slug: token
   locale: uz
   term: Token
-  kid_definition: Matnning so'z yoki bo'laklarga bo'lingan kichik bo'lagi.
-  formal_definition: Matnni tokenlarga bo'lish natijasida hosil bo'lgan kichik birlik
-    — so'z, bo'g'in yoki belgilar ketma-ketligi.
+  kid_definition: Matnning kichik bo'lagi.
+  formal_definition: LLM kirish va chiqishini tashkil etuvchi matn birligi — odatda so'zning bir qismi,
+    bitta so'z yoki tinish belgisi.
 - slug: vocabulary
   locale: uz
   term: Vocabulary
   kid_definition: Modelning bilgan barcha tokenlar to'plami.
-  formal_definition: NLP modelining o'qitish ma'lumotlarida uchraydigan barcha noyob
-    tokenlar to'plami — model shu lug'at doirasida ishlaydi.
+  formal_definition: NLP modelining o'qitish ma'lumotlarida uchraydigan barcha noyob tokenlar to'plami
+    — model shu lug'at doirasida ishlaydi.
 - slug: one-hot
   locale: uz
   term: One-hot encoding
   kid_definition: Har token alohida kattalikda 1, boshqalarda 0 bo'lgan vektor.
-  formal_definition: Har tokenga lug'at hajmida vektor berib, faqat o'sha token o'rnida
-    1 qolganlarida 0 bo'lgan kodlash usuli.
+  formal_definition: Har tokenga lug'at hajmida vektor berib, faqat o'sha token o'rnida 1 qolganlarida
+    0 bo'lgan kodlash usuli.
 - slug: tfidf
   locale: uz
   term: TF-IDF
   kid_definition: So'zning hujjatga va to'plamga nisbatan muhimligini o'lchovchi ko'rsatkich.
-  formal_definition: Term Frequency-Inverse Document Frequency — so'z chastotasini
-    (TF) va uning barcha hujjatlardagi kamyobligini (IDF) ko'paytirib muhimlikni hisoblaydi.
+  formal_definition: Term Frequency-Inverse Document Frequency — so'z chastotasini (TF) va uning barcha
+    hujjatlardagi kamyobligini (IDF) ko'paytirib muhimlikni hisoblaydi.
