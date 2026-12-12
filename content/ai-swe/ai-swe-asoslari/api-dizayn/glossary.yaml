@@ -1,0 +1,21 @@
+terms:
+  - slug: rest
+    locale: uz
+    term: REST
+    kid_definition: Resurslar URL'da, amalar HTTP metodlarida ifodalangan API uslubi.
+    formal_definition: Representational State Transfer — HTTP ustida resurs asosidagi, holatsiz (stateless) veb-servislar yaratish arxitektura uslubi.
+  - slug: openapi
+    locale: uz
+    term: OpenAPI
+    kid_definition: HTTP API'larni standart formatda tavsiflash spetsifikatsiyasi.
+    formal_definition: HTTP REST API'larni mashinalar o'qiy oladigan JSON/YAML formatida ta'riflovchi ochiq spetsifikatsiya — avvalgi nomi Swagger.
+  - slug: versioning
+    locale: uz
+    term: Versioning
+    kid_definition: API'ga o'zgarishlar kiritilganda eski mijozlar buzilmasligi uchun versiyalash.
+    formal_definition: API sharoitida URL prefixi (/v1/, /v2/) yoki header orqali eski va yangi API versiyalarini parallel saqlab borish amaliyoti.
+  - slug: idempotent
+    locale: uz
+    term: Idempotent
+    kid_definition: Bir necha marta bajarganda natija bir xil bo'ladigan amal.
+    formal_definition: Bir marta yoki bir necha marta chaqirilishi bir xil natija beradigan API operatsiyasi — GET, PUT, DELETE idempotent; POST odatda emas.

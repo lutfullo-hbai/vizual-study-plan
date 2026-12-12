@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Index qaysi amaliyotni tezlatadi?
+    explanation: Index WHERE, JOIN va ORDER BY ifodalari uchun SELECT amaliyotini tezlatadi — to'liq jadval skanidan qutqaradi.
+    options:
+      - { text: SELECT / qidirish, correct: true }
+      - { text: INSERT }
+      - { text: DROP TABLE }
+  - type: true_false
+    prompt: Normalization har doim yaxshi ishlashni ta'minlaydi.
+    explanation: Normalization takrorlanishni kamaytiradi lekin ko'p JOIN qilish kerak bo'lsa ishlash pasayishi mumkin — savdo-sotiq mavjud.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: 100 buyurtma uchun 100 user so'rovi muammosi nomi?
+    explanation: N+1 muammosi — asosiy so'rov + har bir natija uchun bitta qo'shimcha so'rov, JOIN bilan hal qilinadi.
+    answer: N+1

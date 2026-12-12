@@ -1,0 +1,7 @@
+tests:
+  - name: n+1 100 ta yozuv
+    code: assert query_count("n+1", 100) == 101
+  - name: join 100 ta yozuv
+    code: assert query_count("join", 100) == 1
+  - name: n+1 1 ta yozuv
+    code: assert query_count("n+1", 1) == 2

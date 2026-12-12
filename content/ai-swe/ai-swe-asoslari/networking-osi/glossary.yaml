@@ -1,0 +1,21 @@
+terms:
+  - slug: osi
+    locale: uz
+    term: OSI
+    kid_definition: Tarmoq protokollarini 7 qatlamga bo'lib tavsiflash modeli.
+    formal_definition: Open Systems Interconnection — tarmoq protokollarini 7 mantiqiy qatlamga (Physical, Data Link, Network, Transport, Session, Presentation, Application) bo'lib standartlashtirgan model.
+  - slug: tcp
+    locale: uz
+    term: TCP
+    kid_definition: Paketlarning yetib borishini kafolatlovchi protokol.
+    formal_definition: Transmission Control Protocol — ulanishga asoslangan, paketlar tartibini va yetkazilishini kafolatlovchi transport qatlami protokoli.
+  - slug: udp
+    locale: uz
+    term: UDP
+    kid_definition: Tez, kafolatsiz transport protokoli.
+    formal_definition: User Datagram Protocol — ulanishsiz, minimal sarlavhali, tezligi yuqori lekin yetkazilishni kafolatlamaydigan transport qatlami protokoli.
+  - slug: socket
+    locale: uz
+    term: Socket
+    kid_definition: Dastur va tarmoq orasidagi aloqa nuqtasi.
+    formal_definition: IP manzil va port raqamidan iborat tarmoq aloqa so'nggi nuqtasi — ilovalar tarmoq orqali ma'lumot almashish uchun socket API'dan foydalanadi.

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: IP manzillash qaysi qatlam vazifasi?
+    explanation: Network qatlami (3-qatlam) IP marshrutlash va manzillash uchun javobgar.
+    options:
+      - { text: Network, correct: true }
+      - { text: Transport }
+      - { text: Physical }
+  - type: true_false
+    prompt: UDP paketlarning yetib borishini kafolatlaydi.
+    explanation: UDP kafolatsiz — paketlar yo'qolishi, tartib buzilishi mumkin. TCP kafolatlaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: TCP ulanish o'rnatish jarayoni nomi?
+    explanation: Three-way handshake (SYN → SYN-ACK → ACK) TCP ulanish o'rnatish jarayoni.
+    answer: handshake

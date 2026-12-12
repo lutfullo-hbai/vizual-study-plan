@@ -1,0 +1,13 @@
+slug: ai-swe
+title: AI dasturiy muhandislik
+summary: Tarmoq, arxitektura, API, baza dizayni, test va DevOps — AI tizimlarini qurishga tayyor boʻling.
+order: 3
+icon: code
+status: published
+translations:
+  - locale: ru
+    title: AI-разработка ПО
+    summary: Сеть, архитектура, API, дизайн баз данных, тестирование и DevOps для AI-систем.
+  - locale: en
+    title: AI Software Engineering
+    summary: Networking, architecture, API, database design, testing, and DevOps — ready to build AI systems.
