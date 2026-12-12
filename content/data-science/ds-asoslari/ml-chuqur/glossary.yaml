@@ -1,0 +1,21 @@
+terms:
+  - slug: overfitting
+    locale: uz
+    term: Overfitting
+    kid_definition: Trening ma'lumotiga ortiqcha moslashish — yangi ma'lumotda yomon ishlash.
+    formal_definition: Model trening ma'lumotidagi shovqin va tasodifiyliklarni o'rganib olishi — umumlashtirish qobiliyati pasayib, yangi ma'lumotda ishlash yomonlashadi.
+  - slug: underfitting
+    locale: uz
+    term: Underfitting
+    kid_definition: Model etarlicha murakkab emas — asosiy namunani ham o'rganmaydi.
+    formal_definition: Model trening ma'lumotidagi asosiy namunani ham to'g'ri o'rganolmasligi — bias yuqori, variance past bo'lishi.
+  - slug: regularization
+    locale: uz
+    term: Regularization
+    kid_definition: Model og'irliklarini jazolab, overfitting'ni kamaytirish usuli.
+    formal_definition: Loss funksiyasiga og'irliklar normali qo'shib, katta og'irliklarni jazolash — L1 (Lasso) qiymatlarni nolga tortadi, L2 (Ridge) ularni kichraytiradi.
+  - slug: cross-validation
+    locale: uz
+    term: Cross-validation
+    kid_definition: Ma'lumotni bir necha marta bo'lib model sifatini baholash.
+    formal_definition: "K-fold CV: ma'lumotni k teng qismga bo'lib, k marta turli split bilan trening-validation amalga oshiriladigan ishonchli model baholash usuli."

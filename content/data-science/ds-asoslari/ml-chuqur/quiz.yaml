@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Overfitting uchun birinchi harakat?
+    explanation: Ko'proq trening ma'lumoti modeli overfitting muammosini yechishda eng samarali usul.
+    options:
+      - { text: Ko'proq trening ma'lumoti, correct: true }
+      - { text: Murakkabr model }
+      - { text: Kam epoch }
+  - type: true_false
+    prompt: K-fold CV k marta bitta mo'del trening qiladi.
+    explanation: K-fold CV k marta trening-test bo'lishini bajarib, o'rtacha metrika hisoblaydi — k ta trening qiladi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Og'irliklarni jazolab overfitting'ni kamaytirish usuli?
+    explanation: Regularization (L1 Lasso, L2 Ridge) model og'irliklarini jazolab, modelni oddiylashtiradi.
+    answer: regularization

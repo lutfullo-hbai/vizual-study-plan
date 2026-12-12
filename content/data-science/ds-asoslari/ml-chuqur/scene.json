@@ -1,0 +1,19 @@
+{
+  "id": "ml-chuqur-scene",
+  "actors": [
+    { "id": "egrilar", "type": "graph", "label": "O'rganish egri chiziqlari" },
+    { "id": "strategiya", "type": "table", "label": "Muammo/yechim" }
+  ],
+  "steps": [
+    { "caption": "Overfitting: trening xatosi kichik, validation xatosi katta.", "do": [{ "type": "show", "actor": "egrilar" }] },
+    { "caption": "Underfitting: ikkalasi ham katta — model oddiy emas.", "do": [{ "type": "set", "actor": "egrilar", "value": "underfit" }] },
+    { "caption": "Overfitting yechimi: ko'proq ma'lumot, regularization, dropout.", "do": [{ "type": "show", "actor": "strategiya" }] },
+    { "caption": "L1/L2 regularization: og'irliklarni jazolab, oddiylashtiradi.", "do": [{ "type": "set", "actor": "strategiya", "value": "reg" }] },
+    { "caption": "K-fold CV: ma'lumotni k qismga bo'lib, k marta baholash.", "do": [{ "type": "set", "actor": "strategiya", "value": "cv" }] },
+    { "caption": "Learning curve: ma'lumot hajmi va model sifat munosabati.", "do": [{ "type": "set", "actor": "egrilar", "value": "learning" }] },
+    { "caption": "Hyperparameter tuning: grid/random search.", "do": [{ "type": "keep", "actor": "egrilar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Trening xatosi 0, validation xatosi katta — nima qilish kerak?" }
+  ]
+}

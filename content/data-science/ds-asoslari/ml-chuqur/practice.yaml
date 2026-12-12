@@ -1,0 +1,14 @@
+tests:
+  - name: 20% test
+    code: |
+      train, test = train_test_split(list(range(100)), 0.2)
+      assert len(test) == 20
+      assert len(train) == 80
+  - name: qo'shilganda to'liq
+    code: |
+      train, test = train_test_split(list(range(50)))
+      assert len(train) + len(test) == 50
+  - name: 30% test
+    code: |
+      train, test = train_test_split(list(range(10)), 0.3)
+      assert len(test) == 3

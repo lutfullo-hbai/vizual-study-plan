@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Ikki o'zgaruvchi munosabati uchun qaysi grafik?
+    explanation: Scatter plot (tarqoqlik grafigi) ikki raqamli o'zgaruvchi orasidagi munosabatni va korrelyatsiyani ko'rsatish uchun ishlatiladi.
+    options:
+      - { text: Scatter plot, correct: true }
+      - { text: Histogram }
+      - { text: Pie chart }
+  - type: true_false
+    prompt: Bar chart'da y o'qi noldan boshlamaslik mumkin.
+    explanation: Bar chart'da y o'qi noldan boshlanishi shart — aks holda farqlar vizual ravishda kattaroq ko'rsatiladi va aldamchi bo'ladi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Grafikdagi ortiqcha bezak elementlar nomi?
+    explanation: Chart junk Edward Tufte asarida ta'riflangan — grafikda ma'lumot uzatishga hissa qo'shmaydigan elementlar.
+    answer: chart junk

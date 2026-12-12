@@ -1,0 +1,19 @@
+{
+  "id": "viz-scene",
+  "actors": [
+    { "id": "grafiklar", "type": "diagram", "label": "Grafik turlari" },
+    { "id": "tamoyillar", "type": "table", "label": "Dizayn tamoyillari" }
+  ],
+  "steps": [
+    { "caption": "Histogram: taqsimot shakli — skewed, bimodal.", "do": [{ "type": "show", "actor": "grafiklar" }] },
+    { "caption": "Scatter: ikki o'zgaruvchi o'rtasidagi munosabat.", "do": [{ "type": "set", "actor": "grafiklar", "value": "scatter" }] },
+    { "caption": "Heatmap: correlation matrisasi — ranglar bog'liqlikni ko'rsatadi.", "do": [{ "type": "set", "actor": "grafiklar", "value": "heatmap" }] },
+    { "caption": "Box plot: median, quartile, outlier bir ko'rishda.", "do": [{ "type": "set", "actor": "grafiklar", "value": "boxplot" }] },
+    { "caption": "Chart junk: 3D pastalar, fon sur'atlar — olib tashlash kerak.", "do": [{ "type": "show", "actor": "tamoyillar" }] },
+    { "caption": "Rang: colorblind-friendly palitrani tanlash.", "do": [{ "type": "set", "actor": "tamoyillar", "value": "color" }] },
+    { "caption": "Nol: o'q noldan boshlanishi majburiy (bar chart uchun).", "do": [{ "type": "keep", "actor": "tamoyillar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Vaqt qatori uchun qaysi grafik turi eng mos?" }
+  ]
+}
