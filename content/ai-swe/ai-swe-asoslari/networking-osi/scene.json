@@ -1,0 +1,19 @@
+{
+  "id": "osi-scene",
+  "actors": [
+    { "id": "qatlamlar", "type": "diagram", "label": "OSI qatlamlari" },
+    { "id": "taqqos", "type": "table", "label": "TCP vs UDP" }
+  ],
+  "steps": [
+    { "caption": "7 qatlam: Application → Transport → Network → Data Link → Physical.", "do": [{ "type": "show", "actor": "qatlamlar" }] },
+    { "caption": "Physical: voltaj, to'lqinlar. Data Link: MAC manzillar.", "do": [{ "type": "set", "actor": "qatlamlar", "value": "low" }] },
+    { "caption": "Network: IP marshrutlash. Transport: TCP/UDP.", "do": [{ "type": "set", "actor": "qatlamlar", "value": "mid" }] },
+    { "caption": "TCP: 3-yo'nalishli salom, tartib, qayta yuborish.", "do": [{ "type": "show", "actor": "taqqos" }] },
+    { "caption": "UDP: sarlavha, yo'qlama yo'q, tez lekin ishonchsiz.", "do": [{ "type": "set", "actor": "taqqos", "value": "udp" }] },
+    { "caption": "HTTP = Application; TCP = Transport; IP = Network.", "do": [{ "type": "set", "actor": "qatlamlar", "value": "http-stack" }] },
+    { "caption": "Debug: qaysi qatlam muammoni belgilaydi.", "do": [{ "type": "keep", "actor": "qatlamlar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Video call uchun TCP yoki UDP? Nima uchun?" }
+  ]
+}

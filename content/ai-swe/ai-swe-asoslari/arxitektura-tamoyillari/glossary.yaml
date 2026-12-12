@@ -1,0 +1,21 @@
+terms:
+  - slug: solid
+    locale: uz
+    term: SOLID
+    kid_definition: OOP kodini yaxshilash uchun 5 tamoyil.
+    formal_definition: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion — saqlab bo'ladigan, kengaytiriladigan OOP kodi uchun beshta tamoyil.
+  - slug: separation
+    locale: uz
+    term: Separation of concerns
+    kid_definition: Har bir qism faqat o'z ishiga mas'ul bo'lsin.
+    formal_definition: Dasturni turli xil mas'uliyatlarga ega bo'lgan alohida qismlarga bo'lish tamoyili.
+  - slug: coupling
+    locale: uz
+    term: Coupling
+    kid_definition: Modullar bir-biriga bog'liqlik darajasi.
+    formal_definition: Ikki modul o'rtasidagi bog'liqlik darajasi — past coupling (loose) o'zgartirishni osonlashtiradi.
+  - slug: cohesion
+    locale: uz
+    term: Cohesion
+    kid_definition: Modul ichidagi elementlarning birgalikda ishlash darajasi.
+    formal_definition: Modul yoki sinfning ichki elementlari o'rtasidagi mantiqiy bog'liqlik darajasi — yuqori cohesion yaxshi.

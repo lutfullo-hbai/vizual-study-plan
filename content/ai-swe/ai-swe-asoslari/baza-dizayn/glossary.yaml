@@ -1,0 +1,24 @@
+terms:
+- slug: normalization
+  locale: uz
+  term: Normalization
+  kid_definition: Ma'lumotlar takrorlanishini kamaytirish uchun jadvallarga bo'lish.
+  formal_definition: Ma'lumotlar bazasidagi takrorlanish va anomaliyalarni kamaytirish uchun sxemani tegishli
+    normal formalarga (1NF, 2NF, 3NF) keltirishyarayon.
+- slug: index
+  locale: uz
+  term: Index
+  kid_definition: Qidiruvni tezlashtiruvchi tuzilma.
+  formal_definition: Jadvalda qatorlarni tez topish uchun yaratilgan qidiruv tuzilmasi.
+- slug: foreign-key
+  locale: uz
+  term: Foreign key
+  kid_definition: Boshqa jadvalning birlamchi kalitiga ishorat qiluvchi ustun.
+  formal_definition: Bir jadval ustunining boshqa jadval birlamchi kalitiga referens qilishi — ma'lumotlar
+    yaxlitligini ta'minlaydi.
+- slug: n-plus-one
+  locale: uz
+  term: N+1
+  kid_definition: N ta natija uchun N ta qo'shimcha so'rov muammosi.
+  formal_definition: Asosiy so'rov N ta yozuv qaytarganda, har biri uchun bitta qo'shimcha so'rov yuborilishi
+    — umumiy N+1 so'rov, JOIN bilan yechiladi.

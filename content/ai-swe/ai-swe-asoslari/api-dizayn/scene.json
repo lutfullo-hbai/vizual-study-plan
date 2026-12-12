@@ -1,0 +1,19 @@
+{
+  "id": "api-scene",
+  "actors": [
+    { "id": "resurs", "type": "tree", "label": "Resurs daraxt" },
+    { "id": "status", "type": "table", "label": "Status kodlar" }
+  ],
+  "steps": [
+    { "caption": "GET /users — ro'yxat; GET /users/42 — bitta foydalanuvchi.", "do": [{ "type": "show", "actor": "resurs" }] },
+    { "caption": "POST yaratadi, PUT almashtiradi, PATCH qisman, DELETE o'chiradi.", "do": [{ "type": "set", "actor": "resurs", "value": "methods" }] },
+    { "caption": "201 + Location: yaratildi; 204: bo'sh muvaffaqiyat.", "do": [{ "type": "show", "actor": "status" }] },
+    { "caption": "400 noto'g'ri so'rov, 404 topilmadi, 409 ziddiyat.", "do": [{ "type": "set", "actor": "status", "value": "errors" }] },
+    { "caption": "DELETE idempotent: ikki marta chaqirsa 404 ham qabul.", "do": [{ "type": "set", "actor": "resurs", "value": "idempotent" }] },
+    { "caption": "/v1/users — versiyalash orqaga muvofiqlikni saqlaydi.", "do": [{ "type": "set", "actor": "resurs", "value": "version" }] },
+    { "caption": "OpenAPI sxema kodi bilan sinxronda bo'lishi shart.", "do": [{ "type": "keep", "actor": "resurs" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Allaqachon o'chirilgan resursga DELETE yuborilsa?" }
+  ]
+}

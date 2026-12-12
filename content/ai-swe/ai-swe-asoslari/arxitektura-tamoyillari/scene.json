@@ -1,0 +1,19 @@
+{
+  "id": "arxitektura-scene",
+  "actors": [
+    { "id": "tamoyillar", "type": "tree", "label": "Tamoyillar daraxti" },
+    { "id": "misol", "type": "code", "label": "Kod misoli" }
+  ],
+  "steps": [
+    { "caption": "SOLID: S – bitta mas'uliyat, O – ochiq/yopiq.", "do": [{ "type": "show", "actor": "tamoyillar" }] },
+    { "caption": "L – Liskov, I – interfeys ajratish, D – bog'liqlik inversiyasi.", "do": [{ "type": "set", "actor": "tamoyillar", "value": "solid2" }] },
+    { "caption": "Tight coupling: A o'zgarsa B ham o'zgaradi.", "do": [{ "type": "show", "actor": "misol" }] },
+    { "caption": "Loose coupling: interfeys orqali bog'liq — mustaqil o'zgaradi.", "do": [{ "type": "set", "actor": "misol", "value": "loose" }] },
+    { "caption": "High cohesion: bir modul — bir mas'uliyat.", "do": [{ "type": "set", "actor": "tamoyillar", "value": "cohesion" }] },
+    { "caption": "Layered: transport → biznes → ma'lumotlar qatlami.", "do": [{ "type": "set", "actor": "tamoyillar", "value": "layers" }] },
+    { "caption": "O'zgarish bir qatlam ichida qoladi.", "do": [{ "type": "keep", "actor": "tamoyillar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Bitta sinf 10 xil ishni bajarsa qaysi tamoyil buziladi?" }
+  ]
+}
