@@ -1,0 +1,19 @@
+{
+  "id": "stats-scene",
+  "actors": [
+    { "id": "faraz", "type": "diagram", "label": "H0 va H1" },
+    { "id": "interval", "type": "graph", "label": "Ishonch oralig'i" }
+  ],
+  "steps": [
+    { "caption": "H0: farq yo'q; H1: farq bor.", "do": [{ "type": "show", "actor": "faraz" }] },
+    { "caption": "p < 0.05: tasodif emas deyish ehtimoli yuqori.", "do": [{ "type": "set", "actor": "faraz", "value": "pvalue" }] },
+    { "caption": "95% CI: haqiqiy qiymat bu oraliqda.", "do": [{ "type": "show", "actor": "interval" }] },
+    { "caption": "A/B test: 50% versiya A, 50% versiya B, farq o'lchanadi.", "do": [{ "type": "set", "actor": "faraz", "value": "ab" }] },
+    { "caption": "Namuna hajmi: kichik namuna → katta CI, noaniqlik.", "do": [{ "type": "set", "actor": "interval", "value": "sample" }] },
+    { "caption": "Statistik ahamiyat vs amaliy ahamiyat farqi.", "do": [{ "type": "set", "actor": "faraz", "value": "practical" }] },
+    { "caption": "P-hacking: ko'p sinovda tasodifan p<0.05 chiqishi.", "do": [{ "type": "keep", "actor": "faraz" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "p=0.001 natijasi A/B testda nima anglatadi?" }
+  ]
+}
