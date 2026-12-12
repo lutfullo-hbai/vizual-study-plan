@@ -1,0 +1,19 @@
+{
+  "id": "cv-scene",
+  "actors": [
+    { "id": "rasm", "type": "diagram", "label": "Rasm qayta ishlash" },
+    { "id": "cnn", "type": "arrow", "label": "CNN qatlamlari" }
+  ],
+  "steps": [
+    { "caption": "Rasm = piksel matrisa: 224x224x3.", "do": [{ "type": "show", "actor": "rasm" }] },
+    { "caption": "Conv filtr: 3x3 maydon bo'ylab siljib xususiyat ajratadi.", "do": [{ "type": "show", "actor": "cnn" }] },
+    { "caption": "Chuqurroq qatlamlar: chiziqlar → shakllar → ob'ektlar.", "do": [{ "type": "set", "actor": "cnn", "value": "depth" }] },
+    { "caption": "ReLU: manfiy qiymatlar nol bo'ladi.", "do": [{ "type": "set", "actor": "cnn", "value": "relu" }] },
+    { "caption": "MaxPooling: 2x2 → bitta eng katta qiymat, o'lcham yarmi.", "do": [{ "type": "set", "actor": "cnn", "value": "pool" }] },
+    { "caption": "Flatten → FC → Softmax → sinf ehtimolligi.", "do": [{ "type": "set", "actor": "cnn", "value": "classifier" }] },
+    { "caption": "Transfer learning: tayyor ResNet'dan xususiyat olish.", "do": [{ "type": "keep", "actor": "cnn" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Nima uchun CNN FC-dan xotirani ko'proq tejaydi?" }
+  ]
+}

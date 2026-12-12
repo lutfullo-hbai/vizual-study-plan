@@ -1,0 +1,13 @@
+slug: computer-vision
+title: Kompyuter koʻrish
+summary: CNN asoslaridan YOLO va aniqlash metrikalarigacha — vizual AI tizimlarini qurishni oʻrganing.
+order: 5
+icon: eye
+status: published
+translations:
+  - locale: ru
+    title: Компьютерное зрение
+    summary: От основ CNN до YOLO и метрик обнаружения — создание визуальных AI-систем.
+  - locale: en
+    title: Computer Vision
+    summary: From CNN foundations to YOLO and detection metrics — learn to build visual AI systems.

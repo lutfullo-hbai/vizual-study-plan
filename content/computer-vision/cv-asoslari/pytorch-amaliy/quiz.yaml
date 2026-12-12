@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Trening tsiklida ketma-ketlik qanday?
+    explanation: "To'g'ri ketma-ketlik: forward pass → loss hisoblash → backward pass → optimizer step."
+    options:
+      - { text: "forward → loss → backward → step", correct: true }
+      - { text: "backward → forward → step → loss" }
+      - { text: "loss → step → forward → backward" }
+  - type: true_false
+    prompt: Validation'da ham gradientlar hisoblanishi kerak.
+    explanation: Validation'da torch.no_grad() ishlatiladi — gradientlar kerak emas, bu xotira va tezlikni tejaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Gradientlarni nolga qaytaruvchi funksiya?
+    explanation: optimizer.zero_grad() oldingi iteratsiyada to'plangan gradientlarni nolga qaytaradi — to'planib ketishini oldini oladi.
+    answer: zero_grad

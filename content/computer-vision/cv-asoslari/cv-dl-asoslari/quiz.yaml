@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: MaxPooling nima qiladi?
+    explanation: MaxPooling belgilangan oynada maksimal qiymatni saqlaydi — o'lchamni kamaytiradi va tranzlatsiya invariantligi beradi.
+    options:
+      - { text: O'lchamni kamaytiradi, correct: true }
+      - { text: Qiymatlarga o'rtacha qo'shadi }
+      - { text: Yangi xususiyat yaratadi }
+  - type: true_false
+    prompt: CNN barcha piksel juftini tekshiradi.
+    explanation: CNN lokal filtrlar bilan ishlaydi — FC layer'dan farqli ravishda faqat yaqin piksellarni hisobga oladi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Rasmni CNN ga o'tkazishda piksel matrisa o'lchamlarini bildiruvchi format?
+    explanation: HxWxC = balandlik × kenglik × kanal (masalan 224x224x3 RGB uchun).
+    answer: HxWxC

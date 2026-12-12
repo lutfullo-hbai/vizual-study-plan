@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: IoU 0 qiymati nimani bildiradi?
+    explanation: IoU 0 ikki to'rtburchakning hech qanday kesishmasi yo'qligini bildiradi.
+    options:
+      - { text: Hech qanday ustma-ustlik yo'q, correct: true }
+      - { text: To'liq ustma-ustlik }
+      - { text: 50% ustma-ustlik }
+  - type: true_false
+    prompt: NMS bir ob'ektda bir necha qutidan eng yaxshisini saqlaydi.
+    explanation: NMS (Non-Maximum Suppression) bir ob'ektda eng yuqori confidence li qutini saqlaydi, qolganlarini o'chiradi.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Ob'ekt atrofidagi to'rtburchak nomlanishi?
+    explanation: Bounding box ob'ektni o'z ichiga oluvchi eng kichik to'rtburchak.
+    answer: bounding box

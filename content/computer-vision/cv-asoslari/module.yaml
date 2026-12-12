@@ -1,0 +1,14 @@
+slug: cv-asoslari
+title: Kompyuter koʻrish asoslari
+summary: CNN, PyTorch, obyekt aniqlash, YOLO va metrikalar — vizual AI uchun to'liq asos.
+order: 0
+estimatedMinutes: 130
+level: advanced
+status: published
+translations:
+  - locale: ru
+    title: Основы компьютерного зрения
+    summary: CNN, PyTorch, обнаружение объектов, YOLO и метрики — полная основа для визуального AI.
+  - locale: en
+    title: Computer Vision Foundations
+    summary: CNN, PyTorch, object detection, YOLO, and metrics — complete foundation for visual AI.
