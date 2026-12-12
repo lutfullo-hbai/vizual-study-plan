@@ -1,0 +1,14 @@
+slug: c3-llm
+title: LLM asoslari va agent muhandislik
+summary: Token, transformer, context window va agentic loop — LLM bilan ishlash asoslari.
+order: 2
+estimatedMinutes: 80
+level: intermediate
+status: published
+translations:
+  - locale: ru
+    title: Основы LLM и агентная инженерия
+    summary: Токен, трансформер, контекстное окно и агентный цикл — основы работы с LLM.
+  - locale: en
+    title: LLM Fundamentals and Agent Engineering
+    summary: Token, transformer, context window, and agentic loop — LLM working basics.
