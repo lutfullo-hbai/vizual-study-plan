@@ -1,0 +1,19 @@
+{
+  "id": "docker-scene",
+  "actors": [
+    { "id": "image", "type": "box", "label": "Docker image" },
+    { "id": "container", "type": "box", "label": "Container" }
+  ],
+  "steps": [
+    { "caption": "Dockerfile: FROM → COPY → RUN → CMD qadamlari.", "do": [{ "type": "show", "actor": "image" }] },
+    { "caption": "Har buyruq yangi qatlam yaratadi (kesh imkoniyati).", "do": [{ "type": "set", "actor": "image", "value": "layers" }] },
+    { "caption": "docker build — image yaratiladi.", "do": [{ "type": "set", "actor": "image", "value": "build" }] },
+    { "caption": "docker run — container ishga tushadi.", "do": [{ "type": "show", "actor": "container" }] },
+    { "caption": "Container non-root user sifatida ishlaydi.", "do": [{ "type": "set", "actor": "container", "value": "user" }] },
+    { "caption": "Multi-stage build: build vositalari yakuniy image'ga tushmaydi.", "do": [{ "type": "set", "actor": "image", "value": "multistage" }] },
+    { "caption": "Sirlar environment variable sifatida, image'da emas.", "do": [{ "type": "keep", "actor": "container" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Secrets Dockerfile'ga yozilsa nima muammo?" }
+  ]
+}

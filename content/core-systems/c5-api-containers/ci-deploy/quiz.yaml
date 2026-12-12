@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "Ko'p konteynerli ilovani lokal ishga tushirish vositasi?"
+    explanation: Docker Compose bir nechta konteynerdan iborat ilovani bitta YAML fayl bilan ta'riflash va ishga tushirish imkonini beradi.
+    options:
+      - { text: Docker Compose, correct: true }
+      - { text: pip }
+      - { text: Git }
+  - type: true_false
+    prompt: Har muhit uchun image qayta build qilinishi kerak.
+    explanation: Bir xil image barcha muhitlarda (dev, staging, prod) ishlatiladi — faqat konfiguratsiya farq qiladi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Yangi versiyani oz trafikda sinash usuli?
+    explanation: Canary deploy yangi versiyani avval faqat kichik foizli foydalanuvchilarga chiqaradi.
+    answer: canary
