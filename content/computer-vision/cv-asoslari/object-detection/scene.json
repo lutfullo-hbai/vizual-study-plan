@@ -1,0 +1,19 @@
+{
+  "id": "detection-scene",
+  "actors": [
+    { "id": "klassvsdetek", "type": "diagram", "label": "Tasnif vs Aniqlash" },
+    { "id": "metrika", "type": "table", "label": "IoU va NMS" }
+  ],
+  "steps": [
+    { "caption": "Klassifikatsiya: sinf. Detection: sinf + xolatini belgilash.", "do": [{ "type": "show", "actor": "klassvsdetek" }] },
+    { "caption": "Bounding box: [x1, y1, x2, y2] yoki [cx, cy, w, h].", "do": [{ "type": "set", "actor": "klassvsdetek", "value": "bbox" }] },
+    { "caption": "Model yuzlab anchor qutisi chiqaradi.", "do": [{ "type": "show", "actor": "metrika" }] },
+    { "caption": "IoU = kesishma / birlashtirish — 0.5+ ni to'g'ri qabul qilamiz.", "do": [{ "type": "set", "actor": "metrika", "value": "iou" }] },
+    { "caption": "NMS: bir ob'ektda bir necha quti — eng yuqori confidence saqlanadi.", "do": [{ "type": "set", "actor": "metrika", "value": "nms" }] },
+    { "caption": "mAP: turli IoU pragida o'rtacha aniqlik.", "do": [{ "type": "set", "actor": "metrika", "value": "map" }] },
+    { "caption": "1-bosqich vs 2-bosqich: tezlik va aniqlik savdosi.", "do": [{ "type": "keep", "actor": "klassvsdetek" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Bir ob'ektda 10 ta quti chiqsa NMS nima qiladi?" }
+  ]
+}

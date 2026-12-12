@@ -1,0 +1,21 @@
+terms:
+  - slug: bounding-box
+    locale: uz
+    term: Bounding box
+    kid_definition: Ob'ektni o'rab oluvchi to'rtburchak hududli belgi.
+    formal_definition: Rasmda ob'ektning joylashishini to'rtta koordinata (x1,y1,x2,y2 yoki cx,cy,w,h) bilan ifodalovchi to'rtburchak.
+  - slug: iou
+    locale: uz
+    term: IoU
+    kid_definition: Ikki to'rtburchakning ustma-ustlik nisbati.
+    formal_definition: Intersection over Union — ikki bounding box ning kesishma maydonini birlashtirma maydoniga bo'linishi; 0 (ustma-ustlik yo'q) dan 1 (to'liq ustma-ustlik) gacha.
+  - slug: nms
+    locale: uz
+    term: NMS
+    kid_definition: Bir ob'ektdagi ortiqcha qutularni filtrlash.
+    formal_definition: Non-Maximum Suppression — bir ob'ektda bir necha detection qutisidan faqat eng yuqori confidence li qutini saqlab, qolganlarini IoU praglari orqali o'chirish algoritmi.
+  - slug: anchor
+    locale: uz
+    term: Anchor
+    kid_definition: Prognoz qilish uchun dastlabki to'rtburchak shabloni.
+    formal_definition: Rasm joylashuvlarida oldindan belgilangan turli o'lcham va nisbatdagi to'rtburchaklar — model shular asosida bounding box prognoz qilishni o'rganadi.

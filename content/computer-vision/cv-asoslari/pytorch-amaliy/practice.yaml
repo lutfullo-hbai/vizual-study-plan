@@ -1,0 +1,7 @@
+tests:
+  - name: hammasi to'g'ri
+    code: assert compute_accuracy([1,0,1], [1,0,1]) == 1.0
+  - name: yarim to'g'ri
+    code: assert compute_accuracy([1,0], [0,0]) == 0.5
+  - name: hamma noto'g'ri
+    code: assert compute_accuracy([1,1], [0,0]) == 0.0

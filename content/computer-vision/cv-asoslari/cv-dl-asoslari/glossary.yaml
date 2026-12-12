@@ -1,0 +1,21 @@
+terms:
+  - slug: cnn
+    locale: uz
+    term: CNN
+    kid_definition: Rasmlarni qayta ishlash uchun maxsus neyron tarmoq.
+    formal_definition: Convolutional Neural Network — lokal filtrlar bilan rasmdan xususiyat ajratadigan va vizual ma'lumotlarni qayta ishlash uchun mo'ljallangan neyron tarmoq.
+  - slug: convolution
+    locale: uz
+    term: Convolution
+    kid_definition: Kichik filtr rasmda siljib xususiyat ajratadigan amal.
+    formal_definition: Kirish ma'lumotlari ustiga o'rganilgan filtr (kernel) ni siljitib chiqarish xaritasini hosil qiluvchi matematik amal.
+  - slug: pooling
+    locale: uz
+    term: Pooling
+    kid_definition: Xususiyat xaritasini kichraytiruvchi qatlam.
+    formal_definition: Ma'lum oyna ichidagi qiymatlarni agregatsiya qilib (max yoki avg) fazoviy o'lchamni kamaytiruvchi CNN qatlami.
+  - slug: feature-map
+    locale: uz
+    term: Feature map
+    kid_definition: Konvolyutsion filtr natijasida yaratilgan xususiyat xaritasi.
+    formal_definition: CNN'da bir filtr kirishga qo'llanilgandan keyin hosil bo'lgan chiqarish aktivatsiyalari matrisa ko'rinishida.

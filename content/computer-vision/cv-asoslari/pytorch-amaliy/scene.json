@@ -1,0 +1,19 @@
+{
+  "id": "pytorch-scene",
+  "actors": [
+    { "id": "tsikl", "type": "arrow", "label": "Trening tsikli" },
+    { "id": "model", "type": "diagram", "label": "Model arxitekturasi" }
+  ],
+  "steps": [
+    { "caption": "Dataset → DataLoader → batch → model.", "do": [{ "type": "show", "actor": "tsikl" }] },
+    { "caption": "nn.Module: forward() metodida model logikasi.", "do": [{ "type": "show", "actor": "model" }] },
+    { "caption": "Forward pass: input → chiqish hisobi.", "do": [{ "type": "set", "actor": "tsikl", "value": "forward" }] },
+    { "caption": "Loss: CrossEntropyLoss yoki MSELoss.", "do": [{ "type": "set", "actor": "tsikl", "value": "loss" }] },
+    { "caption": "Backward pass: loss.backward() → gradientlar.", "do": [{ "type": "set", "actor": "tsikl", "value": "backward" }] },
+    { "caption": "Optimizer.step(): og'irliklar yangilanadi.", "do": [{ "type": "set", "actor": "tsikl", "value": "step" }] },
+    { "caption": "Validation loop: grad_no_grad bilan tez baholash.", "do": [{ "type": "keep", "actor": "tsikl" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "optimizer.zero_grad() nima uchun kerak?" }
+  ]
+}
