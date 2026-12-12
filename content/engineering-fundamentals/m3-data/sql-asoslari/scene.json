@@ -1,0 +1,19 @@
+{
+  "id": "sql-scene",
+  "actors": [
+    { "id": "jadval", "type": "table", "label": "orders jadvali" },
+    { "id": "join", "type": "diagram", "label": "JOIN diagrammasi" }
+  ],
+  "steps": [
+    { "caption": "FROM orders — jadval paydo bo'ladi.", "do": [{ "type": "show", "actor": "jadval" }] },
+    { "caption": "WHERE shart qatorlarni filtrab, qolganlarini xiralashitiradi.", "do": [{ "type": "set", "actor": "jadval", "value": "where" }] },
+    { "caption": "GROUP BY qatorlarni qutilarga yig'adi, SUM har qutini bitta qatorga aylantiradi.", "do": [{ "type": "set", "actor": "jadval", "value": "group" }] },
+    { "caption": "JOIN customers — jadvallar kalit chiziqlari bilan bog'lanadi.", "do": [{ "type": "show", "actor": "join" }] },
+    { "caption": "LEFT JOIN buyurtmasiz mijozni ham NULL bilan ko'rsatadi.", "do": [{ "type": "set", "actor": "join", "value": "left" }] },
+    { "caption": "RANK() OVER qatorlarni qisqartirmay yoniga reyting qo'shadi.", "do": [{ "type": "set", "actor": "jadval", "value": "rank" }] },
+    { "caption": "SQL bajarilish tartibi: FROM, WHERE, GROUP, HAVING, SELECT, ORDER.", "do": [{ "type": "keep", "actor": "jadval" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "LEFT JOIN da buyurtmasiz mijoz ko'rinadimi?" }
+  ]
+}

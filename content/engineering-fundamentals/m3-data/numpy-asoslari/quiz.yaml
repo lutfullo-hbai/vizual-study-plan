@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: "np.zeros((2,3)).shape nima?"
+    explanation: np.zeros((2,3)) 2 qator va 3 ustunli massiv yaratadi, uning shapei (2, 3) bo'ladi.
+    options:
+      - { text: "(2, 3)", correct: true }
+      - { text: "(3, 2)" }
+      - { text: "6" }
+  - type: true_false
+    prompt: "axis=0 bo'yicha yig'indi har ustunni yig'adi."
+    explanation: "axis=0 'qatorlar o'qi' bo'yicha hisoblaydi, ya'ni har ustun bo'yicha yig'adi."
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: "Har xil shakllarni moslashtirish qoidasi?"
+    explanation: Broadcasting NumPy'da kichik massivni katta massiv shakliga avtomatik moslashtirishga imkon beradi.
+    answer: broadcasting

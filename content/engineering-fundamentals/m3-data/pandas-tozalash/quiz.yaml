@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Takroriy qatorlarni olib tashlovchi metod?
+    explanation: drop_duplicates() takroriy qatorlarni topib, birinchisini qoldirib, qolganlarini o'chiradi.
+    options:
+      - { text: drop_duplicates, correct: true }
+      - { text: dropna }
+      - { text: fillna }
+  - type: true_false
+    prompt: "Bo'sh qiymatni doimo 0 bilan to'ldirish to'g'ri."
+    explanation: "NaN ni to'ldirish domenga bog'liq. Ba'zan 0 noto'g'ri, o'rtacha yoki maxsus qiymat to'g'riroq bo'lishi mumkin."
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: "Ikki DataFrame'ni kalit bo'yicha birlashtiruvchi metod?"
+    explanation: merge() SQL JOIN ga o'xshash, ikkala jadvaldan mos qatorlarni birlashtiradi.
+    answer: merge

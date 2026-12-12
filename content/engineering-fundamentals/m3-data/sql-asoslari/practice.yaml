@@ -1,0 +1,11 @@
+tests:
+  - name: eng katta xaridchi
+    code: |
+      import sqlite3
+      conn = sqlite3.connect(":memory:")
+      conn.execute("CREATE TABLE customers(id INTEGER, name TEXT)")
+      conn.execute("CREATE TABLE orders(customer_id INTEGER, amount REAL)")
+      conn.executemany("INSERT INTO customers VALUES (?,?)", [(1,"Ali"),(2,"Vali")])
+      conn.executemany("INSERT INTO orders VALUES (?,?)", [(1,100),(1,50),(2,30)])
+      conn.commit()
+      assert top_customer(conn) == "Ali"

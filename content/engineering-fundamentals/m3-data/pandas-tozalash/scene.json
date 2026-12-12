@@ -1,0 +1,19 @@
+{
+  "id": "pandas-scene",
+  "actors": [
+    { "id": "jadval", "type": "table", "label": "Iflos jadval" },
+    { "id": "clean", "type": "table", "label": "Tozalangan jadval" }
+  ],
+  "steps": [
+    { "caption": "Jadvalda NaN, dublikat va noto'g'ri tur ko'rsatiladi.", "do": [{ "type": "show", "actor": "jadval" }] },
+    { "caption": "NaN qiymatlar sariq rang bilan ajratiladi.", "do": [{ "type": "set", "actor": "jadval", "value": "nan" }] },
+    { "caption": "str.strip().str.lower() — kategoriyalar birlashadi.", "do": [{ "type": "show", "actor": "clean" }] },
+    { "caption": "drop_duplicates() — qatorlar soni kamayadi.", "do": [{ "type": "set", "actor": "clean", "value": "dedup" }] },
+    { "caption": "merge ikki jadvalni kalit bo'yicha birlashtiradi.", "do": [{ "type": "set", "actor": "clean", "value": "merge" }] },
+    { "caption": "groupby().sum() tozalanmagan jadvalda 3 guruh ko'rsatadi.", "do": [{ "type": "set", "actor": "jadval", "value": "groupby-bad" }] },
+    { "caption": "Har tozalash qarorini yozib qo'yish zarur.", "do": [{ "type": "keep", "actor": "clean" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "groupby tozalamagan jadvalda nechta guruh chiqaradi?" }
+  ]
+}
