@@ -1,0 +1,7 @@
+tests:
+  - name: ijobiy
+    code: assert simple_sentiment("bu mahsulot zo'r") == "ijobiy"
+  - name: salbiy
+    code: assert simple_sentiment("yomon edi") == "salbiy"
+  - name: neytral
+    code: assert simple_sentiment("bu stol") == "neytral"

@@ -1,0 +1,19 @@
+{
+  "id": "rag-agent-scene",
+  "actors": [
+    { "id": "tanlov", "type": "tree", "label": "RAG vs Fine-tuning" },
+    { "id": "agentic", "type": "arrow", "label": "Agentic oqim" }
+  ],
+  "steps": [
+    { "caption": "RAG: ma'lumot tez-tez yangilanadi, hujjat hajmi katta.", "do": [{ "type": "show", "actor": "tanlov" }] },
+    { "caption": "Fine-tuning: uslub, til, maxsus terminologiya.", "do": [{ "type": "set", "actor": "tanlov", "value": "ft" }] },
+    { "caption": "Agentic RAG: qidiruv strategiyasini agent belgilaydi.", "do": [{ "type": "show", "actor": "agentic" }] },
+    { "caption": "Reranking: top-20 natijadan 3 ta eng mos tanlanadi.", "do": [{ "type": "set", "actor": "agentic", "value": "rerank" }] },
+    { "caption": "Guardrail: toxik chiqish, noto'g'ri faktlar filtri.", "do": [{ "type": "set", "actor": "agentic", "value": "guard" }] },
+    { "caption": "Evalyatsiya: faithfulness, relevance, groundedness.", "do": [{ "type": "set", "actor": "tanlov", "value": "eval" }] },
+    { "caption": "Murakkab tizim: RAG + agent + guardrail birgalikda.", "do": [{ "type": "keep", "actor": "agentic" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Tibbiy chatbot uchun RAG yoki fine-tuning?" }
+  ]
+}
