@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Test piramidasi tepasida nima?
+    explanation: E2E (end-to-end) testlar piramida tepasida — ularning soni kam, lekin to'liq foydalanuvchi yo'lini tekshiradi.
+    options:
+      - { text: E2E testlar, correct: true }
+      - { text: Unit testlar }
+      - { text: Mock testlar }
+  - type: true_false
+    prompt: 100% coverage barcha xatolarni topadi.
+    explanation: Coverage faqat kod bajarilishini o'lchaydi — qiymatlarni to'g'ri tekshirish, edge case va mantiqiy xatolarni topa olmaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Haqiqiy DB va servislar bilan test turi?
+    explanation: Integration testlar real komponentlar (DB, API) birgalikda to'g'ri ishlashini tekshiradi.
+    answer: integration

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Infratuzilmani kod sifatida boshqarish nima?
+    explanation: Infrastructure as Code (IaC) server va infratuzilma konfiguratsiyasini kod (Terraform, Ansible) sifatida yozish va versiyalash amaliyoti.
+    options:
+      - { text: "IaC (Infrastructure as Code)", correct: true }
+      - { text: CI/CD }
+      - { text: SRE }
+  - type: true_false
+    prompt: Kuzatish (observability) faqat loglardan iborat.
+    explanation: Observability logs, metrics va traces (uchurchlik) dan iborat — uchala birgalikda tizimni to'liq tushunish imkonini beradi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Incident keyin sabab tahlili hujjati?
+    explanation: Postmortem incident sababini, oqibatini va kelajakda oldini olish choralarini ta'riflovchi hujjat.
+    answer: postmortem

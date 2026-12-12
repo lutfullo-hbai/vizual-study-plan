@@ -1,0 +1,19 @@
+{
+  "id": "frontend-scene",
+  "actors": [
+    { "id": "tanlov", "type": "tree", "label": "Tanlov daraxti" },
+    { "id": "integratsiya", "type": "diagram", "label": "Integratsiya diagrammasi" }
+  ],
+  "steps": [
+    { "caption": "Oddiy sahifa → HTML/CSS; interaktiv → React/Vue.", "do": [{ "type": "show", "actor": "tanlov" }] },
+    { "caption": "SPA: brauzerda render, tez interaktivlik.", "do": [{ "type": "set", "actor": "tanlov", "value": "spa" }] },
+    { "caption": "SSR: server render, SEO yaxshi, birinchi yuklash tez.", "do": [{ "type": "set", "actor": "tanlov", "value": "ssr" }] },
+    { "caption": "AI backend → REST API → frontend istagan texnologiya.", "do": [{ "type": "show", "actor": "integratsiya" }] },
+    { "caption": "CORS: backend qaysi origin'ga ruxsat beradi.", "do": [{ "type": "set", "actor": "integratsiya", "value": "cors" }] },
+    { "caption": "API contract ikkala tomon uchun hujjat.", "do": [{ "type": "set", "actor": "integratsiya", "value": "contract" }] },
+    { "caption": "AI muhandis: API va contract, frontend ishlab chiqaruvchi qolganini qiladi.", "do": [{ "type": "keep", "actor": "integratsiya" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "AI SWE sifatida frontenddan nima ta'minlash kerak?" }
+  ]
+}
