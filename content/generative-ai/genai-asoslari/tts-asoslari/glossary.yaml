@@ -1,0 +1,21 @@
+terms:
+  - slug: tts
+    locale: uz
+    term: TTS
+    kid_definition: Matnni tabiiy nutqqa aylantirish tizimi.
+    formal_definition: Text-to-Speech — matnni inson qulog'iga tabiiy yangraydigan nutq to'lqiniga aylantiruvchi AI tizimi.
+  - slug: vocoder
+    locale: uz
+    term: Vocoder
+    kid_definition: Mel spektrogrammadan eshituvchan tovush yaratuvchi modul.
+    formal_definition: Neural vocoder — akustik xususiyatlardan (mel spektrogramma) eshituvchan to'lqin shakli sintez qiluvchi modul (HiFi-GAN, WaveNet va b.).
+  - slug: prosody
+    locale: uz
+    term: Prosody
+    kid_definition: Nutqning ritmikasi, intonatsiyasi va tezligi.
+    formal_definition: Nutqdagi stress, ritm, intonatsiya, pauza va tezlik xususiyatlari to'plami — TTS'da tabiiy yangrash uchun muhim.
+  - slug: voice-cloning
+    locale: uz
+    term: Voice cloning
+    kid_definition: Kichik namuna asosida ovozni nusxalash.
+    formal_definition: Qisqa namuna ovozdan ma'lum shaxsning ovoz xususiyatlarini o'rganib, yangi matnni o'sha ovozda sintez qilish texnologiyasi.

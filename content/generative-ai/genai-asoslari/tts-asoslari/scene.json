@@ -1,0 +1,19 @@
+{
+  "id": "tts-scene",
+  "actors": [
+    { "id": "oqim", "type": "arrow", "label": "TTS pipeline" },
+    { "id": "vocoder", "type": "diagram", "label": "Vocoder" }
+  ],
+  "steps": [
+    { "caption": "Matn → fonetik → prosody → mel → waveform.", "do": [{ "type": "show", "actor": "oqim" }] },
+    { "caption": "G2P: graficha-fonetik o'girish.", "do": [{ "type": "set", "actor": "oqim", "value": "g2p" }] },
+    { "caption": "FastSpeech2 mel spektrogramma generatsiya qiladi.", "do": [{ "type": "set", "actor": "oqim", "value": "fastspeech" }] },
+    { "caption": "Vocoder (HiFi-GAN): mel → 24kHz waveform.", "do": [{ "type": "show", "actor": "vocoder" }] },
+    { "caption": "Zero-shot: 5 soniya namuna → yangi ovozda generatsiya.", "do": [{ "type": "set", "actor": "oqim", "value": "zeroshot" }] },
+    { "caption": "Muammolar: aksent, noyob nomlar, emotsiya.", "do": [{ "type": "set", "actor": "oqim", "value": "muammo" }] },
+    { "caption": "MOS: odamlar baholagan tabiiylik ko'rsatkichi.", "do": [{ "type": "keep", "actor": "oqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Zero-shot TTS uchun 5 soniyalik namuna yetarlimi?" }
+  ]
+}

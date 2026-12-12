@@ -1,0 +1,21 @@
+terms:
+  - slug: asr
+    locale: uz
+    term: ASR
+    kid_definition: Ovoz signalini matn ko'rinishiga avtomatik aylantirish.
+    formal_definition: Automatic Speech Recognition — ovoz to'lqinidan so'zlar va gaplarni avtomatik tanib matn sifatida chiqaradigan tizim.
+  - slug: whisper
+    locale: uz
+    term: Whisper
+    kid_definition: OpenAI tomonidan chiqarilgan ko'p tilli ovoz-matn modeli.
+    formal_definition: OpenAI'ning 680 000 soat ko'p tilli va ko'p vazifali audio ma'lumotlar bilan trening qilingan encoder-decoder Transformer ASR modeli.
+  - slug: wer
+    locale: uz
+    term: WER
+    kid_definition: ASR natijasidagi noto'g'ri so'zlarning haqiqiy so'zlarga nisbati.
+    formal_definition: Word Error Rate — ASR tizimi chiqarishidagi almashtirish, o'chirish va qo'shishlar sonini haqiqiy so'zlar soniga bo'lish.
+  - slug: transcription
+    locale: uz
+    term: Transcription
+    kid_definition: Ovozni yozma matnga aylantirish jarayoni.
+    formal_definition: Audio signalni odam o'qiy oladigan matn ko'rinishiga aylantirish — qo'lda yoki ASR tizimi orqali amalga oshiriladi.

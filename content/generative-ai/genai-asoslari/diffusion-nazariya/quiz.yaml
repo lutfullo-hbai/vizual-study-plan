@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Diffusion forward jarayoni nima qiladi?
+    explanation: Forward jarayon T qadamda rasmga asta-sekin Gaussian shovqin qo'shib toza shovqinga aylantiradi.
+    options:
+      - { text: Rasmga asta-sekin shovqin qo'shadi, correct: true }
+      - { text: Shovqindan rasm tiklaydi }
+      - { text: Rasmni compressiya qiladi }
+  - type: true_false
+    prompt: Diffusion modellar GAN'dan tezroq generatsiya qiladi.
+    explanation: Diffusion ko'p qadam talab qilgani uchun GAN'dan sekinroq — ammo sifat va xilma-xillik jihatidan ustundir.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Diffusion'da shovqinni bashorat qiluvchi tarmoq arxitekturasi?
+    explanation: U-Net encoder-decoder arxitekturasi bo'lib, skip connection'lar orqali shovqin bashoratini bajaradi.
+    answer: U-Net

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: CFG (Classifier-Free Guidance) nima qiladi?
+    explanation: CFG matn conditioning kuchini boshqaradi — yuqori CFG matn tavsifiga yaqinroq, lekin xilma-xillik pasayadi.
+    options:
+      - { text: Matn conditioning kuchini boshqaradi, correct: true }
+      - { text: Shovqin miqdorini belgilaydi }
+      - { text: Rasm o'lchamini belgilaydi }
+  - type: true_false
+    prompt: Stable Diffusion ochiq manba model.
+    explanation: Stable Diffusion Stability AI tomonidan ochiq manbada chiqarilgan — og'irliklari va kodi ommaga ochiq.
+    options:
+      - { text: "To'g'ri", correct: true }
+      - { text: "Noto'g'ri" }
+  - type: short_text
+    prompt: Skelet yoki chiziq asosida rasm yaratishni boshqaruvchi vosita?
+    explanation: ControlNet kirish rasmdan (canny edge, pose skeleton va b.) kompozitsiyani boshqarish imkonini beradi.
+    answer: ControlNet

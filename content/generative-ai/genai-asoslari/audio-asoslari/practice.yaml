@@ -1,0 +1,7 @@
+tests:
+  - name: 16kHz 1 soniya
+    code: assert compute_duration(16000, 16000) == 1.0
+  - name: yarim soniya
+    code: assert compute_duration(8000, 16000) == 0.5
+  - name: 44100 Hz
+    code: assert abs(compute_duration(44100, 44100) - 1.0) < 1e-9
