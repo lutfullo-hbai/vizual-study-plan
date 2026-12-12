@@ -1,0 +1,19 @@
+{
+  "id": "klaster-scene",
+  "actors": [
+    { "id": "nuqtalar", "type": "graph", "label": "Ma'lumot nuqtalari" },
+    { "id": "algoritmlar", "type": "table", "label": "Algoritm taqqos" }
+  ],
+  "steps": [
+    { "caption": "K-means: k markaz tasodifiy belgilanib, iteratsiya qilinadi.", "do": [{ "type": "show", "actor": "nuqtalar" }] },
+    { "caption": "Har nuqta eng yaqin markazga biriktiriladi.", "do": [{ "type": "set", "actor": "nuqtalar", "value": "assign" }] },
+    { "caption": "Markazlar qayta hisoblanadi — klaster qo'shiladi.", "do": [{ "type": "set", "actor": "nuqtalar", "value": "update" }] },
+    { "caption": "Elbow: k oshganda inertia qancha kamayadi.", "do": [{ "type": "show", "actor": "algoritmlar" }] },
+    { "caption": "DBSCAN: zichlik — shovqinni outlier deb belgilaydi.", "do": [{ "type": "set", "actor": "algoritmlar", "value": "dbscan" }] },
+    { "caption": "K-means: sharsimon klasterlar; DBSCAN: ixtiyoriy shakl.", "do": [{ "type": "set", "actor": "algoritmlar", "value": "compare" }] },
+    { "caption": "Silhouette: -1 (yomon) dan 1 (yaxshi) gacha.", "do": [{ "type": "keep", "actor": "nuqtalar" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Yulduzsimon shakldagi klasterlar uchun K-means yaxshi ishlaydi mi?" }
+  ]
+}

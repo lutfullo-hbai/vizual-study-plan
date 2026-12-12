@@ -1,0 +1,12 @@
+tests:
+  - name: asosiy
+    code: |
+      d = describe([1,2,3,4,5])
+      assert d["min"] == 1
+      assert d["max"] == 5
+      assert abs(d["mean"] - 3.0) < 1e-9
+      assert d["median"] == 3.0
+  - name: juft uzunlik
+    code: |
+      d = describe([1,2,3,4])
+      assert abs(d["median"] - 2.5) < 1e-9

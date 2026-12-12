@@ -1,0 +1,21 @@
+terms:
+  - slug: kmeans
+    locale: uz
+    term: K-means
+    kid_definition: K ta markaz atrofida ma'lumotlarni guruhlash algoritmi.
+    formal_definition: K ta centroid belgilab, har nuqtani eng yaqin markazga biriktirish va markazlarni yangilash iteratsiyasini konvergensiyagacha takrorlaydigan klasterlash algoritmi.
+  - slug: dbscan
+    locale: uz
+    term: DBSCAN
+    kid_definition: Zichlik asosida klaster topib, shovqinni ajratuvchi algoritm.
+    formal_definition: Density-Based Spatial Clustering of Applications with Noise — min_samples nuqtalar eps radiusda bo'lsagina klaster hosil qiladigan, qolganlarni outlier deb belgilovchi algoritm.
+  - slug: elbow
+    locale: uz
+    term: Elbow method
+    kid_definition: K-means da k qiymatini tanlash uchun grafik usul.
+    formal_definition: Turli k qiymatlari uchun inertia (klaster ichidagi umumiy kvadrat masofa) ni chizib, kamayboshdagi "tirsak" nuqtasini optimal k sifatida tanlash usuli.
+  - slug: silhouette
+    locale: uz
+    term: Silhouette
+    kid_definition: Klasterlanish sifatini -1 dan 1 gacha o'lchovchi metrika.
+    formal_definition: Nuqtaning o'z klasteriga o'rtacha masofasi va qo'shni klasterdagi o'rtacha masofasi orasidagi nisbatni ifodalovchi klaster sifat metriki.
