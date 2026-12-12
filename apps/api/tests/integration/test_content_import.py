@@ -425,22 +425,25 @@ async def test_sample_phase0_content_is_importable_and_readable(
     bundles = load_content(root)
     repository = SqlAlchemyContentImportRepository(db_session)
 
-    assert await repository.import_lessons(bundles) == dict(created=1, updated=0, unchanged=0)
+    result = await repository.import_lessons(bundles)
+    assert result == dict(created=len(bundles), updated=0, unchanged=0)
     await db_session.commit()
 
     lesson = await db_session.scalar(select(Lesson).where(Lesson.slug == "ozgaruvchi-nima"))
     assert lesson is not None and lesson.is_published is True
 
     content = SqlAlchemyContentRepository(db_session)
-    assert [item.slug for item in (await content.list_tracks("uz", None, 10)).items] == [
-        "ai-basics"
-    ]
-    assert [item.title for item in (await content.list_tracks("en", None, 10)).items] == [
-        "AI basics"
-    ]
-    assert [item.title for item in (await content.list_tracks("ru", None, 10)).items] == [
-        "Основы AI"
-    ]
+    uz_tracks = (await content.list_tracks("uz", None, 50)).items
+    assert uz_tracks[0].slug == "ai-basics"
+    assert {item.slug for item in uz_tracks} == {bundle.frontmatter.track for bundle in bundles}
+    en_titles = {
+        item.slug: item.title for item in (await content.list_tracks("en", None, 50)).items
+    }
+    assert en_titles["ai-basics"] == "AI basics"
+    ru_titles = {
+        item.slug: item.title for item in (await content.list_tracks("ru", None, 50)).items
+    }
+    assert ru_titles["ai-basics"] == "Основы AI"
     lesson_detail = await content.get_lesson(
         "ai-basics", "dasturlash-asoslari", "ozgaruvchi-nima", "ru"
     )
