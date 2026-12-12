@@ -1,0 +1,19 @@
+{
+  "id": "yolo-scene",
+  "actors": [
+    { "id": "yolooqim", "type": "arrow", "label": "YOLO oqimi" },
+    { "id": "versiyalar", "type": "table", "label": "Versiya taqqos" }
+  ],
+  "steps": [
+    { "caption": "YOLO rasm → bitta o'tish → barcha ob'ektlar.", "do": [{ "type": "show", "actor": "yolooqim" }] },
+    { "caption": "7x7 grid: har hujayra ob'ekt borligini bashorat qiladi.", "do": [{ "type": "set", "actor": "yolooqim", "value": "grid" }] },
+    { "caption": "Har hujayra: bbox, confidence, sinf ehtimolligi.", "do": [{ "type": "set", "actor": "yolooqim", "value": "output" }] },
+    { "caption": "v1 (2016): 45 FPS; v8 (2023): 160 FPS, yuqori mAP.", "do": [{ "type": "show", "actor": "versiyalar" }] },
+    { "caption": "Anchor-free (v8+): oddiyroq, kichik ob'ektlar yaxshiroq.", "do": [{ "type": "set", "actor": "versiyalar", "value": "anchorfree" }] },
+    { "caption": "Muammo: kichik ob'ektlar, to'plam.", "do": [{ "type": "set", "actor": "yolooqim", "value": "muammo" }] },
+    { "caption": "v8 Ultralytics: Python API, easy to use.", "do": [{ "type": "keep", "actor": "yolooqim" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "YOLO nima uchun 2-bosqichli modeldan tezroq?" }
+  ]
+}

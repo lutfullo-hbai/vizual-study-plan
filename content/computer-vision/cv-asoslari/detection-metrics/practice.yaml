@@ -1,0 +1,7 @@
+tests:
+  - name: mukammal
+    code: p, r = precision_recall(10, 0, 0); assert p == 1.0 and r == 1.0
+  - name: yarim precision
+    code: p, r = precision_recall(5, 5, 0); assert abs(p - 0.5) < 1e-9 and r == 1.0
+  - name: yarim recall
+    code: p, r = precision_recall(5, 0, 5); assert p == 1.0 and abs(r - 0.5) < 1e-9

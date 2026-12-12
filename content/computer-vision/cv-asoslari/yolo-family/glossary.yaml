@@ -1,0 +1,21 @@
+terms:
+  - slug: yolo
+    locale: uz
+    term: YOLO
+    kid_definition: Bir o'tishda ob'ekt aniqlash modeli.
+    formal_definition: You Only Look Once — butun rasmni bitta CNN o'tishida qayta ishlab bounding box va sinf ehtimolliklarini chiqaradigan tez ob'ekt aniqlash arxitekturasi.
+  - slug: grid
+    locale: uz
+    term: Grid
+    kid_definition: Rasm teng to'rtburchaklarga bo'lingan to'r.
+    formal_definition: YOLO'da rasm SxS hujayralarga bo'lingan to'r — har hujayra markazi shu hujayraga tushadigan ob'ektni bashorat qilish uchun javobgar.
+  - slug: confidence
+    locale: uz
+    term: Confidence
+    kid_definition: Modelning o'z bashoratiga ishonchi.
+    formal_definition: YOLO'da hujayraning ob'ekt borligini (objectness score) va to'g'ri sinf bashoratini birga ifodalaydigan 0-1 oralig'idagi qiymat.
+  - slug: fps
+    locale: uz
+    term: FPS
+    kid_definition: Soniyada qayta ishlangan kadrlar soni.
+    formal_definition: Frames Per Second — detection modelining real-vaqt samaradorligini o'lchovchi ko'rsatkich; real-vaqt uchun odatda 25+ FPS talab qilinadi.

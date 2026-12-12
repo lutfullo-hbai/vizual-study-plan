@@ -1,0 +1,19 @@
+{
+  "id": "metrics-scene",
+  "actors": [
+    { "id": "matris", "type": "table", "label": "Confusion matrisasi" },
+    { "id": "map", "type": "graph", "label": "P-R egri chizig'i" }
+  ],
+  "steps": [
+    { "caption": "TP (to'g'ri topilgan), FP (noto'g'ri topilgan), FN (o'tkazib yuborilgan).", "do": [{ "type": "show", "actor": "matris" }] },
+    { "caption": "Precision = TP / (TP + FP): topilganlarning to'g'riligi.", "do": [{ "type": "set", "actor": "matris", "value": "precision" }] },
+    { "caption": "Recall = TP / (TP + FN): haqiqiylarning topilishi.", "do": [{ "type": "set", "actor": "matris", "value": "recall" }] },
+    { "caption": "P-R egri chizig'i: confidence ostona o'zgarganda P va R.", "do": [{ "type": "show", "actor": "map" }] },
+    { "caption": "AP: sinf uchun egri ostidagi maydon.", "do": [{ "type": "set", "actor": "map", "value": "ap" }] },
+    { "caption": "mAP@0.5: IoU 0.5 da barcha sinflar uchun o'rtacha AP.", "do": [{ "type": "set", "actor": "map", "value": "map" }] },
+    { "caption": "F1: precision va recall o'rtasidagi muvozanat.", "do": [{ "type": "keep", "actor": "matris" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Tibbiy skriningda precision yoki recall muhimroq?" }
+  ]
+}

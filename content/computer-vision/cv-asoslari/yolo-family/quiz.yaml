@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: YOLO'ning boshqa detection modellardan asosiy farqi?
+    explanation: YOLO butun rasmni bitta neyron tarmoq o'tishida qayta ishlaydi — 2-bosqichli modellar avval region taklif, keyin classification qiladi.
+    options:
+      - { text: Bitta o'tishda barcha ob'ektlarni topadi, correct: true }
+      - { text: Faqat bir sinf topadi }
+      - { text: Ikki bosqichda ishlaydi }
+  - type: true_false
+    prompt: YOLO v8 anchor asosida ishlaydi.
+    explanation: YOLO v8 anchor-free — avvalgi versiyalarning anchor mexanizmini olib tashlagan, bu kichik ob'ektlarda yaxshiroq ishlaydi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Soniyada kadrlar sonining qisqartmasi?
+    explanation: FPS (Frames Per Second) video yoki real-vaqt tizimining quvvati — 60 FPS real-vaqt uchun yaxshi ko'rsatkich.
+    answer: FPS
