@@ -1,0 +1,19 @@
+{
+  "id": "eda-scene",
+  "actors": [
+    { "id": "histogram", "type": "graph", "label": "Histogram" },
+    { "id": "scatter", "type": "graph", "label": "Scatter plot" }
+  ],
+  "steps": [
+    { "caption": "Bitta qator nimani anglatadi — granularity.", "do": [{ "type": "show", "actor": "histogram" }] },
+    { "caption": "Histogram: outlier yorqin nuqta bo'lib ko'rinadi.", "do": [{ "type": "set", "actor": "histogram", "value": "outlier" }] },
+    { "caption": "Vaqt bo'yicha trend uchun line chart mos.", "do": [{ "type": "set", "actor": "histogram", "value": "line" }] },
+    { "caption": "Scatter ikki o'zgaruvchi munosabatini ko'rsatadi.", "do": [{ "type": "show", "actor": "scatter" }] },
+    { "caption": "Yomon grafik — yorliqsiz, o'q nomisiz.", "do": [{ "type": "set", "actor": "scatter", "value": "bad" }] },
+    { "caption": "Yaxshi grafik — sarlavha, o'q nomi, birlik ko'rsatilgan.", "do": [{ "type": "set", "actor": "scatter", "value": "good" }] },
+    { "caption": "Savol → grafik turi jadvali ko'rsatiladi.", "do": [{ "type": "keep", "actor": "histogram" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "Vaqt bo'yicha trend ko'rsatish uchun qaysi grafik?" }
+  ]
+}

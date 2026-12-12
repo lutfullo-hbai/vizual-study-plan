@@ -1,0 +1,14 @@
+slug: m3-data
+title: Maʼlumot asoslari
+summary: NumPy, Pandas, SQL va tadqiqiy tahlil — maʼlumot bilan ishlashni oʻrganing.
+order: 2
+estimatedMinutes: 100
+level: beginner
+status: published
+translations:
+  - locale: ru
+    title: Основы работы с данными
+    summary: NumPy, Pandas, SQL и разведочный анализ — изучите работу с данными.
+  - locale: en
+    title: Data Foundations
+    summary: NumPy, Pandas, SQL, and exploratory analysis — learn to work with data.

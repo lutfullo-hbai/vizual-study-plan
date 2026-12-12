@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Kategoriyalarni solishtirish uchun qaysi grafik?
+    explanation: Bar chart kategoriyalar o'rtasidagi farqni ko'rsatish uchun eng mos grafik turi.
+    options:
+      - { text: Bar, correct: true }
+      - { text: Scatter }
+      - { text: Histogram }
+  - type: true_false
+    prompt: "Outlier'ni tekshirmasdan o'chirish xavfsiz."
+    explanation: "Outlier ba'zan haqiqiy muhim signal bo'lishi mumkin; tekshirmasdan o'chirish ma'lumot yo'qotishga olib keladi."
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Bitta o'zgaruvchining taqsimotini qaysi grafik ko'rsatadi?
+    explanation: Histogram qiymatlarni intervallab, har intervalda nechta element borligini ko'rsatadi.
+    answer: histogram

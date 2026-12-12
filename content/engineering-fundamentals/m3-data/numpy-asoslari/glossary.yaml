@@ -1,0 +1,21 @@
+terms:
+  - slug: ndarray
+    locale: uz
+    term: ndarray
+    kid_definition: NumPy'ning ko'p o'lchamli tez massivi.
+    formal_definition: NumPy kutubxonasining asosiy ma'lumot tuzilmasi — bir turdagi elementlardan iborat ko'p o'lchamli massiv.
+  - slug: shape
+    locale: uz
+    term: Shape
+    kid_definition: Massivning har o'lchamdagi o'lchami.
+    formal_definition: ndarray o'lchamini tuple sifatida ifodalovchi atribut; masalan (3, 4) uch qator to'rt ustunni bildiradi.
+  - slug: broadcasting
+    locale: uz
+    term: Broadcasting
+    kid_definition: Kichik massivni katta massivga mos kelish uchun avtomatik kengaytirish.
+    formal_definition: NumPy'da har xil o'lchamdagi massivlarga arifmetik operatsiyalarni qo'llashga imkon beruvchi qoidalar to'plami.
+  - slug: mask
+    locale: uz
+    term: Mask
+    kid_definition: True va False qiymatlardan iborat filter massivi.
+    formal_definition: ndarray bilan bir xil o'lchamdagi boolean massiv; True bo'lgan o'rinlardagi elementlarni saralash uchun ishlatiladi.

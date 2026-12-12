@@ -1,0 +1,13 @@
+tests:
+  - name: manfiylar nol bo'ladi
+    code: |
+      import numpy as np
+      assert (clip_negatives(np.array([-1, 2, -3])) == np.array([0, 2, 0])).all()
+  - name: ijobiylar o'zgarmaydi
+    code: |
+      import numpy as np
+      assert (clip_negatives(np.array([1, 2, 3])) == np.array([1, 2, 3])).all()
+  - name: hamma nol
+    code: |
+      import numpy as np
+      assert (clip_negatives(np.array([-1, -2])) == np.array([0, 0])).all()

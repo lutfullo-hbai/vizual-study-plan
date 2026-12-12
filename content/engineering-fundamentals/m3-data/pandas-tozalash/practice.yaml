@@ -1,0 +1,16 @@
+tests:
+  - name: dublikatlar birlashadi
+    code: |
+      import pandas as pd
+      df = pd.DataFrame({"city": ["Toshkent", "toshkent "]})
+      assert len(clean_city(df)) == 1
+  - name: uch variant birlashadi
+    code: |
+      import pandas as pd
+      df = pd.DataFrame({"city": ["TOSHKENT", " toshkent", "Toshkent"]})
+      assert len(clean_city(df)) == 1
+  - name: turli shaharlar saqlanadi
+    code: |
+      import pandas as pd
+      df = pd.DataFrame({"city": ["Toshkent", "Samarqand"]})
+      assert len(clean_city(df)) == 2

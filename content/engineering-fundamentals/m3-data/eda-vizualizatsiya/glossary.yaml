@@ -1,0 +1,16 @@
+terms:
+  - slug: eda
+    locale: uz
+    term: EDA
+    kid_definition: Ma'lumotni birinchi marta ko'rib chiqish va tushunish jarayoni.
+    formal_definition: Exploratory Data Analysis — statistik usullar va vizualizatsiya orqali ma'lumotning asosiy xususiyatlarini kashf qilish jarayoni.
+  - slug: outlier
+    locale: uz
+    term: Outlier
+    kid_definition: Boshqalardan juda farq qiluvchi qiymat.
+    formal_definition: Qolgan ma'lumotdan statistik jihatdan sezilarli darajada uzoqlashgan kuzatuv.
+  - slug: granularity
+    locale: uz
+    term: Granularity
+    kid_definition: Jadvalda bitta qator nimani anglatishi.
+    formal_definition: Ma'lumot to'plamidagi bitta yozuv (qator) qanday darajadagi ob'ektni ifodalashi.

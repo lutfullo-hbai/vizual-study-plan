@@ -1,0 +1,19 @@
+{
+  "id": "numpy-scene",
+  "actors": [
+    { "id": "xotira", "type": "box", "label": "Xotira joylashuvi" },
+    { "id": "broadcast", "type": "diagram", "label": "Broadcasting" }
+  ],
+  "steps": [
+    { "caption": "List: tarqoq ko'rsatkichlar. ndarray: yonma-yon kataklar.", "do": [{ "type": "show", "actor": "xotira" }] },
+    { "caption": "shape (2,3) — 2 qator, 3 ustunli panjara.", "do": [{ "type": "set", "actor": "xotira", "value": "shape" }] },
+    { "caption": "reshape (3,2) xotirani o'zgartirmasdan shakl beradi.", "do": [{ "type": "set", "actor": "xotira", "value": "reshape" }] },
+    { "caption": "Boolean mask: x > 5 shart kataklarni yoritadi.", "do": [{ "type": "set", "actor": "xotira", "value": "mask" }] },
+    { "caption": "(3,1) + (1,4) broadcasting: natija (3,4) bo'ladi.", "do": [{ "type": "show", "actor": "broadcast" }] },
+    { "caption": "sum(axis=0) ustun bo'ylab, axis=1 qator bo'ylab yig'adi.", "do": [{ "type": "set", "actor": "broadcast", "value": "axis" }] },
+    { "caption": "Loop o'rniga vektorlashgan operatsiya — 100x tez.", "do": [{ "type": "keep", "actor": "xotira" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "(3,1) + (1,4) broadcasting natijasi qanday shaklda?" }
+  ]
+}
