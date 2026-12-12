@@ -1,0 +1,14 @@
+slug: m2-math-ai
+title: AI uchun matematika
+summary: Chiziqli algebra va ehtimollik — ML va AI uchun zarur matematik asos.
+order: 1
+estimatedMinutes: 90
+level: beginner
+status: published
+translations:
+  - locale: ru
+    title: Математика для ИИ
+    summary: Линейная алгебра и теория вероятностей — математическая основа для ML и AI.
+  - locale: en
+    title: Math for AI
+    summary: Linear algebra and probability — the mathematical foundation for ML and AI.

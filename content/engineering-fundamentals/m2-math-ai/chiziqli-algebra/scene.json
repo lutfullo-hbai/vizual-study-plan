@@ -1,0 +1,19 @@
+{
+  "id": "linalg-scene",
+  "actors": [
+    { "id": "tekislik", "type": "diagram", "label": "2D tekislik" },
+    { "id": "matritsa", "type": "table", "label": "Matritsa ko'paytmasi" }
+  ],
+  "steps": [
+    { "caption": "Ikki vektor tekislikda strelka bo'lib ko'rsatiladi.", "do": [{ "type": "show", "actor": "tekislik" }] },
+    { "caption": "Uzunlik (norm) va burchak ko'rsatiladi.", "do": [{ "type": "set", "actor": "tekislik", "value": "norm" }] },
+    { "caption": "Dot product va cosine: burchak kichraysa o'xshashlik oshadi.", "do": [{ "type": "set", "actor": "tekislik", "value": "cosine" }] },
+    { "caption": "Matritsa tekislikni cho'zadi yoki buradi.", "do": [{ "type": "show", "actor": "matritsa" }] },
+    { "caption": "SVD va PCA: nuqtalar eng katta yoyilish o'qiga proyeksiyalanadi.", "do": [{ "type": "set", "actor": "tekislik", "value": "pca" }] },
+    { "caption": "Batch × features × weights shakllari ko'rsatiladi.", "do": [{ "type": "set", "actor": "matritsa", "value": "shapes" }] },
+    { "caption": "AI'da embedding va attention shakllari jadvali.", "do": [{ "type": "keep", "actor": "matritsa" }] }
+  ],
+  "controls": [
+    { "type": "predict", "question": "(3×4)·(4×2) ko'paytmasi qanday shaklda bo'ladi?" }
+  ]
+}
