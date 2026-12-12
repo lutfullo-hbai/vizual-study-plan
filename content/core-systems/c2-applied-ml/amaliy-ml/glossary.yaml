@@ -1,0 +1,25 @@
+terms:
+- slug: baseline
+  locale: uz
+  term: Baseline
+  kid_definition: Modelni solishtirish uchun ishlatiladigan eng oddiy yechim.
+  formal_definition: ML da murakkab modelni baholashda solishtirish uchun ishlatiladigan
+    sodda yechim (masalan, ko'pchilik sinf bashorati).
+- slug: data-leakage
+  locale: uz
+  term: Data leakage
+  kid_definition: Test ma'lumotining o'qitishga sizib o'tishi.
+  formal_definition: Test to'plamidagi ma'lumot o'qitish jarayoniga bevosita yoki
+    bilvosita kirib, modelning realistik bo'lmagan natija ko'rsatishiga sabab bo'lishi.
+- slug: precision
+  locale: uz
+  term: Precision
+  kid_definition: Model ijobiy degan bashoratlarning qanchasi to'g'ri ekanini ko'rsatadi.
+  formal_definition: Ijobiy deb bashorat qilinganlar orasida haqiqatan ijobiy bo'lganlar
+    ulushi; TP / (TP + FP) formulasi bilan hisoblanadi.
+- slug: recall
+  locale: uz
+  term: Recall
+  kid_definition: Haqiqiy ijobiy holatlarning qanchasini topa olganimizni ko'rsatadi.
+  formal_definition: Haqiqiy ijobiy holatlarning model tomonidan topilgan qismi;
+    TP / (TP + FN) formulasi bilan hisoblanadi.

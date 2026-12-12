@@ -1,0 +1,7 @@
+tests:
+  - name: f1 hisobi
+    code: assert round(f1(8, 2, 2), 2) == 0.8
+  - name: mukammal
+    code: assert f1(10, 0, 0) == 1.0
+  - name: hamma xato
+    code: assert f1(0, 5, 5) == 0.0

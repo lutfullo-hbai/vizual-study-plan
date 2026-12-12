@@ -1,0 +1,7 @@
+tests:
+  - name: oddiy qadam
+    code: assert gd_step(1.0, 2.0, 0.1) == 0.8
+  - name: nol gradient
+    code: assert gd_step(1.0, 0.0, 0.1) == 1.0
+  - name: katta lr
+    code: assert abs(gd_step(1.0, 1.0, 0.5) - 0.5) < 1e-9

@@ -1,0 +1,18 @@
+questions:
+  - type: single
+    prompt: Muvozanatsiz sinflarda aldamchi metrika qaysi?
+    explanation: Muvozanatsiz ma'lumotda accuracy aldamchi bo'ladi — ko'pchilik sinfni doim bashorat qilib ham yuqori accuracy olish mumkin.
+    options:
+      - { text: Accuracy, correct: true }
+      - { text: Recall }
+      - { text: F1 }
+  - type: true_false
+    prompt: Test to'plami model tanlashda ishlatilishi mumkin.
+    explanation: Test to'plami faqat yakuniy baholash uchun; model tanlash uchun validation to'plami ishlatiladi.
+    options:
+      - { text: "To'g'ri" }
+      - { text: "Noto'g'ri", correct: true }
+  - type: short_text
+    prompt: Precision va recall'ning garmonik o'rtachasi?
+    explanation: "F1 = 2 * (precision * recall) / (precision + recall) — ikkisini birlashtiradigan metrika."
+    answer: F1
